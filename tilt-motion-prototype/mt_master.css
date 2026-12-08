@@ -1,0 +1,38 @@
+/* Master Art, buttons only (both tools). Everything else keeps its earlier look.
+   - Buttons you can tap (main, secondary, sheet buttons, Show me): uneven cut-paper corners 10 / 16 / 9 / 15. No new shadows.
+   - Save amber #F5A623 / #3A2600, Open in MathJournal teal #1D9E75, counts coral #F26A4B.
+   - Close: a white 44 circle with a dark ✕. */
+:root{--cp:10px 16px 9px 15px}
+
+.mt-btn,.cap,.namebtn,.keep,.delc,.mm-step button,
+body.mmskin .dev .go,.mmhost .go,body.mmskin .dev .cklink,body.mmskin .dev .keep,body.mmskin .dev .delc,
+body .mtg-go{border-radius:var(--cp)!important}
+
+/* the clipboard (My readings / My walks): the same button in both tools */
+.clip,body.mmskin .dev .mjb{border-radius:var(--cp)!important;box-shadow:1.5px 2.5px 3px rgba(34,22,63,.2)!important;border:0!important;background:#fff}
+
+/* colours from the Master Art */
+.mt-btn.amb,body.mmskin .dev .go.amb,.mmhost .go.amb,body.mmskin .dev .sv-std{background:#F5A623!important;color:#3A2600!important}
+.mt-btn.teal,body.mmskin .dev .op-std{background:#1D9E75!important;color:#fff!important}
+.badge,.mt-row .ct,body.mmskin .dev .mjb b{background:#F26A4B!important}
+
+/* close: one white 44 circle with a dark ✕ */
+.mt-x,body.mmskin .dev .sheet .x,body .mtg-tip .mtg-stop{width:44px!important;height:44px!important;border-radius:50%!important;border:0!important;background:#fff!important;box-shadow:0 1px 4px rgba(34,22,63,.2)!important}
+
+/* stickers in place of typed marks */
+.mt-chk .mt-i,.hs .hb .mt-i{width:20px;height:20px}
+.mm-gl .mt-i{width:18px;height:18px;vertical-align:-3px;margin-right:2px}
+
+/* Dec 4: one counter button everywhere (+ / − / +10 / −10), in both tools: a cut-paper button with the Master Art paper shadow.
+   Minus is white, plus is the app's green. Pressed, it sinks into the page like the other paper buttons */
+.mm-step button,body.mmskin .dev .pm,body.mmskin .dev .pad .pm{min-width:46px;height:46px;padding:0 10px!important;border-radius:var(--cp)!important;font:700 22px/1 var(--mt-head,inherit)!important;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:translate .06s,box-shadow .06s;
+  background:#3F8F5B!important;color:#fff!important;border:0!important;box-shadow:1.5px 2.5px 3px rgba(34,22,63,.2)!important}
+.mm-step button[data-d^="-"],body.mmskin .dev .pm:not(.p){background:#fff!important;color:var(--mt-ink,#22163F)!important}
+.mm-step button:active,body.mmskin .dev .pm:active{translate:1.5px 2.5px;box-shadow:0 .5px 1px rgba(34,22,63,.2)!important}
+.mm-step button:disabled,body.mmskin .dev .pm:disabled{opacity:.4;translate:none}
+.mm-step button[data-d="10"],.mm-step button[data-d^="-"][data-d$="0"],body.mmskin .dev .pm.w{font-size:16px!important}
+.mm-step{gap:10px!important;margin-bottom:10px!important;justify-content:center}
+.mm-step output{font:700 30px var(--mt-head)!important;min-width:56px}
+
+/* Dec 8: one sheet title style in both tools */
+.mt-shh h3,body.mmskin .dev .shh h4{font:700 22px/1.2 var(--mt-head,inherit)!important;color:var(--mt-ink,#22163F)!important;letter-spacing:0!important}

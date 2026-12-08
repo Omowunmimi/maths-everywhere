@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0">
+<meta charset="utf-8">
+<title>MathJournal TK–K and Grades 1–5</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="MathJournal redesign mock in two versions: TK–K (picture cards, read-aloud, mic always on screen, badge sticker, Show my family) and Grades 1–5 (a Math Short with Turn the page, missions with goal checklists, entries by day, blocks from every tool with their numbers, Check In, Talk to Me, I'm done).">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Poppins:wght@600;700;800&family=Fredoka:wght@600;700&display=swap">
+<style>
+:root{--bg:#F4F2FA;--s1:#EAE6F5;--s2:#FFFFFF;--ink:#1F1A33;--mut:#5F5977;--line:#DCD6EC;--lineS:#C2BAD9;--acc:#4A25AA;--accS:#EDE7FB;--accD:#3A1C88;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#13111B;--s1:#1B1826;--s2:#221F30;--ink:#ECE8F7;--mut:#A9A2C2;--line:#332E47;--lineS:#4A4463;--accS:#2B2342;--accD:#CDBBFF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13111B;--s1:#1B1826;--s2:#221F30;--ink:#ECE8F7;--mut:#A9A2C2;--line:#332E47;--lineS:#4A4463;--accS:#2B2342;--accD:#CDBBFF;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Source Sans 3",-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45;padding-inline:16px;padding-block:20px 48px;margin:0}
+[hidden]{display:none!important}
+.wrap{max-width:1060px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-size:26px;margin:0;text-wrap:balance}.lead{color:var(--mut);margin:0;max-width:76ch}
+.stage{background:var(--s1);border-radius:16px;padding:16px}
+.segs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.segb{padding:8px 16px;border-radius:999px;border:1px solid var(--lineS);background:var(--s2);cursor:pointer;font:inherit;font-size:15px;color:var(--ink)}
+.segb.on{background:var(--accS);border-color:var(--acc);color:var(--accD);font-weight:700}
+.cols{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.notes{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.notes h2{font-size:17px;margin:0}.notes h3{font-size:13px;margin:12px 0 0;color:var(--mut);letter-spacing:.04em;text-transform:uppercase}.notes ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+button:focus-visible{outline:3px solid #4A25AA;outline-offset:2px}
+.ico{width:1em;height:1em;display:inline-block;vertical-align:-0.14em;flex:none}
+
+/* ---------- phone ---------- */
+.dev{position:relative;width:414px;height:736px;border-radius:40px;overflow:hidden;background:#F7F5FC;box-shadow:0 0 0 8px #1F1A33,0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;padding-top:40px;font-family:"Source Sans 3",sans-serif;color:#1F1A33}
+.hd{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px 10px;background:#753BBD;color:#fff}
+.hd h4{margin:0;flex:1;font-family:Poppins,sans-serif;font-size:21px;font-weight:800}
+.hd.pur{background:#5B3CC4;flex-wrap:wrap}
+.hb{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:12px;min-height:40px;padding:0 12px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
+.body{flex:1;min-height:0;overflow:auto;scrollbar-width:none;padding:10px 12px 14px;display:flex;flex-direction:column;gap:10px}
+.body::-webkit-scrollbar{display:none}
+.body>*{flex-shrink:0}
+.av{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;flex:none;font-size:13px;overflow:hidden;background:#FFF3C4}
+.av img{width:100%;height:100%;object-fit:cover}
+.sec{font-family:Poppins,sans-serif;font-weight:800;font-size:17px;color:#753BBD;display:flex;align-items:center;gap:6px;margin:4px 2px 0;border:0;background:transparent;cursor:pointer;padding:0}
+.sec small{font-family:"Source Sans 3";font-weight:600;color:#6B6585;font-size:14px}
+/* missions (1–5) */
+.mcard{background:#FFF6E8;border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;border-left:5px solid #F8951D}
+.mcard.done{background:#fff;border-left-color:#753BBD}
+.mrow{display:flex;align-items:center;gap:8px}.mrow b{font-size:17px;flex:1}.mrow small{color:#6B6585;font-weight:600}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:#EFE7FB;color:#5F2E9E}
+.prog{display:flex;gap:4px}.prog i{flex:1;height:6px;border-radius:3px;background:#E4DEF3}.prog i.on{background:#5B3CC4}
+.btn{min-height:46px;border-radius:14px;border:0;font:inherit;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px}
+.btn.pur{background:#5B3CC4;color:#fff}.btn.grn{background:#00A86B;color:#fff}.btn.gh{background:#fff;color:#5B3CC4;border:2px solid #CFC4F2}.btn.amb{background:#F2A93B;color:#1F1A33}.btn.tl{background:#753BBD;color:#fff}
+.btn[disabled]{opacity:.45;cursor:default}
+/* entry rows (1–5) */
+.er{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:5px solid #753BBD;overflow:hidden}
+.er.ms{border-left-color:#F8951D}
+.erh{display:flex;align-items:center;gap:10px;padding:10px;border:0;background:transparent;width:100%;font:inherit;text-align:left;cursor:pointer;color:#1F1A33}
+.ti{width:42px;height:42px;border-radius:12px;background:#F1EDFB;display:flex;align-items:center;justify-content:center;font-size:21px;flex:none}
+.erh b{flex:1;font-size:16px;line-height:1.2}.erh small{color:#6B6585;font-weight:600;font-size:13px;white-space:nowrap}
+.erx{padding:0 10px 10px;display:flex;flex-direction:column;gap:8px}
+.thumbw{border-radius:12px;overflow:hidden;height:120px;background:#F1EDFB}.thumbw svg{width:100%;height:100%;display:block}
+.fam{background:#FFF8EC;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.fam .fh{font-family:Poppins,sans-serif;font-weight:700;color:#C27200;font-size:14px}
+.fam p{margin:0;font-size:15px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* entry screen (1–5) */
+.ttl{flex:1 1 100%;display:flex;align-items:center;gap:8px}
+.ttl input{flex:1;min-width:0;border:0;border-bottom:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-family:Poppins,sans-serif;font-size:19px;font-weight:700;padding:4px 2px}
+.spice{display:flex;gap:6px;flex:1 1 100%;padding-left:44px}.spice button{border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;min-height:30px;padding:0 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.spice button.on{background:#fff;color:#5B3CC4}
+.tasks{display:flex;gap:8px}
+.tk{flex:1;min-height:52px;border-radius:14px;border:2px solid #DCD6EC;background:#fff;font:inherit;font-weight:800;color:#5B3CC4;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;cursor:pointer}
+.tk.dn{background:#E3F7EE;border-color:#00A86B;color:#0B7A4E}.tk.on{border-color:#5B3CC4;box-shadow:0 0 0 3px #E6DFFB}.tk.lk{opacity:.5;cursor:default}
+.tk b{font-size:18px;line-height:1}
+.goals{background:#fff;border:2px solid #E6DFFB;border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.goals .gh{font-family:Poppins,sans-serif;font-weight:800;font-size:14px;color:#5B3CC4;display:flex;justify-content:space-between}
+.gl{display:flex;align-items:center;gap:10px;border:0;background:transparent;font:inherit;font-size:15px;font-weight:600;color:#1F1A33;text-align:left;padding:2px 0;cursor:pointer;min-height:36px}
+.bx{width:26px;height:26px;border-radius:8px;border:2.5px solid #B9AEE0;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px}
+.gl.ok .bx{background:#00A86B;border-color:#00A86B}.gl.ok span:last-child{color:#6B6585;text-decoration:line-through}
+.cb{background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,.07);display:flex;flex-direction:column;gap:6px}
+.cbh{display:flex;align-items:center;gap:8px}.cbh b{flex:1;font-size:14px;color:#5B3CC4}
+.cb p{margin:0;font-size:16px;line-height:1.35}.cb p q{quotes:none;font-weight:700}
+.cb .ml{font-size:14px;color:#6B6585;font-style:italic}
+.rd{width:34px;height:34px;border-radius:50%;border:0;background:#FFDF58;color:#3A1C88;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;flex:none}
+.rd.on,.speaking .rd{background:#5B3CC4;color:#fff;box-shadow:0 0 0 4px rgba(91,60,196,.2)}
+.speaking{background:#FFF3C4!important}
+.blk{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.07);overflow:hidden}
+.bh{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#F3EEFC;font-size:14px;font-weight:700;color:#5F2E9E}
+.bh .sp{flex:1}.bh button{border:0;background:#fff;border-radius:999px;font:inherit;font-size:12px;font-weight:700;color:#6B6585;min-height:28px;padding:0 10px;cursor:pointer}
+.bb{padding:10px;display:flex;flex-direction:column;gap:8px}
+.pic{border-radius:12px;overflow:hidden;background:#F1EDFB}.pic svg{display:block;width:100%;height:auto}
+.nums{display:flex;gap:6px;flex-wrap:wrap}.num{background:#EDE7FB;color:#3A1C88;border-radius:10px;padding:4px 10px;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}.num small{font-weight:600;color:#6B6585;font-size:12px;margin-left:4px}
+.trn{background:#F6F4FB;border-radius:12px;padding:8px 10px;font-size:15px}.trn small{display:block;font-weight:700;color:#6B6585;font-size:12px;margin-bottom:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:#EFE7FB;color:#5F2E9E;font-weight:700;font-size:13px;padding:4px 10px}
+.chip.y{background:#FFF3C4;color:#6A4A00}.chip.p{background:#EDE7FB;color:#3A1C88}
+.addrow{display:flex;gap:6px}.addrow button{flex:1;min-height:62px;border-radius:14px;border:2px solid #E6DFFB;background:#fff;font:inherit;font-size:13px;font-weight:800;color:#5B3CC4;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.addrow button span{font-size:22px}
+.addrow button.tb{border-style:dashed}
+.foot{flex:none;display:flex;gap:8px;padding:8px 12px 14px;background:#F7F5FC;border-top:1px solid #ECE8F6}
+.foot .btn{flex:1;min-height:50px;font-size:15px}
+/* overlays */
+.dim{position:absolute;inset:0;background:rgba(31,26,51,.45);z-index:8}
+.sheet{position:absolute;left:10px;right:10px;bottom:10px;z-index:9;background:#fff;border-radius:24px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;max-height:650px;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.shh{display:flex;align-items:center;justify-content:space-between;gap:8px}.shh h5{margin:0;font-family:Poppins,sans-serif;font-size:19px}
+.x{width:42px;height:42px;border-radius:50%;border:0;background:#F1EDFB;color:#1F1A33;cursor:pointer;font-size:16px;flex:none}
+.tbx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tbx button{min-height:86px;border-radius:16px;border:2px solid #EFEAFB;background:#FBFAFE;font:inherit;font-size:14px;font-weight:800;color:#1F1A33;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.tbx button span{font-size:28px}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opt button{min-height:78px;border-radius:16px;border:2px solid #EFEAFB;background:#FBFAFE;font:inherit;font-size:15px;font-weight:700;color:#1F1A33;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 10px;text-align:left}.opt button span{font-size:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{flex:1;min-height:64px;border-radius:14px;border:2px solid #EFEAFB;background:#FBFAFE;font:inherit;font-size:13px;font-weight:700;color:#1F1A33;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.chips button span{font-size:22px}.chips button.on{border-color:#5B3CC4;background:#EDE7FB}
+.bdg{display:flex;gap:10px;justify-content:center}
+.badge{flex:1;background:#F3FBF6;border:2px solid #BFE9D2;border-radius:16px;padding:10px;text-align:center}.badge .e{font-size:30px}.badge b{display:block;font-size:15px}.badge small{color:#6B6585;font-weight:600}
+.toast{position:absolute;left:50%;transform:translateX(-50%);bottom:92px;z-index:7;background:#1F1A33;color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.toast button{border:0;background:#FFDF58;color:#1F1A33;border-radius:999px;font:inherit;font-weight:800;padding:3px 10px;cursor:pointer}
+.warn{background:#FFF6E8;border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+/* ---------- TK–K ---------- */
+.dev.kk{background:#FFFBEF}
+.hd.kk{background:#FFB347;color:#1F1A33}
+.kplus{width:56px;height:56px;border-radius:50%;border:0;background:#fff;color:#E07A00;font-size:34px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;line-height:1}
+.kpath{background:#fff;border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.kpath .ph{display:flex;align-items:center;gap:10px}.kpath .ph b{font-family:Poppins;font-size:17px;flex:1}
+.dots{display:flex;align-items:center;justify-content:space-between;position:relative;padding:4px 6px}
+.dots:before{content:'';position:absolute;left:30px;right:30px;top:50%;height:6px;border-radius:3px;background:#FFE3B5;transform:translateY(-50%)}
+.dt{position:relative;width:52px;height:52px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;font-size:24px;background:#EDE7DA;color:#9C927F;cursor:pointer;padding:0}
+.dt.dn{background:#00A86B;color:#fff}.dt.now{width:66px;height:66px;background:#fff;box-shadow:0 0 0 5px #FFB347;overflow:hidden}.dt.now img{width:100%;height:100%;object-fit:cover}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kc{position:relative;border:0;background:#fff;border-radius:22px;padding:8px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.08);display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:#1F1A33}
+.kc .kpic{border-radius:16px;overflow:hidden;height:124px;background:#FFF3DE}.kc .kpic svg{width:100%;height:100%;display:block}
+.kc .kt{position:absolute;left:14px;top:14px;width:38px;height:38px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.kc .kf{position:absolute;right:12px;top:100px;width:42px;height:42px;border-radius:50%;border:3px solid #fff;overflow:hidden;background:#FFF3C4;box-shadow:0 1px 3px rgba(0,0,0,.2)}.kc .kf img{width:100%;height:100%;object-fit:cover}
+.kc small{font-size:13px;color:#8A8198;font-weight:600;padding:0 4px}
+.kprompt{display:flex;gap:10px;align-items:flex-start;scroll-snap-align:start}
+.kprompt .bigf{width:78px;height:78px;border-radius:50%;overflow:hidden;flex:none;background:#FFF3C4;box-shadow:0 0 0 4px #fff}.kprompt .bigf img{width:100%;height:100%;object-fit:cover}
+.kbub{position:relative;flex:1;background:#fff;border-radius:22px;padding:12px 14px;font-family:Poppins,sans-serif;font-size:18px;font-weight:700;line-height:1.3;display:flex;gap:8px;align-items:flex-start;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.kbub .rd{width:44px;height:44px;font-size:20px}
+.kname{font-family:"Source Sans 3";font-size:13px;font-weight:700;color:#8A8198;display:block;margin-bottom:2px}
+.kblk{position:relative;background:#fff;border-radius:24px;padding:10px;box-shadow:0 3px 0 rgba(0,0,0,.07);display:flex;flex-direction:column;gap:8px;min-height:300px;scroll-snap-align:start}
+.kblk .kbt{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:#8A8198}.kblk .kbt span{font-size:24px}
+.trash{position:absolute;right:10px;top:10px;width:48px;height:48px;border-radius:50%;border:0;background:#FFF0E6;font-size:22px;cursor:pointer}
+.kbody{scroll-snap-type:y proximity;scroll-padding-top:10px}
+.knum{font-family:Poppins,sans-serif;font-size:44px;font-weight:800;color:#E07A00;text-align:center;line-height:1}
+.kadd{border:3px dashed #FFC56B;background:transparent;border-radius:24px;min-height:120px;font:inherit;font-size:54px;color:#E07A00;cursor:pointer;font-weight:800}
+.kfoot{flex:none;display:grid;grid-template-columns:1fr 1.3fr 1fr 1fr;gap:8px;align-items:center;padding:8px 12px 16px;background:#FFFBEF;border-top:1px solid #F4E9D2}
+.kb{min-height:74px;border-radius:22px;border:0;background:#fff;font:inherit;font-size:13px;font-weight:800;color:#1F1A33;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 3px 0 rgba(0,0,0,.1)}
+.kb span{font-size:28px;line-height:1}
+.kb.mic{min-height:88px;border-radius:50%;width:88px;justify-self:center;background:#FF6B3D;color:#fff;box-shadow:0 4px 0 #C94A22}
+.kb.mic span{font-size:38px}
+.kb.mic.rec{animation:pulse 1s infinite;background:#E0245E}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(224,36,94,.25),0 4px 0 #9E1540}}
+.kb.done{background:#00A86B;color:#fff;box-shadow:0 3px 0 #007A4E}
+.kgw{align-self:center;border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:#8A6D3B;text-decoration:underline;cursor:pointer;min-height:40px}
+.ktiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ktiles button{min-height:118px;border-radius:24px;border:0;background:#FFF3DE;font:inherit;font-size:16px;font-weight:800;color:#1F1A33;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.ktiles button span{font-size:46px}
+.kmore{display:flex;gap:8px;justify-content:space-between}.kmore button{flex:1;min-height:64px;border-radius:18px;border:0;background:#F5F1EA;font-size:28px;cursor:pointer}
+.kchoice{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kchoice button{min-height:128px;border-radius:24px;border:0;background:#FFF3DE;font:inherit;font-size:15px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#1F1A33}.kchoice button span{font-size:52px}
+.stick{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px}
+.stick .big{width:118px;height:118px;border-radius:50%;background:radial-gradient(circle,#FFF3C4 0,#FFDF58 70%);display:flex;align-items:center;justify-content:center;font-size:60px;animation:pop .6s ease-out;box-shadow:0 0 0 8px #fff,0 0 0 12px #FFB347}
+@keyframes pop{0%{transform:scale(.3) rotate(-20deg)}70%{transform:scale(1.1) rotate(4deg)}100%{transform:scale(1)}}
+.stick b{font-family:Poppins;font-size:22px}
+.probe{background:#FFF8EC;border:1.5px solid #FBE3B8;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.probe .ph{display:flex;gap:8px;align-items:center;font-weight:700;font-size:15px;line-height:1.3}.probe .ph .pq{flex:1}
+.probe .chips button{min-height:60px}
+.thx{text-align:center;color:#5F2E9E;font-weight:700;font-size:14px}
+.kprobe{width:100%}.kprobe .ph{font-family:Poppins,sans-serif;font-size:16px}.kprobe .chips button{min-height:92px;font-size:12px;border-radius:20px}.kprobe .chips button span{font-size:40px}
+.kmoreb{width:100%;min-height:76px;border-radius:24px;border:3px dashed #FFB347;background:#FFF3DE;display:flex;align-items:center;gap:12px;padding:8px 14px;cursor:pointer;animation:wig 2.6s ease-in-out infinite}
+.kmoreb .kf2{width:58px;height:58px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 3px #fff;background:#FFF3C4}.kmoreb .kf2 img{width:100%;height:100%;object-fit:cover}
+.kmt{flex:1;text-align:left;font-family:Poppins,sans-serif;font-size:20px;font-weight:800;color:#C25E00}.kme{font-size:28px}
+@keyframes wig{0%,82%,100%{transform:rotate(0) scale(1)}88%{transform:rotate(-2deg) scale(1.03)}94%{transform:rotate(2deg) scale(1.03)}}
+.ptabs{flex:none;display:flex;gap:6px;padding:0 12px 10px;background:#753BBD}.ptabs button{flex:1;min-height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:0 4px}.ptabs button.on{background:#fff;color:#5F2E9E;border-color:#fff}.ptabs b{display:inline-flex;min-width:20px;height:20px;border-radius:10px;background:#FFB347;color:#1F1A33;font-size:12px;align-items:center;justify-content:center;margin-left:2px}
+.kid{display:inline-flex;flex:none}.kav{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;border:2px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.15);vertical-align:middle}
+.mi{width:1.25em;height:1.25em;display:inline-block;vertical-align:-0.28em;flex:none;object-fit:contain}.mi svg{width:100%;height:100%;display:block}.mi.l{width:28px;height:28px}
+.emo button{display:flex;align-items:center;justify-content:center}
+.pa{min-height:44px;border-radius:12px;border:2px solid #E6DFFB;background:#fff;font:inherit;font-size:14px;font-weight:700;color:#3A1C88;cursor:pointer;padding:0 12px}.pa.sm{min-height:36px;min-width:36px;padding:0 8px;border-radius:999px;font-size:13px}
+.pacts{display:flex;flex-wrap:wrap;gap:8px}.pacts .pa{flex:1 1 auto}
+.pbdg{display:flex;gap:6px;flex-wrap:wrap}.pbdg span{background:#E3F7EE;color:#0B7A4E;border-radius:999px;padding:5px 11px;font-weight:700;font-size:13px}
+.rxrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rx{background:#FFF3DE;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+.emo{display:flex;gap:4px;flex-wrap:wrap;background:#F6F4FB;border-radius:14px;padding:6px}.emo button{width:44px;height:44px;border:0;background:#fff;border-radius:12px;font-size:22px;cursor:pointer}
+.pcm{background:#FFF8EC;border-radius:12px;padding:8px 10px;font-size:15px}.pcm.sent{background:#EDE7FB}
+.pin{display:flex;gap:8px}.pin input,.pinp{flex:1;min-width:0;min-height:44px;border-radius:12px;border:2px solid #E6DFFB;padding:0 12px;font:inherit;font-size:15px}.pinp{width:100%}
+.mom{background:#fff;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;border:2px solid #FBE3B8;box-shadow:0 1px 3px rgba(0,0,0,.06)}.mom.dn{border-color:#BFE9D2}
+.mq{background:#F3EEFC;color:#5F2E9E;border-radius:12px;padding:8px 10px;font-weight:700}
+.flab{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px;color:#5F5977}
+.mine{align-self:flex-end;max-width:88%;background:#FFF3DE;border-radius:16px;padding:8px 12px;font-size:15px}
+.scard{border:2px solid #E6DFFB;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#FBFAFE}
+.empty{padding:20px;border-radius:14px;background:#fff;text-align:center;color:#6B6585;font-weight:600}
+.opt button.onb,.tbx button.onb{border-color:#5B3CC4;background:#EDE7FB}
+.lock{margin:0;color:#6B6585;font-weight:600;font-size:14px}
+.compose{background:#F6F4FB;border:2px dashed #E6DFFB;border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:8px}
+.gwbox{width:100%;min-height:90px;border-radius:14px;border:2px solid #E6DFFB;padding:10px;font:inherit;font-size:16px}
+/* Math Shorts */
+.pgdiv{display:flex;align-items:center;gap:8px;font-family:Poppins,sans-serif;font-weight:800;font-size:14px;color:#8A6D3B;margin:2px 0}.pgdiv:before,.pgdiv:after{content:'';flex:1;height:2px;border-radius:1px;background:#EADFC8}.pgdiv span{animation:pop .5s ease-out}
+.mcard.story{background:#FFF3DE;border-left-color:#C25E00}
+.stag{display:inline-flex;align-items:center;border-radius:999px;background:rgba(255,255,255,.2);padding:3px 12px;font-size:13px;font-weight:700}
+.tk.fu{opacity:.5;cursor:default;border-style:dashed}
+.foot.sf .btn{flex-direction:column;gap:0;font-size:13px;line-height:1.15}.foot.sf .btn span.i{font-size:19px}
+.foot.sf .btn.big{flex:1.7;font-size:16px}
+.btn.page{background:#C25E00;color:#fff}.btn.ready{animation:wig 2.6s ease-in-out infinite}
+.tdots{display:inline-flex;gap:4px;margin-top:4px}.tdots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45)}.tdots i.on{background:#fff}
+.kpath.story{background:#FFF3DE}
+.spath{position:relative;display:flex;justify-content:space-between;align-items:center;flex:1 1 100%;max-width:330px;margin:6px 0 2px;padding:0 2px}
+.spath::before{content:"";position:absolute;left:16px;right:16px;top:50%;height:5px;border-radius:3px;background:rgba(255,255,255,.5);transform:translateY(-50%)}
+.spath svg{position:relative;flex:none}
+.spath .now{position:relative;width:46px;height:46px;border-radius:50%;overflow:hidden;border:3px solid #FEDD00;box-shadow:0 0 0 4px #FFFFFF,2px 2.5px 0 4px rgba(117,59,189,.35);background:#FFF3C4;flex:none;display:flex}
+.spath .now img,.spath .now .av{width:100%;height:100%;object-fit:cover}
+.spath .fin{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px}.spath .fin small{font:800 10px "Source Sans 3",sans-serif;color:#FEDD00;letter-spacing:.06em;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.hd.kk .spath{flex:0 1 300px;margin:0}
+.kpgs{display:flex;gap:6px}.kpgs i{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-size:13px;font-style:normal;font-weight:800;color:#8A6D3B}.kpgs i.dn{background:#00A86B;color:#fff}.kpgs i.now{background:#fff;color:#C25E00;box-shadow:0 0 0 3px #C25E00}
+.kb.pg{background:#EDE7DA;color:#9C927F;box-shadow:none}.kb.pg.ready{background:#FF9F1C;color:#1F1A33;box-shadow:0 3px 0 #C25E00;animation:wig 2.6s ease-in-out infinite}
+.njoo{width:100%;min-height:72px;border-radius:24px;border:0;background:#4A25AA;color:#fff;font-family:Poppins,sans-serif;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #2E1570;animation:wig 2.6s ease-in-out infinite}
+.kgloss{display:block;font-family:"Source Sans 3";font-size:13px;font-weight:600;color:#8A8198}
+.notes .live li{line-height:1.35}.notes .live small{color:var(--mut)}
+/* phone mode */
+.pstrip{display:none}
+body.phone{padding:0;margin:0;background:#1F1A33;overscroll-behavior:none}
+body.phone header,body.phone .segs,body.phone .notes{display:none}
+body.phone .wrap,body.phone .stage,body.phone .cols{display:block;padding:0;margin:0;background:none;max-width:none}
+body.phone .pstrip{display:flex;position:fixed;left:0;right:0;top:0;z-index:20;height:calc(40px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 10px 0;align-items:center;gap:8px;background:#1F1A33;color:#fff;font-weight:700;font-size:14px}
+.pstrip button{font:inherit;color:#fff;background:#332D4B;border:1px solid #4A4463;border-radius:999px;padding:0 12px;min-height:32px;cursor:pointer}.pstrip button.on{background:#FFB347;border-color:#FFB347;color:#1F1A33}.pstrip .sp{flex:1}
+body.phone .dev{position:fixed;left:0;right:0;top:calc(40px + env(safe-area-inset-top));bottom:0;width:auto;height:auto;border-radius:0;box-shadow:none;padding-top:4px;padding-bottom:env(safe-area-inset-bottom)}
+body.phone .sheet{max-height:calc(100% - 20px)}
+body.cap{padding:0;background:#000}body.cap header,body.cap .segs,body.cap .notes{display:none}body.cap .stage{padding:0;background:none}
+body.cap .dev{position:fixed;left:0;top:0;border-radius:0;box-shadow:none}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- MathTalk art direction (Omo, Oct 1 2026): A5 icons, cut-paper UI, Fredoka headers, patch badges ---------- */
+.hd h4{font-family:Fredoka,Poppins,sans-serif;font-weight:700;font-size:23px;letter-spacing:.005em}
+.mi svg{overflow:visible}
+.btn{border-radius:8px 16px 9px 14px;box-shadow:1.5px 2.5px 3px rgba(34,22,63,.24)}
+.cb{border-radius:6px 18px 12px 16px;box-shadow:1.5px 2.5px 3.5px rgba(34,22,63,.2)}
+.kbub{border-radius:6px 22px 14px 20px;box-shadow:1.5px 2.5px 3.5px rgba(34,22,63,.2)}
+.blk,.er,.mcard,.scard,.kpath,.kc,.kblk{border-radius:10px 18px 12px 16px;box-shadow:1.5px 2.5px 3.5px rgba(34,22,63,.18)}
+.pic,.thumbw,.kc .kpic{border-radius:8px 15px 10px 14px}
+.addrow button,.tbx button,.opt button,.chips button,.ktiles button,.kmore button,.kchoice button,.kb,.tk{border-radius:10px 15px 9px 14px;box-shadow:1.5px 2.5px 3px rgba(34,22,63,.2)}
+.addrow button:nth-child(odd),.tbx button:nth-child(odd),.ktiles button:nth-child(odd){transform:rotate(-.7deg)}.addrow button:nth-child(even),.tbx button:nth-child(even),.ktiles button:nth-child(even){transform:rotate(.6deg)}
+.kb.mic{border-radius:50%}
+.badge{background:transparent;border:0;padding:4px}.badge .e{display:flex;justify-content:center}.badge .e svg{width:72px;height:72px;filter:drop-shadow(1.5px 2.5px 2px rgba(34,22,63,.28))}
+.stick .big.pt{background:none;box-shadow:none;width:150px;height:150px}.stick .big.pt svg{width:100%;height:100%;filter:drop-shadow(2px 3px 3px rgba(34,22,63,.3))}
+
+/* bigger icons in cells and buttons (Omo, Oct 1): icons fill about 65-70% of their cell */
+button .mi{width:1.65em;height:1.65em;vertical-align:-.42em}
+.ktiles button span .mi,.kchoice button span .mi{width:1.55em;height:1.55em}
+.kmore button .mi{width:1.7em;height:1.7em}
+.kb span .mi{width:1.55em;height:1.55em}.kb.mic span .mi{width:1.4em;height:1.4em}
+.ti .mi{width:1.5em;height:1.5em}
+.kc .kt .mi{width:1.4em;height:1.4em}
+/* Math Short footer (Omo, Oct 1): icon beside label, white Talk to Me helper, Treme Purple Turn the page */
+.foot.sf{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}
+.foot.sf .btn{flex-direction:row;gap:5px;font-size:14px;line-height:1.1;padding:0 8px;min-height:54px}
+.foot.sf .btn span.i{font-size:inherit;display:inline-flex}
+.foot .btn .mi,.foot.sf .btn span.i .mi{width:30px;height:30px;vertical-align:middle;flex:none}
+.foot.sf .btn.big{font-size:15px}
+.btn.tlk{background:#fff;color:#22163F;border:2px solid #BDEBFF}
+.btn.page{background:#753BBD;color:#fff}
+.btn.page[disabled]{opacity:1;background:#EFE7FB;color:#753BBD;border:2px dashed #C9B4EC;box-shadow:none}
+.btn.page[disabled] .mi{opacity:.75}
+.foot.sf .btn{text-align:left}.foot.sf .pl{display:inline-block;max-width:5.4em;line-height:1.15}
+.foot.sf .tdots{margin:0 0 0 6px;gap:3px;vertical-align:middle}.foot.sf .tdots i{width:9px;height:9px;background:transparent;border:2px solid currentColor;box-sizing:border-box}.foot.sf .tdots i.on{background:currentColor}
+/* Parent journal header (Omo, Oct 1): Treme Purple, cut-paper tabs, yellow sticker count, faces in the child picker */
+.hd.par,.hd.par+.ptabs{background:#753BBD}
+.ptabs{gap:7px;padding:2px 12px 12px}
+.ptabs button{border:0;background:#5F2E9E;color:#fff;border-radius:9px 15px 10px 14px;box-shadow:inset 0 -2px 0 rgba(34,22,63,.18);transition:transform .15s}
+.ptabs button:nth-child(2){border-radius:14px 9px 15px 10px}.ptabs button:nth-child(3){border-radius:10px 14px 9px 15px}.ptabs button:nth-child(4){border-radius:15px 10px 14px 9px}
+.ptabs button.on{background:#fff;color:#753BBD;box-shadow:1.5px 2.5px 3px rgba(34,22,63,.3);transform:rotate(-1.2deg)}
+.ptabs button.on:nth-child(even){transform:rotate(1deg)}
+.ptabs b{min-width:22px;height:22px;border-radius:50%;background:#FEDD00;color:#22163F;border:2px solid #fff;box-shadow:1px 1.5px 2px rgba(34,22,63,.3);font-size:12px;font-weight:800;margin-left:3px;transform:rotate(-6deg)}
+.kpill{background:#fff;color:#22163F;min-height:44px;border-radius:12px 20px 14px 18px;box-shadow:1.5px 2.5px 3px rgba(34,22,63,.3);padding:0 12px 0 6px;gap:7px;font-size:15px}
+.kpill .kav{width:30px;height:30px;font-size:13px}
+.kstk{display:inline-flex}.kstk .kav{width:26px;height:26px;font-size:11px;margin-left:-9px}.kstk .kav:first-child{margin-left:0}
+.kpill .car{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #753BBD;margin-left:2px}
+/* TK-K Turn the page (Omo, Oct 1): lavender until ready, then Treme Purple with a wiggle; dots fill as turns come in */
+.kb.pg{background:#EFE7FB;color:#753BBD;border:2px dashed #C9B4EC;box-shadow:none}
+.kb.pg[disabled]{opacity:1}.kb.pg[disabled] span .mi{opacity:.75}
+.kb.pg.ready{background:#753BBD;color:#fff;border:0;box-shadow:1.5px 2.5px 3px rgba(34,22,63,.26);animation:wig 2.6s ease-in-out infinite}
+.kb.done.pg{background:#EFE7FB;color:#753BBD;border:2px dashed #C9B4EC;box-shadow:none}
+.kpl{font-style:normal;line-height:1.15;text-align:center}
+.kpl .tdots{margin:3px 0 0;gap:3px;display:flex;justify-content:center}.kpl .tdots i{width:9px;height:9px;background:transparent;border:2px solid currentColor;box-sizing:border-box}.kpl .tdots i.on{background:currentColor}
+/* TK-K Done sheet (Omo, Oct 1): white cut-paper reflection card, aligned answer cells, Forest Green family button, solid yellow "find more" card */
+.probe{background:#fff;border:0;border-radius:10px 18px 12px 16px;box-shadow:1.5px 2.5px 3.5px rgba(34,22,63,.2);padding:12px}
+.probe .chips button{background:#fff;border:2px solid #EFE7FB;justify-content:flex-start;gap:6px;padding:10px 6px}
+.probe .chips button>span{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none}
+.probe .chips button>span .mi{width:40px;height:40px;vertical-align:0}
+.probe .chips button.on{border-color:#753BBD;background:#F3EEFC}
+.kprobe .chips{flex-wrap:nowrap;align-items:stretch}
+.kprobe .chips button{min-height:118px;font-size:13px;line-height:1.2;padding:12px 6px}
+.kprobe .chips button>span{width:56px;height:56px;font-size:inherit}.kprobe .chips button>span .mi{width:56px;height:56px}
+.kprobe .ph .av,.kprobe .ph img{width:44px;height:44px}
+.btn.fam{flex-direction:row!important;gap:10px;width:100%;min-height:64px;font-size:19px;background:#00B140;color:#fff;font-family:Fredoka,Poppins,sans-serif;font-weight:700;letter-spacing:.01em}
+.btn.fam .mi{width:40px;height:40px}
+.kmoreb{border:0;background:#FEDD00;border-radius:12px 22px 14px 20px;box-shadow:1.5px 2.5px 3.5px rgba(34,22,63,.24);min-height:84px}
+.kmoreb .kf2{box-shadow:0 0 0 3px #fff,1px 2px 3px rgba(34,22,63,.25)}
+.kmt{font-family:Fredoka,Poppins,sans-serif;font-weight:700;font-size:23px;color:#22163F}
+.kme{display:flex}.kme .mi{width:62px;height:62px}
+.num .mi.numi{width:1.35em;height:1.35em;vertical-align:-.3em;display:inline-flex}
+.trash{display:flex;align-items:center;justify-content:center;border-radius:12px 18px 13px 17px;box-shadow:1.5px 2.5px 3px rgba(34,22,63,.2)}
+.cbx{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-radius:3px 5px 3px 4px;margin-right:6px;vertical-align:-2px}
+/* Tool → journal flow (Omo, Oct 3): text blocks fit their content; Snap, Draw, Voice and ＋ in view; back shows where it goes */
+.kblk.kfit{min-height:0}
+.ktools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ktools button{min-height:96px;border:0;border-radius:10px 15px 9px 14px;background:#FFF3DE;box-shadow:1.5px 2.5px 3px rgba(34,22,63,.2);font:inherit;font-size:15px;font-weight:800;color:#1F1A33;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.ktools button:nth-child(odd){transform:rotate(-.7deg)}.ktools button:nth-child(even){transform:rotate(.6deg)}
+.ktools button span .mi{width:46px;height:46px}
+.ktools .more{background:#fff;border:3px dashed #FFC56B;box-shadow:none;font-size:34px;color:#E07A00}
+.kplus.kback{width:auto;border-radius:12px 20px 14px 18px;padding:0 12px 0 10px;gap:2px;font-size:28px}
+.kplus.kback .mi{width:34px;height:34px}
+/* Opened from a tool (Oct 3): the blocks just added are outlined for a few seconds */
+.newb{position:relative;overflow:visible!important;margin-top:8px;animation:newb 4s ease-out forwards}
+.newtag{position:absolute;top:-12px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:5px;background:#00B140;color:#fff;font:800 13px "Source Sans 3",sans-serif;padding:3px 10px 3px 6px;border-radius:8px 13px 9px 12px;box-shadow:1px 2px 2.5px rgba(34,22,63,.25);animation:newtag 4s ease-out forwards}
+.newtag .mi{width:20px;height:20px}
+@keyframes newb{0%,70%{box-shadow:0 0 0 3px #00B140,1.5px 2.5px 3.5px rgba(34,22,63,.2)}100%{box-shadow:1.5px 2.5px 3.5px rgba(34,22,63,.18)}}
+@keyframes newtag{0%,70%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.newb,.newtag{animation:none}}
+.tfr{position:absolute;inset:0;z-index:40;background:#fff}.tfr iframe{width:100%;height:100%;border:0;display:block}
+.sticks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}.stick.sm{padding:4px}.stick.sm .big.pt{width:104px;height:104px}.stick.sm b{font-size:17px}
+.bdg{flex-wrap:wrap}
+/* TK–K Done sheet exit (Oct 3): the same back button as the entry, to My Journal; the entry stays saved */
+.sheet .kexit{align-self:flex-start;flex:none;min-height:52px;box-shadow:1.5px 2.5px 3px rgba(34,22,63,.22);border:1px solid #F1E2BD}
+.pic>svg,.kpic>svg,.thumbw>svg{display:block;width:100%;height:auto}.thumbw>svg{height:100%}.kc .kpic>svg{height:100%}
+/* I'm done (Oct 3, Omo): no Just save (the work is already saved); Keep working is as big and bright as Share */
+.dbtns .btn{min-height:64px;font-size:17px;flex-direction:column;gap:2px;line-height:1.15;padding:6px 8px}.dbtns .btn .mi{width:32px;height:32px}
+.dbdg{justify-content:center;gap:4px}.dbdg .badge{flex:0 1 auto;min-width:96px}.dbdg .badge .e svg{width:64px;height:64px}
+.shchip{align-self:flex-start}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>MathJournal: TK–K, Grades 1–5 and Grade 6</h1>
+    <p class="lead">The journal redesign in two versions. TK–K is built for children who don’t read yet and always have a grown-up beside them. Grades 1–5 share one design, a cleaned-up version of today’s journal. Grades 6–8 use the Grades 1–5 design for now; the Grade 6 tab shows it with a Grade 6 Math Short. The Parent view shows the same journal from a caregiver’s side. Both student versions now include a Math Short: a mission told as a story the child steers, one page at a time, with <span class="mi" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M36 18c-8-5-18-6-28-4v40c10-2 20-1 28 4z" fill="#22B8E6"/><path d="M36 18c8-5 18-6 28-4v40c-10-2-20-1-28 4z" fill="#F26A4B"/><path d="M36 18v40" stroke="#2B3A67" stroke-width="3"/><path d="M14 25c6-1 12 0 16 2M14 33c6-1 12 0 16 2M14 41c6-1 12 0 16 2M42 27c4-2 10-3 16-2M42 35c4-2 10-3 16-2M42 43c4-2 10-3 16-2" stroke="#FFF4DC" stroke-width="3" stroke-linecap="round"/></svg></span> Turn the page. Character replies are placeholders; the AI responses come in a later session. Nothing here is saved.</p>
+  </header>
+  <section class="stage">
+    <div class="pstrip" id="pstrip"><button id="pk" type="button">TK–K</button><button id="pe" type="button">Grades 1–5</button><button id="p6" type="button">Gr 6</button><button id="pp" type="button">Parent</button><span class="sp"></span><button id="preset" type="button">↺ Start over</button></div>
+    <div class="segs" id="segs"><button class="segb" data-b="k" type="button">TK–K</button><button class="segb" data-b="e" type="button">Grades 1–5</button><button class="segb" data-b="6" type="button">Grade 6</button><button class="segb" data-b="p" type="button">Parent</button></div>
+    <div class="cols"><div class="dev" id="dev"></div><aside class="notes" id="notes"></aside></div>
+  </section>
+</div>
+
+<script src="mt_a5.js"></script>
+<script>
+(function(){
+"use strict";
+const CH={jack:['J','#00A34D','Jack','data_stories_assets/h_jack.png'],liwei:['LW','#FF4C00','Li-Wei','data_stories_assets/h_liwei.png'],leeko:['L','#0076CE','Leeko','data_stories_assets/h_leeko.png'],uncle_bob:['UB','#4A25AA','Uncle Bob','data_stories_assets/h_uncle_bob.png'],camila:['C','#F8951D','Camila','data_stories_assets/h_camila.png'],kamara:['K','#4A25AA','Kamara','data_stories_assets/h_kamara.png'],marisol:['M','#F8951D','Marisol','data_stories_assets/h_marisol.png'],liberty:['Lb','#0076CE','Liberty',null],rose:['R','#E0457B','Rose',null]};
+const av=(k,cls)=>{const c=CH[k];return c[3]?`<span class="av ${cls||''}"><img src="${c[3]}" alt="${c[2]}"></span>`:`<span class="av ${cls||''}" style="background:${c[1]}">${c[0]}</span>`};
+const face=k=>{const c=CH[k];return c[3]?`<img src="${c[3]}" alt="${c[2]}">`:`<span class="av" style="width:100%;height:100%;background:${c[1]};font-size:22px">${c[0]}</span>`};
+/* ---------- MathTalk icon art (mt_icons/ PNGs from the Figma icon set, plus inline ones) ---------- */
+const XS={family:'<svg viewBox="0 0 72 72"><circle cx="22" cy="21" r="9" fill="#7B4FD0"/><path d="M8 58c0-11 6-20 14-20s14 9 14 20z" fill="#7B4FD0"/><circle cx="50" cy="21" r="9" fill="#F26A4B"/><path d="M36 58c0-11 6-20 14-20s14 9 14 20z" fill="#F26A4B"/><circle cx="36" cy="40" r="7" fill="#F0B432"/><path d="M25 65c0-8 5-14 11-14s11 6 11 14z" fill="#F0B432"/></svg>',picture:'<svg viewBox="0 0 72 72"><rect x="8" y="14" width="56" height="44" rx="8" fill="#22B8E6"/><circle cx="48" cy="28" r="6" fill="#F0B432"/><path d="M8 50l16-16 14 14 8-8 18 18H16a8 8 0 0 1-8-8z" fill="#3DB36B"/></svg>',gift:'<svg viewBox="0 0 72 72"><rect x="10" y="28" width="52" height="14" rx="3" fill="#C94A2E"/><rect x="14" y="40" width="44" height="24" rx="3" fill="#F26A4B"/><rect x="32" y="28" width="8" height="36" fill="#F0B432"/><path d="M36 28c-4-10-16-14-16-6s10 6 16 6zm0 0c4-10 16-14 16-6s-10 6-16 6z" fill="#F0B432"/></svg>',book:'<svg viewBox="0 0 72 72"><path d="M36 18c-8-5-18-6-28-4v40c10-2 20-1 28 4z" fill="#22B8E6"/><path d="M36 18c8-5 18-6 28-4v40c-10-2-20-1-28 4z" fill="#F26A4B"/><path d="M36 18v40" stroke="#2B3A67" stroke-width="3"/><path d="M14 25c6-1 12 0 16 2M14 33c6-1 12 0 16 2M14 41c6-1 12 0 16 2M42 27c4-2 10-3 16-2M42 35c4-2 10-3 16-2M42 43c4-2 10-3 16-2" stroke="#FFF4DC" stroke-width="3" stroke-linecap="round"/></svg>'};
+/* Art direction pass (Oct 3): emoji markers and drawing glyphs become A5 stickers */
+const A5IMG=(n,x,y,z)=>window.MTA5&&MTA5.has(n)?`<image href="${MTA5.uri(n)}" x="${x}" y="${y}" width="${z}" height="${z}"/>`:'';
+const NU={'🔵':'dot_blue','🔴':'dot_red','🍌':'banana','🐇':'rabbit','➖':'tilt'};
+const nu=e=>NU[e]&&window.MTA5&&MTA5.has(NU[e])?ic(NU[e],'numi'):e;
+/* MathTalk A5 art (Omo, Oct 1): every icon comes from mt_a5.js; PNG/inline set stays as a fallback */
+const ic=(n,c)=>window.MTA5&&MTA5.has(n)?`<span class="mi ${c||''}" aria-hidden="true">${MTA5.svg(n)}</span>`:XS[n]?`<span class="mi ${c||''}" aria-hidden="true">${XS[n]}</span>`:`<img class="mi ${c||''}" src="mt_icons/${n}.png" alt="" aria-hidden="true">`;
+const TOOLS={snap:['Snap',ic('snap')],draw:['Draw',ic('draw')],write:['Write',ic('journal')],voice:['Voice',ic('voice')],mu:['Measure Up',ic('measure')],tilt:['Tilt Meter',ic('tilt')],motion:['Motion Math',ic('motion')],ds:['Data Stories',ic('data')],circle:['Circle Art',ic('circleart')],mg:['MathGlasses',ic('mathglasses')]};
+const BKEY={snap:'snap',draw:'draw',write:'journal',voice:'voice',mu:'measure',tilt:'tilt',motion:'motion',ds:'data',circle:'circleart',mg:'mathglasses'};
+const bkey=n=>{const k=Object.keys(TB).find(k=>TB[k]===n);return k?BKEY[k]:'star'};
+const TB={snap:'Sharp Eye',draw:'Idea Sketcher',voice:'Math Talker',write:'Math Talker',mu:'Size-Up Scout',tilt:'Level Head',motion:'Pace Setter',ds:'Data Storyteller',circle:'Star Maker',mg:'Sharp Eye'};
+const vol='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L13 5v14l-5.5-4.5H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/></svg>';
+/* ---------- drawn stand-ins for photos and drawings ---------- */
+const SV={
+ spoons:()=>{let s='<svg viewBox="0 0 320 200" role="img" aria-label="Photo: plates and spoons on a table, each with a dot"><rect width="320" height="200" fill="#C98E5A"/><rect x="0" y="0" width="320" height="200" fill="url(#g)" opacity=".15"/>';[[60,70],[140,60],[220,74],[110,145],[200,140]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="30" fill="#FAF7F0" stroke="#E4DCCB" stroke-width="3"/><circle cx="${x}" cy="${y}" r="7" fill="#0076CE"/>`);[[268,50],[270,110],[40,150]].forEach(([x,y])=>s+=`<g transform="rotate(-20 ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="9" ry="13" fill="#C9CED6"/><rect x="${x-2.5}" y="${y+10}" width="5" height="34" rx="2" fill="#C9CED6"/></g><circle cx="${x+8}" cy="${y-4}" r="7" fill="#FF4C00"/>`);return s+'</svg>'},
+ bugs:()=>'<svg viewBox="0 0 320 200" role="img" aria-label="Drawing: two ladybugs, one with 7 spots and one with 2"><rect width="320" height="200" fill="#FFFDF6"/><g fill="none" stroke-width="5" stroke-linecap="round"><ellipse cx="95" cy="110" rx="58" ry="50" stroke="#E0245E" fill="#FF5A6E"/><path d="M95 60 V160" stroke="#1F1A33"/><circle cx="95" cy="55" r="18" stroke="#1F1A33" fill="#1F1A33"/><ellipse cx="230" cy="115" rx="50" ry="44" stroke="#E0245E" fill="#FF5A6E"/><path d="M230 71 V159" stroke="#1F1A33"/><circle cx="230" cy="68" r="16" stroke="#1F1A33" fill="#1F1A33"/></g>'+[[70,90],[118,88],[66,125],[122,124],[80,150],[110,150],[95,108]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#1F1A33"/>`).join('')+'<circle cx="208" cy="110" r="8" fill="#1F1A33"/><circle cx="252" cy="120" r="8" fill="#1F1A33"/></svg>',
+ toys:()=>{const R=[['car',3],['dinosaur',2],['soccer',4]];let s='<svg viewBox="0 0 320 200" role="img" aria-label="Data Stories chart: cars 3, dinosaurs 2, balls 4, one bar per kind">';R.forEach(([e,n],i)=>{const y=40+i*56;s+=`<rect x="10" y="${y-26}" width="300" height="48" rx="12" fill="${['#EAF3FF','#EAFBF1','#FFF3DE'][i]}"/>`;for(let k=0;k<n;k++)s+=A5IMG(e,14+k*44,y-21,42);s+=`<text x="296" y="${y+10}" text-anchor="end" font-family="Poppins" font-weight="800" font-size="26" fill="#1F1A33">${n}</text>`});return s+'</svg>'},
+ steps:()=>{let s='<svg viewBox="0 0 320 200" role="img" aria-label="Motion Math: 10 footprints from the bed to the door"><rect width="320" height="200" fill="#F2F7EE"/><rect x="14" y="70" width="46" height="70" rx="8" fill="#8FA7D9"/><rect x="270" y="46" width="36" height="110" rx="4" fill="#A86B3C"/><circle cx="298" cy="104" r="3" fill="#FFDF58"/>';for(let i=0;i<10;i++){const x=72+i*20,y=i%2?112:92;s+=`<ellipse cx="${x}" cy="${y}" rx="6" ry="9" fill="${i%2?'#9CC9A9':'#3F8F5B'}"/>`}return s+'</svg>'},
+ notes:()=>{let s='<svg viewBox="0 0 320 120" role="img" aria-label="Voice: ten notes counted out loud"><rect width="320" height="120" fill="#FFF6FA"/>';for(let i=0;i<10;i++)s+=A5IMG('music',12+i*30,44-(i%3)*12,30);return s+'</svg>'},
+ tent:()=>'<svg viewBox="0 0 320 190" role="img" aria-label="Motion Math path: a rectangle 14 feet by 10 feet"><rect width="320" height="190" fill="#FFF7E6"/><g stroke="#F1E7D2">'+Array.from({length:18},(_,i)=>`<line x1="${i*18}" y1="0" x2="${i*18}" y2="190"/>`).join('')+Array.from({length:11},(_,i)=>`<line x1="0" y1="${i*18}" x2="320" y2="${i*18}"/>`).join('')+'</g><polyline points="60,150 256,150 256,38 60,38 60,150" fill="none" stroke="#7B5EA7" stroke-width="5" stroke-linejoin="round"/><circle cx="60" cy="150" r="8" fill="#3F8F5B"/><circle cx="60" cy="140" r="8" fill="#E07A5F"/><rect x="128" y="154" width="60" height="22" rx="11" fill="#fff" stroke="#DDD9CE"/><text x="158" y="170" text-anchor="middle" font-family="Poppins" font-size="13" font-weight="800" fill="#5A3F86">14 ft</text><rect x="262" y="84" width="52" height="22" rx="11" fill="#fff" stroke="#DDD9CE"/><text x="288" y="100" text-anchor="middle" font-family="Poppins" font-size="13" font-weight="800" fill="#5A3F86">10 ft</text></svg>',
+ rug:()=>'<svg viewBox="0 0 320 190" role="img" aria-label="Photo: a bedroom floor with a rug, measured with Measure Up"><rect width="320" height="190" fill="#E9DCC8"/><rect x="0" y="0" width="320" height="46" fill="#CFE0EE"/><rect x="40" y="70" width="240" height="100" rx="6" fill="#C2477A"/><rect x="52" y="80" width="216" height="80" rx="4" fill="none" stroke="#F4C6DA" stroke-width="3" stroke-dasharray="8 6"/><line x1="40" y1="182" x2="280" y2="182" stroke="#FF6B00" stroke-width="3"/><line x1="292" y1="70" x2="292" y2="170" stroke="#FF6B00" stroke-width="3"/><rect x="132" y="170" width="56" height="20" rx="10" fill="#fff"/><text x="160" y="185" text-anchor="middle" font-family="Poppins" font-size="13" font-weight="800" fill="#1F1A33">9 ft</text><rect x="266" y="110" width="52" height="20" rx="10" fill="#fff"/><text x="292" y="125" text-anchor="middle" font-family="Poppins" font-size="13" font-weight="800" fill="#1F1A33">7 ft</text></svg>',
+ array:()=>{let s='<svg viewBox="0 0 320 190" role="img" aria-label="Photo: a building with 4 rows of 6 windows, each dotted"><rect width="320" height="190" fill="#CFE3F4"/><rect x="40" y="18" width="240" height="172" fill="#B55A3C"/>';for(let r=0;r<4;r++)for(let c=0;c<6;c++){const x=56+c*37,y=32+r*38;s+=`<rect x="${x}" y="${y}" width="24" height="26" rx="2" fill="#E8F2FA"/><circle cx="${x+12}" cy="${y+13}" r="5" fill="${['#0076CE','#FF4C00','#00A86B','#4A25AA'][r]}"/>`}return s+'</svg>'},
+ bars:()=>{const D=[['Mon',20],['Tue',35],['Wed',30],['Thu',45],['Fri',25]];let s='<svg viewBox="0 0 320 190" role="img" aria-label="Data Stories chart: reading minutes Monday to Friday">';[0,10,20,30,40,50].forEach(v=>{const y=160-v*2.6;s+=`<line x1="40" y1="${y}" x2="310" y2="${y}" stroke="#E6E1F2"/><text x="32" y="${y+4}" text-anchor="end" font-size="11" fill="#6B6585">${v}</text>`});D.forEach(([d,v],i)=>{const x=54+i*52;s+=`<rect x="${x}" y="${160-v*2.6}" width="34" height="${v*2.6}" rx="5" fill="${['#0076CE','#FF4C00','#00C65E','#4A25AA','#F8951D'][i]}"/><text x="${x+17}" y="${154-v*2.6}" text-anchor="middle" font-family="Poppins" font-size="13" font-weight="800" fill="#1F1A33">${v}</text><text x="${x+17}" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#1F1A33">${d}</text>`});return s+'</svg>'},
+ star:()=>{const n=10,k=3,cx=160,cy=95,r=78;const P=i=>[cx+r*Math.sin(2*Math.PI*i/n),cy-r*Math.cos(2*Math.PI*i/n)];let pts=[];for(let i=0;i<=n;i++)pts.push(P((i*k)%n).join(','));let s=`<svg viewBox="0 0 320 190" role="img" aria-label="Circle Art: 10 dots, skip 3, a ten-pointed star"><rect width="320" height="190" fill="#1F1A33"/><polyline points="${pts.join(' ')}" fill="rgba(255,223,88,.25)" stroke="#FFDF58" stroke-width="3" stroke-linejoin="round"/>`;for(let i=0;i<n;i++){const [x,y]=P(i);s+=`<circle cx="${x}" cy="${y}" r="6" fill="#fff"/>`}return s+'</svg>'},
+ garden:()=>{let s='<svg viewBox="0 0 320 190" role="img" aria-label="Drawing on area paper: 24 square plots, 4 rows of 6, along a fence"><rect width="320" height="190" fill="#FFFDF6"/>';for(let i=0;i<=16;i++)s+=`<line x1="${i*20}" y1="0" x2="${i*20}" y2="190" stroke="#E6EEF7"/>`;for(let j=0;j<=9;j++)s+=`<line x1="0" y1="${j*20+10}" x2="320" y2="${j*20+10}" stroke="#E6EEF7"/>`;s+='<path d="M20 22 H300" stroke="#8A5634" stroke-width="6"/>';for(let r=0;r<4;r++)for(let c=0;c<6;c++)s+=`<rect x="${80+c*20}" y="${50+r*20}" width="20" height="20" fill="${(r+c)%2?'#9CD68A':'#6FBF5A'}" stroke="#3F8F4A"/>`;return s+'<text x="300" y="42" text-anchor="end" font-family="Poppins" font-size="13" font-weight="800" fill="#8A5634">fence</text></svg>'},
+ free:()=>'<svg viewBox="0 0 320 190" role="img" aria-label="Drawing: a house made of shapes"><rect width="320" height="190" fill="#FFFDF6"/><g fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="100" y="86" width="120" height="84" stroke="#0076CE"/><path d="M92 90 L160 34 L228 90" stroke="#FF4C00"/><rect x="146" y="120" width="28" height="50" stroke="#4A25AA"/><circle cx="252" cy="44" r="18" stroke="#F8951D"/></g></svg>',
+ tilt:()=>'<svg viewBox="0 0 320 170" role="img" aria-label="Tilt Meter: a corner where two tiles meet, 90 degrees"><rect width="320" height="170" fill="#EEF2F6"/><rect x="40" y="20" width="120" height="120" fill="#D9E3EC" stroke="#9FB2C4" stroke-width="3"/><rect x="160" y="20" width="120" height="120" fill="#E8EEF3" stroke="#9FB2C4" stroke-width="3"/><path d="M160 140 V100 A40 40 0 0 1 200 140 Z" fill="rgba(0,168,107,.3)" stroke="#00A86B" stroke-width="3"/></svg>'};
+/* drawn stand-ins for the Math Shorts */
+const BAN=n=>{let s=`<svg viewBox="0 0 320 180" role="img" aria-label="Photo: a bunch of ${n} bananas"><rect width="320" height="180" fill="#FFF4D6"/><rect y="140" width="320" height="40" fill="#E8D3A8"/>`;const w=240/n;for(let i=0;i<n;i++){const x=40+w*i+w/2;s+=`<path d="M${x-24} 62 Q${x} 150 ${x+24} 62 Q${x} 112 ${x-24} 62Z" fill="#FFD23F" stroke="#C9A100" stroke-width="3" stroke-linejoin="round"/><rect x="${x+18}" y="52" width="7" height="14" rx="2" fill="#7A5A1E" transform="rotate(20 ${x+21} 59)"/>`}return s+'</svg>'};
+Object.assign(SV,{bananas:()=>BAN(5),bananas4:()=>BAN(4),
+ boots:()=>'<svg viewBox="0 0 320 190" role="img" aria-label="Drawing: a little red boot next to a big blue boot"><rect width="320" height="190" fill="#FFFDF6"/><ellipse cx="160" cy="170" rx="140" ry="10" fill="#CFE3F4"/><g stroke-width="5" stroke-linejoin="round"><path d="M60 90 V160 H130 V140 Q110 132 96 132 V90 Z" fill="#E0245E" stroke="#9E1540"/><path d="M180 40 V162 H290 V132 Q258 118 230 118 V40 Z" fill="#0076CE" stroke="#004F8A"/></g></svg>',
+ basket:()=>'<svg viewBox="0 0 320 190" role="img" aria-label="Drawing: a basket with four bananas and a picture of a puddle"><rect width="320" height="190" fill="#FFFDF6"/><path d="M50 90 H270 L246 172 H74 Z" fill="#D9A45B" stroke="#8A5634" stroke-width="5" stroke-linejoin="round"/><path d="M90 90 Q160 10 230 90" fill="none" stroke="#8A5634" stroke-width="6"/>'+[100,135,170,205].map(x=>`<path d="M${x-16} 70 Q${x} 118 ${x+16} 70 Q${x} 96 ${x-16} 70Z" fill="#FFD23F" stroke="#C9A100" stroke-width="3"/>`).join('')+'<rect x="226" y="54" width="62" height="46" rx="4" fill="#fff" stroke="#6B6585" stroke-width="3"/><ellipse cx="257" cy="80" rx="22" ry="9" fill="#7FB8E6"/></svg>',
+ chairs:()=>{let s='<svg viewBox="0 0 320 190" role="img" aria-label="Photo: 5 stacks of 4 folding chairs against a store wall"><rect width="320" height="190" fill="#E9E1D4"/><rect y="160" width="320" height="30" fill="#A39C8E"/>';for(let c=0;c<5;c++)for(let r=0;r<4;r++){const x=28+c*56,y=132-r*26;s+=`<rect x="${x}" y="${y}" width="42" height="22" rx="4" fill="${['#2F6FB3','#3B82C4','#2F6FB3','#3B82C4'][r]}" stroke="#1D4A7A" stroke-width="2"/>`}return s+'</svg>'},
+ rows:()=>{let s='<svg viewBox="0 0 320 190" role="img" aria-label="Drawing: 30 chairs as dots, 5 rows of 6"><rect width="320" height="190" fill="#FFFDF6"/>';for(let r=0;r<5;r++)for(let c=0;c<6;c++)s+=`<circle cx="${60+c*40}" cy="${30+r*32}" r="11" fill="${r<3||(r===3&&c<2)?'#0076CE':'#FF4C00'}"/>`;return s+'</svg>'},
+ circles:()=>{let s='<svg viewBox="0 0 320 190" role="img" aria-label="Drawing: two circles of 15 chairs each"><rect width="320" height="190" fill="#FFFDF6"/>';[85,235].forEach((cx,j)=>{for(let i=0;i<15;i++){const a=2*Math.PI*i/15;s+=`<circle cx="${cx+62*Math.sin(a)}" cy="${95-62*Math.cos(a)}" r="8" fill="${j?'#FF4C00':'#0076CE'}"/>`}s+=`<text x="${cx}" y="104" text-anchor="middle" font-family="Poppins" font-size="26" font-weight="800" fill="#1F1A33">15</text>`});return s+'</svg>'}});
+SV.kitchen=()=>'<svg viewBox="0 0 320 190" role="img" aria-label="Measure Up: a kitchen counter 6 feet by 2 feet and a stove 2 feet by 2 feet"><rect width="320" height="190" fill="#EFE7DA"/><rect x="0" y="0" width="320" height="60" fill="#D6E4EE"/><rect x="30" y="80" width="190" height="64" rx="4" fill="#C9A77C" stroke="#8A6A45" stroke-width="3"/><rect x="226" y="80" width="64" height="64" rx="4" fill="#5A5F6B" stroke="#33363D" stroke-width="3"/>'+[242,274].map(x=>`<circle cx="${x}" cy="98" r="9" fill="none" stroke="#FF6B00" stroke-width="3"/><circle cx="${x}" cy="126" r="9" fill="none" stroke="#FF6B00" stroke-width="3"/>`).join('')+'<line x1="30" y1="160" x2="220" y2="160" stroke="#FF6B00" stroke-width="3"/><rect x="100" y="150" width="50" height="20" rx="10" fill="#fff"/><text x="125" y="165" text-anchor="middle" font-family="Poppins" font-size="13" font-weight="800" fill="#1F1A33">6 ft</text><rect x="4" y="100" width="40" height="20" rx="10" fill="#fff"/><text x="24" y="115" text-anchor="middle" font-family="Poppins" font-size="13" font-weight="800" fill="#1F1A33">2 ft</text><rect x="234" y="150" width="50" height="20" rx="10" fill="#fff"/><text x="259" y="165" text-anchor="middle" font-family="Poppins" font-size="13" font-weight="800" fill="#1F1A33">2×2</text></svg>';
+SV.speeds=()=>{const D=[4.3,4.9,3.9,5.2,4.6];let s='<svg viewBox="0 0 320 190" role="img" aria-label="Data Stories chart: five walking speeds in feet per second">';[0,2,4,6].forEach(v=>{const y=160-v*22;s+=`<line x1="40" y1="${y}" x2="310" y2="${y}" stroke="#E6E1F2"/><text x="32" y="${y+4}" text-anchor="end" font-size="11" fill="#6B6585">${v}</text>`});D.forEach((v,i)=>{const x=56+i*52;s+=`<rect x="${x}" y="${160-v*22}" width="34" height="${v*22}" rx="5" fill="${['#0076CE','#FF4C00','#00C65E','#4A25AA','#F8951D'][i]}"/><text x="${x+17}" y="${154-v*22}" text-anchor="middle" font-family="Poppins" font-size="13" font-weight="800" fill="#1F1A33">${v}</text>`});return s+'<text x="175" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#6B6585">ft/s · 5 walkers, 60 feet</text></svg>'};
+/* ---------- sample content: October tool activities from Airtable ---------- */
+const K_ENTRIES=()=>[
+ {id:'k1',t:'A Spoon for Everyone',tool:'snap',ch:'camila',when:'Today',p:'Snap the spoons and the plates. Dot each one.',line:'At family dinner, Abuela says there should be a spoon for everyone. ¡A ver! Did we set enough?',q:'Are there more spoons or more plates? What would make them the same?',blocks:[{type:'snap',svg:'spoons',nums:[['🔵','5 plates'],['🔴','3 spoons']]},{type:'voice',text:'There are more plates. Two spoons are missing.'}],thread:[]},
+ {id:'k2',t:'Ladybug Cousins',tool:'draw',ch:'jack',when:'Today',p:'Draw two bugs with different numbers of spots.',line:'I saw a ladybug with 7 spots and one with 2 spots. Maybe they’re cousins!',q:'Which bug has more spots? Who would you show your bugs to?',blocks:[{type:'draw',svg:'bugs'}],thread:[]},
+ {id:'k3',t:'Toy Box Count',tool:'ds',ch:'jack',when:'Yesterday',p:'Count the toys in one box, by kind.',line:'My toy box has cars, dinosaurs and balls. I want to know which I have the most of.',q:'Which kind has the most? Are any the same?',blocks:[{type:'ds',svg:'toys',story:'Toy box'}],thread:[]},
+ {id:'k4',t:'Ten Steps Away',tool:'motion',ch:'marisol',when:'Yesterday',p:'Find a place that is about 10 steps away.',line:'From my bed to my door is 10 steps. Always 10!',q:'Was it more or fewer than 10 steps? What else is 10 steps away?',blocks:[{type:'motion',svg:'steps',big:'10',unit:(ic('trails')+' steps')}],thread:[]},
+ {id:'k5',t:'Ten Long Notes',tool:'voice',ch:'marisol',when:'This week',p:'Count something up to 10 out loud.',line:'I play 10 long notes every morning. Sometimes I lose count and start again.',q:'What was the last number you said? What does it tell you?',blocks:[{type:'voice',text:'One, two, three, four, five, six, seven, eight, nine, ten!'}],thread:[]}];
+const K_MISSION={t:'Count with Me!',ch:'kamara',done:3,of:5,p:'Count your toys out loud. Snap them!',line:'Let’s count together! Show me how many.',q:'How many did you count? How do you know?'};
+const E_ENTRIES=()=>[
+ {id:'e1',t:'Will the Tent Fit?',tool:'motion',ch:'camila',group:'Today',time:'4:15 PM',pin:true,line:'We want to put up a tent for a campout. ¿Cabe? Will it fit?',p:'Walk the length and the width of an open space, like a room, a hallway or a yard.',q:'How would you describe the space in your own words? About how many feet long and wide is it?',
+  thread:[{k:'blk',type:'motion',svg:'tent',nums:[['Length','14 ft'],['Width','10 ft'],['Steps','24']]},{k:'blk',type:'voice',text:'The living room is fourteen feet long and ten feet wide. Our tent is smaller, so I think it fits.'},{k:'ch',ch:'camila',text:'Fourteen by ten gives the tent a lot of room. <q>If your tent is 9 feet long, how much space is left at the end?</q>'}],
+  fam:{who:'Mom',react:'heart',say:'Our tent is 9 feet long! Let’s check.'}},
+ {id:'e2',t:'Dream Rug',tool:'mu',ch:'liwei',group:'Today',time:'11:02 AM',line:'My bedroom floor looks so empty. I’m dreaming of a rug that covers almost all of it.',p:'Measure the area of a floor or a table.',q:'How would you describe the size of your rug to someone at a store? About how many square feet is it?',
+  thread:[{k:'blk',type:'mu',svg:'rug',nums:[['Length','9 ft'],['Width','7 ft'],['Area','63 sq ft']]}],fam:null},
+ {id:'e3',t:'Breakfast Array',tool:'snap',ch:'liwei',group:'This Week',time:'Tue',line:'The windows on the building across the street are an array. I count them every morning at breakfast.',p:'Snap something built in rows and columns.',q:'How would you describe the pattern in your own words? What is the fastest way you found to count them all?',
+  thread:[{k:'blk',type:'snap',svg:'array',nums:[['Rows','4'],['In each row','6'],['Dots','24']]},{k:'blk',type:'write',text:'4 rows of 6. I counted by 6s: 6, 12, 18, 24.'}],fam:{who:'Dad',react:'good',say:''}},
+ {id:'e4',t:'Minutes That Add Up',tool:'ds',ch:'camila',group:'This Week',time:'Mon',cb:'Grand Totaler',line:'Rose and I read every night this week. Mom wants the totals for her spreadsheet, rounded.',p:'Track something your family counts this week, like minutes or pages. Round each total to the nearest ten.',q:'What story does your chart tell? About how many in all?',
+  thread:[{k:'blk',type:'ds',svg:'bars',story:'Minutes That Add Up',nums:[['Days','5'],['Total','155 min']]}],fam:null},
+ {id:'e5',t:'A Logo for the Crew',tool:'circle',ch:'kamara',group:'This Week',time:'Mon',line:'I’m making a logo for Marisol and the crew. It needs a shape that repeats, like a chorus.',p:'Make a shape by skipping around the circle.',q:'What would you call the shape you made? What happens with a different skip?',
+  thread:[{k:'blk',type:'circle',svg:'star',nums:[['Dots','10'],['Skip','3']]}],fam:null},
+ {id:'e6',t:'My house of shapes',tool:'draw',ch:null,group:'This Week',time:'Sun',free:true,thread:[{k:'blk',type:'draw',svg:'free'}],fam:null}];
+/* Math Shorts (pilot: fully free). Only page 1 is fixed. Every later page is written by the narrator from the child's work and the tradition's next beat.
+   The pages below are ONE sample path; r = sample child answers per turn, f = the narrator's follow-up after each turn, from = what framed the page. */
+const SHORTS={
+ k:{t:'Shape Shoppers',ch:'uncle_bob',trad:'Call-and-response',min:1,close:'And there the story sits down to rest. Now it belongs to you.',
+  pages:[
+   {beat:'Opening (fixed)',ch:'jack',p:'My picnic basket is empty, and the picnic is today! Chit Chit and I are at the food market to fill it. What do you see first?',r:[{say:'Bananas! They look like a smile.',pic:'bananas'}],math:['noticing'],from:'the fixed opening (the mission card)'},
+   {beat:'Call 1',ch:'uncle_bob',call:true,p:'A banana smile! When I was little, my dad and I counted the bananas at the store on our block. How many smiles are in your bunch? Touch each one.',r:[{say:'One, two, three, four, five!',pic:'bananas',nums:[['🍌','5']]}],math:['counting to 5'],from:'the child’s “banana smile” + the call that opens each beat'},
+   {beat:'Call 2',ch:'uncle_bob',call:true,p:'Five smiles. Uh-oh, Chit Chit took one to wear as a hat! How many smiles are still in the bunch?',r:[{say:'Four! Chit Chit is silly. Look, a puddle! My boots are red.',pic:'bananas4',nums:[['🍌','4']]}],math:['one less (5 → 4)'],from:'the child’s count of 5 + Chit Chit’s mischief'},
+   {beat:'Call 3 · the child steers',ch:'uncle_bob',call:true,p:'Red boots, splash! Jack’s boots are blue. Stand your boot next to Jack’s. Whose boot is bigger?',r:[{say:'Mine is little. Jack’s is big.',pic:'boots'}],math:['big and little'],from:'the puddle and red boots (the child took the story there)'},
+   {beat:'Ending (open)',ch:'uncle_bob',p:'The story is almost home. What goes in Jack’s basket last? Draw it and tell me.',r:[{say:'Four bananas and a picture of the puddle!',pic:'basket'}],math:['counting (4)'],from:'everything found so far + an open ending'}]},
+ e:{t:'Equal Groups Explorer',ch:'camila',trad:'Cuento',min:2,close:'<i>Y colorín colorado, este cuento se ha acabado.</i>',
+  pages:[
+   {beat:'Opening (fixed)',ch:'leeko',p:'The corner store is stocking up for Saturday’s block party, and I’m helping. Almost everything here comes in equal groups: 6 eggs, 4 rolls, 8 juice boxes. <q>Where do you spot multiplication first?</q>',
+    f:['Five stacks of four. <q>How could you check it’s 20 without counting every chair?</q>'],
+    r:[{say:'Folding chairs by the wall. 5 stacks of 4 chairs = 20.',pic:'chairs',nums:[['Stacks','5'],['In each','4'],['Chairs','20']]},{say:'I skip-counted by 4: 4, 8, 12, 16, 20.'}],math:['equal groups','skip-counting by 4'],from:'the fixed opening (the mission card)'},
+   {beat:'Había una vez · the trouble',ch:'camila',p:'<i>Había una vez</i> a block party with 20 chairs and 30 neighbors. ¡Ay! That’s the trouble. <q>How many more chairs does the block need?</q>',
+    f:['<i>Diez más.</i> <q>How would you set all 30 out in equal rows?</q>'],
+    r:[{say:'10 more. 30 take away 20 is 10.'},{say:'5 rows of 6. Or can the chairs go in a circle? Circles are friendlier.',pic:'rows',nums:[['Rows','5'],['In each row','6'],['Chairs','30']]}],math:['how many more (30 − 20)','arrays: 5 rows of 6'],from:'the child’s 20 chairs + the cuento’s first beat, a trouble'},
+   {beat:'The trouble grows',ch:'camila',p:'A circle, so everyone faces each other. The sidewalk only fits circles of 15 chairs. <q>How many circles will 30 neighbors need?</q>',
+    f:['<i>Dos círculos.</i> <q>Is every circle the same size? How do you know?</q>'],
+    r:[{say:'2 circles.'},{say:'15 and 15. Same! 15 + 15 = 30.',pic:'circles',nums:[['Circles','2'],['In each','15']]}],math:['30 as 2 equal groups'],from:'the child’s circle idea (they steered) + the next beat, the trouble grows'},
+   {beat:'The fix',ch:'camila',p:'The fix is working. Now the juice arrives in 6-packs, one juice for every chair. <q>How many 6-packs does the party need?</q>',
+    f:['<i>Cinco.</i> <q>How else could you show it?</q>'],
+    r:[{say:'5 six-packs.'},{say:'5 × 6 = 30. 6, 12, 18, 24, 30.'}],math:['5 × 6','skip-counting by 6'],from:'the 30 chairs in two circles + the next beat, the fix'},
+   {beat:'Ending (open) · the dicho',ch:'camila',p:'Every cuento ends with a dicho. <i>Poco a poco se va lejos.</i> <i>Más vale maña que fuerza.</i> <q>Which one fits your math, or what would yours be?</q>',
+    f:['Six by six, everyone sits. <q>Who at the party should hear your dicho?</q>'],
+    r:[{say:'My dicho: Six by six, everyone sits.'},{say:'Leeko! He can put it on the store sign.'}],math:[],from:'the 6-packs + the cuento’s closing beat, the dicho'}]}};
+SHORTS['6']={t:'Kitchen Math',ch:'rose',trad:'Circle story',min:2,close:'Presente. You’re at that table too now.',
+  pages:[
+   {beat:'Frame (fixed opening)',ch:'uncle_bob',p:'Growing up in Harlem, I’d walk the block with my father visiting older friends. Somebody was always cooking, in kitchens barely wider than my arms, and nobody left hungry. Article 25 says everyone has a right to adequate food. <q>What does the space a family cooks in have to do with that right?</q>',
+    f:['Tiny, with two cooks in it. <q>Who decides who cooks when?</q>'],
+    r:[{say:'Our kitchen is tiny, and my mom and my uncle both cook.'},{say:'Whoever gets home first. On weekends we all cook together and it gets crowded.'}],math:['noticing space and people'],from:'the fixed opening (the mission card, rewritten Sep 30)'},
+   {beat:'First voice: your kitchen',ch:'rose',p:'In my grandmother’s house in Bahia, the kitchen was one room, and the whole street passed through it. A circle starts with one voice, and yours goes first. <q>When you’re all cooking on a weekend, how much space does each cook get?</q>',
+    f:['About five and a third square feet each. <q>What does that feel like when you’re standing in it?</q>'],
+    r:[{say:'Counter 6 × 2 and stove 2 × 2. 12 + 4 = 16 sq ft. 3 cooks, so about 5.3 each.',pic:'kitchen',nums:[['Counter','12 sq ft'],['Stove','4 sq ft'],['Per cook','5.3 sq ft']]},{say:'Elbows. We bump elbows. But it’s fun. My cousin does the rice.'}],math:['area of combined surfaces','unit rate per cook'],from:'the child’s crowded weekend kitchen + the circle’s first voice'},
+   {beat:'The circle widens: your crew',ch:'rose',p:'A circle needs more than one voice. <q>How big are two kitchens in your crew, and how many people cook in each?</q>',
+    f:['Three kitchens, side by side. <q>What do you notice when you count per cook?</q>'],
+    r:[{say:'Dev’s is 20 square feet with 2 cooks. Ana’s is 9 square feet with 4 cooks.'},{say:'Me 5.3. Dev 10. Ana 2.25. Ana has the least space, but she says her family makes the most food. They cook in turns.',nums:[['Me','5.3'],['Dev','10'],['Ana','2.25']]}],math:['comparing unit rates','dividing with decimals'],from:'the child’s 5.3 sq ft per cook + the circle widening'},
+   {beat:'The turn: the world’s kitchens',ch:'rose',p:'Three more voices for the circle: about 50 square feet per person in Stockholm, 18 in Mexico City, 6 in Dhaka. <q>Where do your crew’s kitchens sit?</q>',
+    f:['Close to Dhaka, and nobody at your tables goes hungry. <q>What is Ana’s family doing that the number doesn’t show?</q>'],
+    r:[{say:'All three of us are closer to Dhaka than to Stockholm.'},{say:'Taking turns. Time is like extra space.'}],math:['comparing against world data'],from:'the crew’s three rates + the turn to world data'},
+   {beat:'Ubuntu reflection: the circle closes',ch:'rose',p:'The circle comes back around to you. Somewhere tonight a family is cooking in six square feet. Now you have your number and your crew’s. <q>What would you ask them, or tell whoever designs kitchens?</q>',
+    f:['Count the cooks. <q>Who else should hear that?</q>'],
+    r:[{say:'Ask them: what one tool saves the most space? Tell designers: count the cooks, not just the people.'},{say:'Ana’s building manager.'}],math:[],from:'“time is like extra space” + the circle closing'}]};
+const E6_MISSIONS=[{id:'m6',t:'Kitchen Math',ch:'rose',short:'6'}];
+const E6_ENTRIES=()=>[{id:'g1',t:'Walk 60 Feet',tool:'ds',ch:'camila',group:'This Week',time:'Tue',line:'How fast does the crew walk when nobody is rushing?',p:'Time five walkers over 60 feet and find each speed.',q:'What does your chart say about a typical walking speed?',thread:[{k:'blk',type:'ds',svg:'speeds',story:'Walking speeds',nums:[['Walkers','5'],['Average','4.6 ft/s']]}],fam:null}];
+const E_MISSIONS=[
+ {id:'m0',t:'Equal Groups Explorer',ch:'camila',short:'e'},
+ {id:'m1',t:'Garden Plots',tag:'area',ch:'liwei',task:2,of:3,line:'I’m designing a garden with my grandma. She wants 24 square plots, and I want them to fit along our fence.',p:'Draw your garden on area paper. Find its area.',q:'What do you notice about your garden’s shape? Who would you plan it with?',
+  goals:[{t:'Draw your plots on area paper',need:'draw'},{t:'Find the area in square units',need:'num'},{t:'Tell who you would plan it with',need:'voice'}]},
+ {id:'m2',t:'Rows and Columns',tag:'arrays',ch:'leeko',task:3,of:3,done:true}];
+/* ---------- state ---------- */
+const dev=document.getElementById('dev');let A;const CAP=(location.hash||'')==='#cap';
+function fresh(b){if(b==='p')return {b,scr:'home',tab:'family',kid:'all',open:'f1',ov:null,feed:P_FEED(),notes:P_NOTES(),moments:P_MOMENTS(),cmDraft:{},repDraft:{},msgDraft:'',tryDraft:'',tryTool:null,toast:null,speak:null,cur:null,entries:[]};if(b==='6')return {b,scr:'home',ov:null,entries:E6_ENTRIES(),missions:JSON.parse(JSON.stringify(E6_MISSIONS)),open:null,msOpen:true,cur:null,spice:1,speak:null,toast:null,refl:null,child:'Jaylen'};return b==='k'?{b,scr:'home',ov:null,entries:K_ENTRIES(),cur:null,speak:null,rec:false,toast:null,undo:null,gw:''}:{b,scr:'home',ov:null,entries:E_ENTRIES(),missions:JSON.parse(JSON.stringify(E_MISSIONS)),open:'e1',msOpen:true,cur:null,spice:1,speak:null,toast:null,refl:null,child:'Mateo'}}
+/* new-note ids: time-based in the app; fixed counters in #cap so a capture stays finite */
+const NID=()=>CAP?(A._nid=(A._nid||0)+1):Date.now();
+const cur=()=>A.entries.find(e=>e.id===A.cur);
+const S=k=>SV[k]?SV[k]():'';
+/* ---------- Grades 1–5 ---------- */
+function eHome(){let h=`<div class="hd"><h4>MathJournal</h4><button class="hb" data-act="new">＋ New</button></div><div class="body">`;
+ h+=`<button class="sec" data-act="msToggle">${A.msOpen?'▾':'▸'} My Missions <small>${A.missions.length}</small></button>`;
+ if(A.msOpen)A.missions.forEach(m=>{if(m.short){const d=SHORTS[m.short],s=m.sh;h+=`<div class="mcard story"><div class="mrow">${av(d.ch)}<b>${d.t}</b><span class="tag">${ic('book')} Math Short</span></div><small style="color:#6B6585;font-weight:600">${!s?`A ${d.trad.toLowerCase()} · told by ${CH[d.ch][2]}`:s.ended?`The end · ${s.pg+1} pages`:`Page ${s.pg+1}`}</small><div class="prog">${d.pages.map((p,i)=>`<i class="${s&&(i<s.pg||s.ended)?'on':''}"></i>`).join('')}</div><button class="btn ${s&&s.ended?'gh':'pur'}" data-act="mission" data-id="${m.id}">${!s?'Start the story':s.ended?'Read my story':'Continue the story'}</button></div>`;return}h+=`<div class="mcard${m.done?' done':''}"><div class="mrow">${av(m.ch)}<b>${m.t}</b><span class="tag">${m.tag}</span></div><small style="color:#6B6585;font-weight:600">${m.done?`All ${m.of} tasks done`:`Task ${m.task} of ${m.of}`}</small><div class="prog">${Array.from({length:m.of},(_,i)=>`<i class="${i<(m.done?m.of:m.task-1)?'on':''}"></i>`).join('')}</div><button class="btn ${m.done?'gh':'pur'}" data-act="mission" data-id="${m.id}">${m.done?'Look back':'Continue mission'}</button></div>`});
+ ['Today','This Week'].forEach(g=>{const L=A.entries.filter(e=>e.group===g&&!e.sh).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0));if(!L.length)return;h+=`<div class="sec" style="cursor:default">${g} <small>${L.length}</small></div>`;
+  L.forEach(e=>{const o=A.open===e.id,fb=e.thread.find(x=>x.k==='blk'&&(x.svg||x.html))||e.thread.find(x=>x.k==='blk');h+=`<div class="er${e.mission?' ms':''}"><button class="erh" data-act="row" data-id="${e.id}" aria-expanded="${o}"><span class="ti">${TOOLS[e.tool][1]}</span>${e.ch?av(e.ch):''}<b>${e.t}${e.pin?(' '+ic('pin')):''}</b><small>${e.time}</small></button>${o?`<div class="erx">${fb&&(fb.svg||fb.html)?`<div class="thumbw">${fb.svg?S(fb.svg):fb.html}</div>`:''}${e.free?`<span class="chip p">Free play · counts toward ${TB[e.tool]}</span>`:''}${e.fam?`<div class="fam"><span class="fh">From your family</span><p>${ic(e.fam.react)} ${e.fam.who} reacted</p>${e.fam.say?`<p><b>${e.fam.who}:</b> ${e.fam.say}</p>`:''}</div>`:''}<div class="row2"><button class="btn gh" data-act="pin" data-id="${e.id}">${e.pin?'Unpin':(ic('pin')+' Pin')}</button><button class="btn amb" data-act="openE" data-id="${e.id}">Continue</button></div></div>`:''}</div>`})});
+ return h+`</div>`}
+function goalsDone(e){return e.mission?e.goals.filter(g=>g.done).length:0}
+/* ---------- Math Shorts (shared by TK–K and Grades 1–5) ---------- */
+const shD=e=>SHORTS[e.sh.key];
+const shPage=e=>shD(e).pages[e.sh.pg];
+const shReady=e=>e.sh.ended||e.sh.turns>=shD(e).min;
+const shLast=e=>e.sh.pg===shD(e).pages.length-1;
+function shSay(e,ch,text){e.thread.push({k:'ch',ch,text});e.sh.await=true;if(A.b==='k')A.speak='s'+(e.thread.length-1)}
+function shBlock(e,tool){const pg=shPage(e),r=pg.r[Math.min(e.sh.turns,pg.r.length-1)];if(tool==='voice'||tool==='write')return {type:tool,text:r.say};let pic=r.pic||(pg.r.find(z=>z.pic)||{}).pic;for(let j=e.sh.pg-1;!pic&&j>=0;j--)pic=(shD(e).pages[j].r.find(z=>z.pic)||{}).pic;if(['snap','draw','mg','mu'].includes(tool)&&pic)return {type:tool==='mg'?'snap':tool,svg:pic,nums:r.nums};if(r.nums&&tool!=='motion'&&tool!=='tilt')return {type:tool,text:null,nums:r.nums};return JSON.parse(JSON.stringify((A.b==='k'?ADD_K:ADD_E)[tool]))}
+/* a turn = the child's first answer after a character's prompt; extra blocks in the same turn don't add turns */
+function shAdd(e,x){const s=e.sh,pg=shPage(e);x.k='blk';x.pg=s.pg;e.thread.push(x);A.scrollEnd=true;if(!s.await||s.ended)return;s.await=false;s.turns++;x.turn=true;const f=(pg.f||[])[s.turns-1];if(s.turns<shD(e).min&&f)shSay(e,pg.ch,f)}
+/* Turn the page: records the page as complete, then the narrator frames the next page from the story so far + the tradition's next beat */
+function shTurn(e){const s=e.sh;s.log.push({pg:s.pg,turns:s.turns});s.pg++;s.turns=0;s.await=false;e.thread.push({k:'page',n:s.pg+1});const p=shPage(e);if(p.call){e.thread.push({k:'call',ch:p.ch});if(A.b==='k')A.speak='s'+(e.thread.length-1)}else shSay(e,p.ch,p.p);A.scrollEnd=true}
+function shEnd(e){const s=e.sh;if(s.ended)return;s.log.push({pg:s.pg,turns:s.turns});s.ended=true;s.await=false;e.thread.push({k:'ch',ch:shD(e).ch,text:shD(e).close,end:true})}
+function shNew(key,id){const d=SHORTS[key],p=d.pages[0],sh={key,pg:0,turns:0,await:true,log:[]};return {id,t:d.t,tool:'write',ch:d.ch,group:'Today',when:'Today',time:'Now',sh,thread:[{k:'ch',ch:p.ch,text:p.p}],blocks:[],fam:null}}
+/* Math Short story path (Omo, Oct 1: option 3). Stops are A5 page tokens; the narrator's face marks the current page. */
+const dkc=(h,f)=>{const n=parseInt(h.slice(1),16);return '#'+[n>>16,n>>8&255,n&255].map(v=>Math.round(v*(1-f)).toString(16).padStart(2,'0')).join('')};
+function pageTok(n,st,sz){const fill=st==='dn'?'#00B140':'#F3F2ED',ol=dkc(fill,.38);
+ const mark=st==='dn'?'<path d="M24 37l8 8 16-17" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>':`<text x="36" y="48" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="34" fill="#753BBD">${n}</text>`;
+ return `<svg viewBox="-4 -4 82 82" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="38" cy="38.5" r="27" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" opacity="0"/><circle cx="38" cy="38.5" r="31" fill="#753BBD" fill-opacity=".35"/><circle cx="36" cy="36" r="31" fill="#FFFFFF"/><circle cx="36" cy="36" r="27" fill="${fill}" stroke="${ol}" stroke-width="2.4"/>${mark}</svg>`}
+function storyPath(e,sz){const s=e.sh,d=shD(e),N=d.pages.length,cur=s.ended?N:s.pg;
+ const stops=d.pages.map((p,i)=>s.ended||i<s.pg?pageTok(i+1,'dn',sz):i===s.pg?`<span class="now" title="${CH[p.ch][2]}">${face(p.ch)}</span>`:pageTok(i+1,'todo',sz)).join('');
+ return `<div class="spath" role="img" aria-label="${s.ended?'Story finished':'Page '+(s.pg+1)+' of '+N+', told by '+CH[d.pages[s.pg].ch][2]}">${stops}${s.ended?`<span class="fin"><span class="now">${face(d.ch)}</span><small>THE END</small></span>`:''}</div>`}
+const pgDiv=n=>`<div class="pgdiv" aria-label="Page ${n}"><span>${ic('book')} Page ${n}</span></div>`;
+function eShort(){const e=cur(),s=e.sh,d=shD(e);let h=`<div class="hd pur"><button class="hb" data-act="home">← Back to Journal</button><span style="flex:1"></span><div class="ttl"><span class="av" style="background:#fff;color:#5B3CC4">${A.child[0]}</span><input value="${e.t}" aria-label="Story title" data-f="title"></div><div class="spice"><span class="stag">${ic('book')} A ${d.trad.toLowerCase()} · told by ${CH[d.ch][2]}</span></div>${storyPath(e,34)}</div><div class="body esh" id="ebody">${e.sharedT?`<span class="chip p shchip">${ic('check')} Shared with your teacher</span>`:''}`;
+ e.thread.forEach((x,i)=>{h+=x.k==='page'?pgDiv(x.n):x.k==='ch'?bubble(x.ch,x.text,null,'r'+i):block(x,i)});
+ h+=`<div class="sec" style="cursor:default;font-size:15px">Add to this page</div><div class="addrow">${['voice','draw','write'].map(t=>`<button data-act="add" data-v="${t}"><span>${TOOLS[t][1]}</span>${TOOLS[t][0]}</button>`).join('')}<button class="tb" data-act="toolbox"><span>${ic('tools')}</span>Toolbox</button></div>`;
+ const last=shLast(e),rdy=shReady(e),dots=`<span class="tdots">${Array.from({length:d.min},(_,i)=>`<i class="${i<s.turns||s.ended?'on':''}"></i>`).join('')}</span>`;
+ h+=`</div><div class="foot sf"><button class="btn gh" data-act="checkin"><span class="i">${ic('thinking')}</span>Check In</button><button class="btn tlk" data-act="talk"><span class="i">${ic('info')}</span>Talk to Me</button><button class="btn big ${last?'pur':'page'}${rdy&&!s.ended?' ready':''}" data-act="${last?'done':'turn'}" ${rdy?'':'disabled'}>${last?'I’m done':(ic('book')+'<span class="pl">Turn the page'+dots+'</span>')}</button></div>`;return h}
+function eEntry(){const e=cur(),ms=e.mission;if(e.sh)return eShort();let h=`<div class="hd pur">${A.fromTool&&e.id===A.fromId?`<button class="hb" data-act="toolback">← ${ic(BKEY[A.fromTool])} ${({voice:'Voice',snap:'Snap',draw:'Draw',mu:'Measure Up',tilt:'Tilt Meter',motion:'Motion Math',ds:'Data Stories',circle:'Circle Art'})[A.fromTool]}</button>`:'<button class="hb" data-act="home">← Back to Journal</button>'}<span style="flex:1"></span><div class="ttl"><span class="av" style="background:#fff;color:#5B3CC4">${A.child[0]}</span><input value="${e.t}" aria-label="Entry title" data-f="title"></div><div class="spice">${['Mild','Medium','Spicy'].map((s,i)=>`<button class="${A.spice===i?'on':''}" data-act="spice" data-v="${i}">${s}</button>`).join('')}</div></div><div class="body" id="ebody">${e.sharedT?`<span class="chip p shchip">${ic('check')} Shared with your teacher</span>`:''}`;
+ if(ms){h+=`<div class="tasks">${Array.from({length:ms.of},(_,i)=>{const n=i+1,st=n<ms.task?'dn':n===ms.task?'on':'lk';return `<button class="tk ${st}" ${st==='lk'?'disabled':''}><b>${st==='dn'?ic('check'):st==='lk'?ic('lock'):n}</b>Task ${n}</button>`}).join('')}</div>`;
+  h+=`<div class="goals"><div class="gh"><span>Task ${ms.task} goals</span><span>${goalsDone(e)} of ${e.goals.length}</span></div>${e.goals.map((g,i)=>`<button class="gl${g.done?' ok':''}" data-act="goal" data-i="${i}" aria-pressed="${!!g.done}"><span class="bx">${g.done?'✓':''}</span><span>${g.t}</span></button>`).join('')}</div>`}
+ if(e.line)h+=bubble(e.ch,e.p,e.line,'q0');
+ e.thread.forEach((x,i)=>{h+=x.k==='ch'?bubble(x.ch,x.text,null,'r'+i):block(x,i)});
+ h+=`<div class="sec" style="cursor:default;font-size:15px">Add to this entry</div><div class="addrow">${['snap','draw','write'].map(t=>`<button data-act="add" data-v="${t}"><span>${TOOLS[t][1]}</span>${TOOLS[t][0]}</button>`).join('')}<button class="tb" data-act="toolbox"><span>${ic('tools')}</span>Toolbox</button></div>`;
+ h+=`</div><div class="foot"><button class="btn gh" data-act="checkin">${ic('thinking')} Check In</button><button class="btn tlk" data-act="talk">${ic('info')} Talk to Me</button><button class="btn pur" data-act="done">I'm done</button></div>`;return h}
+function bubble(ch,text,line,key){if(!ch)return '';const c=CH[ch],on=A.speak===key;return `<div class="cb${on?' speaking':''}"><div class="cbh">${av(ch)}<b>${c[2]}</b><button class="rd${on?' on':''}" data-act="speak" data-v="${key}" aria-label="Read it aloud">${vol}</button></div>${line?`<p class="ml">${line}</p>`:''}<p>${line?`<q>${text}</q>`:text}</p></div>`}
+function block(x,i){const t=TOOLS[x.type];let b='';if(x.svg)b+=`<div class="pic">${S(x.svg)}</div>`;else if(x.html)b+=`<div class="pic">${x.html}</div>`;if(x.type==='voice')b+=`<div class="trn"><small>${ic('voice')} Transcript</small>${x.text}</div>`;if(x.type==='write')b+=`<div class="trn">${x.text}</div>`;if(x.nums)b+=`<div class="nums">${x.nums.map(n=>`<span class="num">${n[1]}<small>${nu(n[0])}</small></span>`).join('')}</div>`;if(x.story)b+=`<span class="chip p">${ic('data')} In: ${x.story}</span>`;if(x.type==='circle'&&!x.html)b+=`<span class="chip">Saved to the journal</span>`;
+ return `<div class="blk${x.isNew?' newb':''}">${x.isNew?`<span class="newtag">${ic(BKEY[x.type])}${x.draft?'Draft from '+t[0]:'Just added from '+t[0]}</span>`:''}<div class="bh"><span>${t[1]}</span>${A.child||''} · ${t[0]}<span class="sp"></span><button data-act="rmblk" data-i="${i}" aria-label="Remove this block">✕</button></div><div class="bb">${b}</div></div>`}
+const ADD_E={snap:{type:'snap',svg:'array',nums:[['Rows','4'],['In each row','6'],['Dots','24']]},draw:{type:'draw',svg:'garden',nums:[['Square units','24']]},write:{type:'write',text:'My garden is 4 rows of 6 squares. That is 24 square units.'},voice:{type:'voice',text:'I would plan it with my grandma, because it’s her garden.'},mu:{type:'mu',svg:'rug',nums:[['Length','9 ft'],['Width','7 ft'],['Area','63 sq ft']]},tilt:{type:'tilt',svg:'tilt',nums:[['Corner','90°']]},motion:{type:'motion',svg:'tent',nums:[['Length','14 ft'],['Width','10 ft']]},ds:{type:'ds',svg:'bars',story:'Minutes That Add Up',nums:[['Total','155 min']]},circle:{type:'circle',svg:'star',nums:[['Dots','10'],['Skip','3']]},mg:{type:'snap',svg:'array',nums:[['Dots','24']]}};
+const REPLY={talk:'Tell me more about what you made. <q>What do you notice now?</q>',conn:'Think of something else you’ve seen that works like this. <q>How are the two alike?</q>',way:'Try it a different way, then compare. <q>Did you get the same answer both ways?</q>',first:'Start with one small piece. <q>What would you look at first?</q>',other:null};
+/* belief probes: the six reflections from me_integrated_v31.jsx (BELIEF_REFLECTIONS), picked by what happened in the entry */
+const PROBES=[{c:'B1_identity',q:'Did this feel like YOUR kind of math today?',o:[[ic('loved'),'Yes, this is me'],[ic('thinking'),'Not sure'],[ic('meh'),'Not really']]},
+ {c:'B2_mistakes',q:'Did you change your mind about anything while you were working?',o:[[ic('check'),'Yes, I tried something different'],[ic('arrow_right'),'No, I stuck with my first idea']]},
+ {c:'B3_help',q:'Did you ask for help today?',o:[[ic('handoff'),'Yes, and it helped'],[ic('shush'),'I figured it out alone'],[ic('grimace'),'I wanted to but didn’t']]},
+ {c:'B4_growth',q:'Was this harder or easier than you expected?',o:[[ic('flex'),'Harder, but I did it'],[ic('good'),'About what I expected'],[ic('star'),'Easier than I thought']]},
+ {c:'B5_relevance',q:'Where else might you see math like this?',o:[[ic('moments'),'At home'],[ic('education'),'At school'],[ic('parks'),'Outside'],[ic('thinking'),'Not sure']]},
+ {c:'B6_speed',q:'Did you take your time today, or did you feel rushed?',o:[[ic('turtle'),'I took my time'],[ic('rabbit'),'I felt rushed'],[ic('scale'),'In between']]}];
+function pickProbe(e){if(e.probe!=null)return PROBES[e.probe];const bl=(e.thread||[]).concat(e.blocks||[]);let i;if(e.usedWay)i=1;else if(e.usedHelp)i=2;else if(bl.some(x=>x.type==='snap'))i=4;else if(e.mission)i=3;else i=(A.bri=(A.bri||0)+1)%6;e.probe=i;return PROBES[i]}
+function probeCard(e,kk){const p=pickProbe(e),on=A.speak==='probe';return `<div class="probe${kk?' kprobe':''}${on?' speaking':''}"><div class="ph">${kk?av(e.sh?shD(e).ch:(e.ch||'liberty')):''}<span class="pq">${p.q}</span><button class="rd${on?' on':''}" data-act="speak" data-v="probe" aria-label="Read it aloud">${vol}</button></div><div class="chips">${p.o.map((o,i)=>`<button class="${e.pans===i?'on':''}" data-act="probe" data-v="${i}" aria-pressed="${e.pans===i}"><span>${o[0]}</span>${o[1]}</button>`).join('')}</div>${e.pans!=null?'<div class="thx">'+ic('star')+' Thanks for sharing that!</div>':''}</div>`}
+function eOverlay(){
+ if(A.ov==='toolbox')return sheet('Toolbox',`<span class="chip p" style="align-self:flex-start">Adding to this entry</span><div class="tbx">${['write','snap','draw','voice','mu','tilt','motion','ds','circle','mg'].map(t=>`<button data-act="add" data-v="${t}"><span>${TOOLS[t][1]}</span>${TOOLS[t][0]}</button>`).join('')}</div>`);
+ if(A.ov==='checkin')return sheet('What do you need right now?',`<div class="opt"><button data-act="ci" data-v="conn"><span>${ic('thinking')}</span>Help me see a connection</button><button data-act="ci" data-v="way"><span>${ic('compass')}</span>Show me another approach</button><button data-act="ci" data-v="first"><span>${ic('tip')}</span>What's a good first step?</button><button data-act="ci" data-v="other"><span>${ic('family')}</span>Hear from another character</button></div>`);
+ if(A.ov==='done'&&cur().sh){const e=cur(),d=shD(e);return sheet('The end',`${badgeRow(e)}${bubble(d.ch,d.close,null,'close')}${probeCard(e,false)}<div class="row2 dbtns"><button class="btn grn" data-act="share" data-v="teacher">${ic('education')}Share with teacher</button><button class="btn pur" data-act="close">${ic('book')}Back to the story</button></div>`)}
+ if(A.ov==='saved'&&cur().sh){const e=cur(),d=shD(e),bs=[...new Set(e.thread.filter(x=>x.k==='blk'&&TB[x.type]).map(x=>TB[x.type]))].slice(0,3);return sheet('Saved',`<div class="chip" style="align-self:center">✓ Saved to your MathJournal${A.shared?' · shared with your teacher':''}</div><div class="scard" style="align-items:center;text-align:center"><div style="font-size:34px">${ic('journal')}</div><b>Added to your story book</b><small style="color:#6B6585;font-weight:600">${e.t} · ${e.sh.pg+1} pages</small></div><div class="bdg">${bs.map(b=>`<div class="badge"><div class="e">${MTA5.patch(bkey(b),0)}</div><b>${b}</b><small>Tool badge · Try</small></div>`).join('')}</div><button class="btn pur" data-act="home">Back to Journal</button>`)}
+ if(A.ov==='done'){const e=cur(),left=e.mission?e.goals.filter(g=>!g.done):[];
+  if(left.length)return sheet('Almost there',`<div class="warn"><b>Still to do in Task ${e.mission.task}</b>${left.map(g=>`<span><i class="cbx"></i>${g.t}</span>`).join('')}</div><button class="btn pur" data-act="close">Keep working</button><button class="btn gh" data-act="done2">Save for later</button>`);
+  return sheet('I’m done',`${badgeRow(e)}${probeCard(e,false)}<div class="row2 dbtns"><button class="btn grn" data-act="share" data-v="teacher">${ic('education')}Share with teacher</button><button class="btn pur" data-act="close">${ic('edit')}Keep working</button></div>`)}
+ if(A.ov==='saved'){const e=cur();const core=e.free?null:(e.cb||'Area Architect');return sheet('Saved',`<div class="chip" style="align-self:center">✓ Saved to your MathJournal${A.shared?' · shared with your teacher':''}</div><div class="bdg">${usedTools(e).map((b,i)=>`<div class="badge"><div class="e">${MTA5.patch(bkey(b),(i+4)%5)}</div><b>${b}</b><small>Tool badge · Try${e.free?' (free play)':''}</small></div>`).join('')}${core?`<div class="badge"><div class="e">${MTA5.patch(bkey(core),3)}</div><b>${core}</b><small>Unit badge</small></div>`:''}</div><button class="btn pur" data-act="home">Back to Journal</button>`)}
+ return ''}
+/* ---------- TK–K ---------- */
+function kHome(){let h=`<div class="hd kk"><h4>My Journal</h4><button class="kplus" data-act="knew" aria-label="New">＋</button></div><div class="body">`;
+ {const d=SHORTS.k,ks=A.entries.find(z=>z.id==='ks'),s=ks&&ks.sh;h+=`<div class="kpath story"><div class="ph">${av(d.ch)}<b>${ic('book')} ${d.t}</b><button class="rd" data-act="speak" data-v="sp" aria-label="Read it aloud">${vol}</button></div><div class="dots">${d.pages.map((p,i)=>{const dn=s&&(i<s.pg||s.ended),now=s?!s.ended&&i===s.pg:i===0;return dn?`<button class="dt dn" data-act="kstory" aria-label="Page ${i+1}, done">✓</button>`:now?`<button class="dt now" data-act="kstory" aria-label="Open the story">${face(p.ch)}</button>`:`<span class="dt" aria-hidden="true">${ic('journal')}</span>`}).join('')}</div></div>`}
+ const m=K_MISSION;h+=`<div class="kpath"><div class="ph">${av(m.ch)}<b>${m.t}</b><button class="rd" data-act="speak" data-v="mp" aria-label="Read it aloud">${vol}</button></div><div class="dots">${Array.from({length:m.of},(_,i)=>i<m.done?`<button class="dt dn" aria-label="Done">✓</button>`:i===m.done?`<button class="dt now" data-act="kmission" aria-label="Today’s task">${face(m.ch)}</button>`:`<button class="dt" disabled aria-label="Later">${ic('lock')}</button>`).join('')}</div></div>`;
+ h+=`<div class="kgrid">${A.entries.filter(e=>!e.sh).map(e=>{const b=e.blocks.find(x=>x.svg||x.html);return `<button class="kc" data-act="kopen" data-id="${e.id}" aria-label="${e.t}"><span class="kpic">${b?(b.svg?S(b.svg):b.html):S('notes')}</span><span class="kt">${TOOLS[e.tool][1]}</span><span class="kf">${face(e.ch)}</span><small>${e.when}</small></button>`}).join('')}</div>`;
+ return h+`</div>`+(A.toast?`<div class="toast" style="bottom:24px">${A.toast}</div>`:'')}
+function kSay(x,i,big){const on=A.speak==='s'+i,sz=big?'':' style="width:56px;height:56px"';return `<div class="kprompt"><span class="bigf"${sz}>${face(x.ch)}</span><div class="kbub${on?' speaking':''}"${big?'':' style="font-size:16px"'}><span><span class="kname">${CH[x.ch]?CH[x.ch][2]:''}</span>${x.text}</span><button class="rd${on?' on':''}" data-act="speak" data-v="s${i}" aria-label="Read it aloud">${vol}</button></div></div>`}
+function kShort(){const e=cur(),s=e.sh,d=shD(e);let h=`<div class="hd kk"><button class="kplus kback" data-act="home" aria-label="Back to My Journal">←${ic('journal')}</button><span style="flex:1"></span>${storyPath(e,30)}</div><div class="body kbody ksh">`;
+ let waiting=false;
+ e.thread.forEach((x,i)=>{if(x.k==='page')h+=pgDiv(x.n);else if(x.k==='call'){const on=A.speak==='s'+i;h+=`<div class="kprompt"><span class="bigf">${face(x.ch)}</span><div class="kbub${on?' speaking':''}"><span><span class="kname">${CH[x.ch][2]}</span>Hadithi, hadithi?<span class="kgloss">Story, story?</span></span><button class="rd${on?' on':''}" data-act="speak" data-v="s${i}" aria-label="Read it aloud">${vol}</button></div></div>`+(x.ans?`<div class="mine">${ic('handoff')} Hadithi njoo!<span class="kgloss">Story, come!</span></div>`:`<button class="njoo" data-act="njoo" data-i="${i}">${ic('handoff')} Hadithi njoo!</button>`);if(!x.ans)waiting=true}else if(x.k==='ch')h+=kSay(x,i,true);else h+=kblock(x,i)});
+ if(!waiting)h+=`<div class="ktools">${['snap','draw','voice'].map(t=>`<button data-act="kaddt" data-v="${t}"><span>${TOOLS[t][1]}</span>${TOOLS[t][0]}</button>`).join('')}<button class="more" data-act="kadd" aria-label="More tools">＋</button></div><button class="kgw" data-act="gw">${ic('edit')} Grown-up writes</button>`;
+ const last=shLast(e),rdy=shReady(e);
+ h+=`</div><div class="kfoot"><button class="kb" data-act="khelp"><span>${ic('handoff')}</span>Help</button><button class="kb mic${A.rec?' rec':''}" data-act="mic" aria-label="${A.rec?'Stop':'Talk'}" ${waiting?'disabled':''}><span>${A.rec?'⏹':ic('voice')}</span></button><button class="kb" data-act="ktalk"><span>${ic('info')}</span>Talk</button>${last?`<button class="kb done${rdy?'':' pg'}" data-act="kdone" ${rdy?'':'disabled'}><span>${ic('check')}</span>Done</button>`:`<button class="kb pg${rdy?' ready':''}" data-act="turn" ${rdy?'':'disabled'}><span>${ic('book')}</span><em class="kpl">Turn the page <span class="tdots">${Array.from({length:d.min},(_,i)=>`<i class="${i<s.turns||s.ended?'on':''}"></i>`).join('')}</span></em></button>`}</div>`;
+ if(A.toast)h+=`<div class="toast">${A.toast}${A.undo?`<button data-act="undo">Undo</button>`:''}</div>`;return h}
+function kEntry(){const e=cur();if(e.sh)return kShort();const sp=A.speak==='k0';let h=`<div class="hd kk">${A.fromTool&&e.id===A.fromId?`<button class="kplus kback" data-act="toolback" aria-label="Back to ${({voice:'Voice',snap:'Snap',draw:'Draw',mu:'Measure Up',tilt:'Tilt Meter',motion:'Motion Math',ds:'Data Stories',circle:'Circle Art'})[A.fromTool]}">←${ic(BKEY[A.fromTool])}</button>`:`<button class="kplus kback" data-act="home" aria-label="Back to My Journal">←${ic('journal')}</button>`}<span style="flex:1"></span></div><div class="body kbody">`;
+ h+=`<div class="kprompt"><span class="bigf">${face(e.ch)}</span><div class="kbub${sp?' speaking':''}"><span><span class="kname">${CH[e.ch][2]}</span>${e.p}</span><button class="rd${sp?' on':''}" data-act="speak" data-v="k0" aria-label="Read it again">${vol}</button></div></div>`;
+ e.blocks.forEach((x,i)=>{h+=kblock(x,i)});
+ e.thread.forEach((x,i)=>{const on=A.speak==='kr'+i;h+=`<div class="kprompt"><span class="bigf" style="width:56px;height:56px">${face(x.ch)}</span><div class="kbub${on?' speaking':''}" style="font-size:16px"><span><span class="kname">${CH[x.ch][2]}</span>${x.text}</span><button class="rd${on?' on':''}" data-act="speak" data-v="kr${i}" aria-label="Read it aloud">${vol}</button></div></div>`});
+ h+=`<div class="ktools">${['snap','draw','voice'].map(t=>`<button data-act="kaddt" data-v="${t}"><span>${TOOLS[t][1]}</span>${TOOLS[t][0]}</button>`).join('')}<button class="more" data-act="kadd" aria-label="More tools">＋</button></div><button class="kgw" data-act="gw">${ic('edit')} Grown-up writes</button></div>`;
+ h+=`<div class="kfoot"><button class="kb" data-act="khelp"><span>${ic('handoff')}</span>Help</button><button class="kb mic${A.rec?' rec':''}" data-act="mic" aria-label="${A.rec?'Stop':'Talk'}"><span>${A.rec?'⏹':ic('voice')}</span></button><button class="kb" data-act="ktalk"><span>${ic('info')}</span>Talk</button><button class="kb done" data-act="kdone"><span>${ic('check')}</span>Done</button></div>`;
+ if(A.toast)h+=`<div class="toast">${A.toast}${A.undo?`<button data-act="undo">Undo</button>`:''}</div>`;return h}
+function kblock(x,i){const t=TOOLS[x.type];let b='';if(x.svg)b+=`<div class="pic">${S(x.svg)}</div>`;else if(x.html)b+=`<div class="pic">${x.html}</div>`;if(x.big)b+=`<div class="knum">${x.big}</div><div style="text-align:center;font-weight:800;color:#8A8198">${x.unit}</div>`;if(x.type==='voice')b+=`<div class="trn" style="font-size:17px"><small>${ic('voice')}</small>${x.text}</div>`;if(x.type==='gw')b+=`<div class="trn" style="font-size:17px"><small>${ic('edit')} Written by a grown-up</small>${x.text}</div>`;if(x.nums)b+=`<div class="nums" style="justify-content:center">${x.nums.map(n=>`<span class="num" style="font-size:20px">${nu(n[0])} ${n[1]}</span>`).join('')}</div>`;
+ return `<div class="kblk${!x.svg&&!x.html&&!x.big?' kfit':''}${x.isNew?' newb':''}">${x.isNew?`<span class="newtag">${ic(TOOLS[x.type]?BKEY[x.type]:'voice')}${x.draft?'Kept as a draft':'Just added'}</span>`:''}<div class="kbt"><span>${t?t[1]:ic('edit')}</span></div><button class="trash" data-act="ktrash" data-i="${i}" aria-label="Remove"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13M10.5 11v6M13.5 11v6" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${b}</div>`}
+const ADD_K={snap:{type:'snap',svg:'spoons',nums:[['🔵','5'],['🔴','3']]},draw:{type:'draw',svg:'bugs'},voice:{type:'voice',text:'I see two more plates than spoons.'},mu:{type:'mu',svg:'rug',nums:[['🐇','6']]},motion:{type:'motion',svg:'steps',big:'10',unit:(ic('trails')+' steps')},tilt:{type:'tilt',svg:'tilt',nums:[['➖','flat']]},ds:{type:'ds',svg:'toys'},circle:{type:'circle',svg:'star'}};
+function kOverlay(){
+ if(A.ov==='kadd')return sheet('',`<div class="ktiles">${['snap','draw','voice'].map(t=>`<button data-act="kaddt" data-v="${t}"><span>${TOOLS[t][1]}</span>${TOOLS[t][0]}</button>`).join('')}</div><div class="kmore">${['mu','motion','tilt','ds','circle'].map(t=>`<button data-act="kaddt" data-v="${t}" aria-label="${TOOLS[t][0]}">${TOOLS[t][1]}</button>`).join('')}</div>`);
+ if(A.ov==='grown')return sheet('Is a grown-up with you?',`<div class="kchoice"><button data-act="grownok"><span>${ic('family')}</span>Yes</button><button data-act="close"><span>${ic('stopwatch')}</span>Not yet</button></div>`);
+ if(A.ov==='khelp'){const e=cur();return sheet('',`<div class="kprompt"><span class="bigf">${face(e.ch)}</span><div class="kbub"><span><span class="kname">${CH[e.ch][2]}</span>What would help?</span><button class="rd" aria-label="Read it aloud">${vol}</button></div></div><div class="kchoice"><button data-act="khelp2" data-v="look"><span>${ic('mathglasses')}</span>Look again</button><button data-act="khelp2" data-v="step"><span>${ic('trails')}</span>First step</button></div>`)}
+ if(A.ov==='gw')return sheet('Grown-up writes',`<textarea class="gwbox" data-f="gw" placeholder="Write what your child says, in their words" aria-label="Your child's words">${A.gw}</textarea><button class="btn pur" data-act="gwok">Add to the entry</button>`);
+ if(A.ov==='kdone'&&cur().sh){const e=cur(),d=shD(e),on=A.speak==='close';return `<div class="dim"></div><div class="sheet" style="align-items:center"><button class="kplus kback kexit" data-act="kfinish" aria-label="Back to My Journal">←${ic('journal')}</button><div class="kprompt" style="width:100%"><span class="bigf">${face(d.ch)}</span><div class="kbub${on?' speaking':''}"><span><span class="kname">${CH[d.ch][2]}</span>${d.close}</span><button class="rd${on?' on':''}" data-act="speak" data-v="close" aria-label="Read it aloud">${vol}</button></div></div><div style="font-size:54px;line-height:1;animation:pop .6s ease-out" aria-hidden="true">${ic('book')}${ic('star')}</div>${probeCard(e,true)}<button class="btn fam" data-act="kshow">${ic('family')} Show my family</button><button class="kmoreb" data-act="home"><span class="kf2">${face(d.ch)}</span><span class="kmt">Let’s find more!</span><span class="kme">${ic('mathglasses')}</span></button></div>`}
+ if(A.ov==='kdone'){const e=cur(),U=usedTools(e);return `<div class="dim"></div><div class="sheet" style="align-items:center"><button class="kplus kback kexit" data-act="kfinish" aria-label="Back to My Journal">←${ic('journal')}</button>${U.length>1?`<div class="sticks">${U.map((b,i)=>`<div class="stick sm"><div class="big pt">${MTA5.patch(bkey(b),(i+2)%5,b+' sticker')}</div><b>${b}</b></div>`).join('')}</div>`:`<div class="stick"><div class="big pt">${MTA5.patch(bkey(U[0]||TB[e.tool]),2,(U[0]||TB[e.tool])+' sticker')}</div><b>${U[0]||TB[e.tool]}</b><button class="rd" aria-label="Read it aloud">${vol}</button></div>`}${probeCard(e,true)}<button class="btn fam" data-act="kshow">${ic('family')} Show my family</button><button class="kmoreb" data-act="kmore"><span class="kf2">${face(e.ch)}</span><span class="kmt">Let’s find more!</span><span class="kme">${ic('mathglasses')}</span></button></div>`}
+ return ''}
+/* ---------- Parent view ---------- */
+const kav=(l,c)=>`<span class="kav" style="background:${c}" aria-hidden="true">${l}</span>`;
+const KIDS={lucia:{n:'Lucia',g:'Grade 3',e:kav('L','#F26A4B')},sofia:{n:'Sofia',g:'Grade 5',e:kav('S','#7B4FD0')},marco:{n:'Marco',g:'Kindergarten',e:kav('M','#3DB36B')}};
+const ME='Mom';
+SV.ribbon=()=>'<svg viewBox="0 0 320 170" role="img" aria-label="Drawing: a 3-yard ribbon cut into 4 equal pieces"><rect width="320" height="170" fill="#FFFDF6"/><rect x="20" y="60" width="280" height="30" rx="6" fill="#F49CC3" stroke="#E0457B" stroke-width="3"/>'+[90,160,230].map(x=>`<line x1="${x}" y1="48" x2="${x}" y2="102" stroke="#4A25AA" stroke-width="4" stroke-dasharray="6 5"/>`).join('')+[55,125,195,265].map(x=>`<text x="${x}" y="130" text-anchor="middle" font-family="Poppins" font-size="15" font-weight="800" fill="#4A25AA">¾</text>`).join('')+'<text x="160" y="30" text-anchor="middle" font-family="Poppins" font-size="14" font-weight="800" fill="#1F1A33">3 yards</text></svg>';
+SV.shelter=()=>'<svg viewBox="0 0 320 180" role="img" aria-label="Photo: a bus stop shelter with a bench"><rect width="320" height="180" fill="#CFE3F4"/><rect y="140" width="320" height="40" fill="#9A968B"/><rect x="60" y="40" width="200" height="10" rx="3" fill="#3A3F4A"/><rect x="66" y="50" width="6" height="92" fill="#3A3F4A"/><rect x="248" y="50" width="6" height="92" fill="#3A3F4A"/><rect x="74" y="54" width="170" height="70" fill="rgba(255,255,255,.35)" stroke="#8FA7C0"/><rect x="92" y="112" width="136" height="8" rx="2" fill="#8A5634"/>'+[0,1,2,3,4,5].map(i=>`<circle cx="${102+i*23}" cy="106" r="4" fill="#0076CE"/>`).join('')+'</svg>';
+SV.apples=()=>'<svg viewBox="0 0 320 170" role="img" aria-label="Photo: five apples in a bag"><rect width="320" height="170" fill="#F4EFE6"/><path d="M90 150 L110 70 L210 70 L230 150 Z" fill="#D9B07A"/>'+[[130,84],[160,78],[190,86],[145,108],[178,106]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="15" fill="${i%2?'#E24B4A':'#C8342F'}"/>`).join('')+'</svg>';
+const P_FEED=()=>[
+ {id:'f1',kid:'lucia',t:'Will the Tent Fit?',tool:'motion',ch:'camila',group:'Today',time:'4:15 PM',topic:'Area',shared:true,line:'We want to put up a tent for a campout. ¿Cabe? Will it fit?',p:'Walk the length and the width of an open space, like a room, a hallway or a yard.',
+  thread:[{k:'blk',type:'motion',svg:'tent',nums:[['Length','14 ft'],['Width','10 ft'],['Steps','24']]},{k:'blk',type:'voice',text:'The living room is fourteen feet long and ten feet wide. Our tent is smaller, so I think it fits.'},{k:'ch',ch:'camila',text:'Fourteen by ten gives the tent a lot of room. <q>If your tent is 9 feet long, how much space is left at the end?</q>'}],
+  badges:['Pace Setter','Area Architect'],rx:[['heart','Dad']],cm:[['Dad','Our tent is 9 feet long! Let’s check it this weekend.']],sent:[]},
+ {id:'f2',kid:'marco',t:'Toy Box Count',tool:'ds',ch:'jack',group:'Today',time:'2:10 PM',topic:'Counting',line:'My toy box has cars, dinosaurs and balls. I want to know which I have the most of.',p:'Count the toys in one box, by kind.',ds:'Toy box',
+  thread:[{k:'blk',type:'ds',svg:'toys',story:'Toy box',nums:[['Cars','3'],['Dinosaurs','2'],['Balls','4']]},{k:'blk',type:'voice',text:'Four balls! Balls are the most.'},{k:'ch',ch:'jack',text:'<q>Which kind has the most? Are any the same?</q>'}],
+  badges:['Data Storyteller'],rx:[],cm:[],sent:[]},
+ {id:'f3',kid:'sofia',t:'Ribbon for Posters',tool:'draw',ch:'camila',group:'This Week',time:'Tue',topic:'Fractions',shared:true,line:'We have 3 yards of ribbon for 4 posters. ¿Cuánto cada uno?',p:'Draw how to share a length fairly.',
+  thread:[{k:'blk',type:'draw',svg:'ribbon',nums:[['Ribbon','3 yd'],['Posters','4'],['Each','¾ yd']]},{k:'ch',ch:'camila',text:'Four equal pieces from three yards. <q>How long is each one, and how would you check?</q>'}],
+  badges:['Idea Sketcher','Division Explorer'],rx:[['good','Mom']],cm:[],sent:[]}];
+const P_NOTES=()=>[
+ {id:'n1',t:'Bus stop shelter',kind:'MathGlasses',kid:'lucia',time:'Tue',act:'How many people can wait under this shelter at once? What would you measure first?',
+  items:[{k:'blk',type:'snap',svg:'shelter',nums:[['Seats','6']]},{k:'blk',type:'write',text:'We guessed 8 and counted 6 bench seats. Lucia said the roof is the real limit.'},{k:'msg',who:'liberty',t:'Lucia moved from counting seats to thinking about the roof. That’s thinking about area. <q>How could you two check whether 8 people fit under it?</q>'},{k:'msg',who:'me',t:'How do I explain area to her without it being a lesson?'},{k:'msg',who:'liberty',t:'Use something she already knows: how many of you could stand on the rug? Stand on it together and count. The word can come later.'}]},
+ {id:'n2',t:'Pizza in eighths',kind:'Note',kid:'sofia',time:'Mon',items:[{k:'blk',type:'write',text:'Sofia split the pizza into eighths without being asked.'}]}];
+const P_MOMENTS=()=>[
+ {id:'mm_004',t:'Recipe helper',ch:'leeko',cat:(ic('food')+' Food'),kid:'marco',state:'active',body:'“The recipe says TWO cups of flour.” Let your child scoop and count: “One… two!” A child who measures ingredients is building the thinking that runs every lab, every kitchen.',q:'Can your child measure and count ingredients with you?',refl:'',blocks:[]},
+ {id:'mm_003',t:'Harvest count',ch:'liberty',cat:(ic('food')+' Food'),kid:'marco',state:'done',body:'At the farmers market or grocery, count apples into the bag together. “One, two, three, four, five!” Now ask: “Do we need more or is that enough?” You’re raising someone who sees math in every meal.',q:'Count items into the bag together. How many did you get?',refl:'Marco counted five apples into the bag and said “one more!”',blocks:[{type:'snap',svg:'apples',nums:[['Apples','5']]}]}];
+const ADD_P={write:{type:'write',text:'Marco scooped two cups and counted out loud.'},snap:{type:'snap',svg:'apples',nums:[['Apples','5']]},draw:{type:'draw',svg:'free'},voice:{type:'voice',text:'He said, “One more scoop makes three!”'},mu:{type:'mu',svg:'rug',nums:[['Length','9 ft'],['Width','7 ft']]},tilt:{type:'tilt',svg:'tilt',nums:[['Corner','90°']]},motion:{type:'motion',svg:'steps',nums:[['Steps','10']]},ds:{type:'ds',svg:'toys',nums:[['Balls','4']]},circle:{type:'circle',svg:'star',nums:[['Dots','10']]},mg:{type:'snap',svg:'shelter',nums:[['Seats','6']]}};
+const kidOK=x=>A.kid==='all'||x.kid===A.kid;
+function kchip(k){const c=KIDS[k];return c?`<span class="kid" title="${c.n}">${c.e}</span>`:''}
+function pBlock(x,who,i,rm,id){const t=TOOLS[x.type];let b='';if(x.svg)b+=`<div class="pic">${S(x.svg)}</div>`;else if(x.html)b+=`<div class="pic">${x.html}</div>`;if(x.type==='voice')b+=`<div class="trn"><small>${ic('voice')} Transcript</small>${x.text}</div>`;if(x.type==='write')b+=`<div class="trn">${x.text}</div>`;if(x.nums)b+=`<div class="nums">${x.nums.map(n=>`<span class="num">${n[1]}<small>${nu(n[0])}</small></span>`).join('')}</div>`;if(x.story)b+=`<span class="chip p">${ic('data')} In: ${x.story}</span>`;
+ return `<div class="blk"><div class="bh"><span>${t[1]}</span>${who} · ${t[0]}<span class="sp"></span>${rm?`<button class="pa sm" data-act="${rm}" data-i="${i}" data-id="${id}" aria-label="Remove this block">✕</button>`:''}</div><div class="bb">${b}</div></div>`}
+function pHead(){const k=A.kid==='all'?'Everyone':KIDS[A.kid].e+' '+KIDS[A.kid].n;const tabs=[['family','Family'],['active','Active'],['done','Completed'],['notes','My Notes']];
+ const who=A.kid==='all'?`<span class="kstk">${Object.values(KIDS).map(x=>x.e).join('')}</span>Everyone`:KIDS[A.kid].e+KIDS[A.kid].n;
+ return `<div class="hd par"><h4>Journal</h4><button class="hb kpill" data-act="pkid">${who}<i class="car" aria-hidden="true"></i></button></div><div class="ptabs" role="tablist">${tabs.map(t=>`<button class="${A.tab===t[0]?'on':''}" data-act="ptab" data-v="${t[0]}" role="tab" aria-selected="${A.tab===t[0]}">${t[1]}${t[0]==='active'?(n=>n?` <b>${n}</b>`:'')(A.moments.filter(m=>m.state==='active'&&kidOK(m)).length):''}</button>`).join('')}</div>`}
+function pFamily(){let h='';['Today','This Week'].forEach(g=>{const L=A.feed.filter(e=>e.group===g&&kidOK(e));if(!L.length)return;h+=`<div class="sec" style="cursor:default">${g} <small>${L.length}</small></div>`;
+ L.forEach(e=>{const o=A.open===e.id,k=KIDS[e.kid];h+=`<div class="er"><button class="erh" data-act="popen" data-id="${e.id}" aria-expanded="${o}">${kchip(e.kid)}<span class="ti">${TOOLS[e.tool][1]}</span><b>${k.n} · ${e.t}</b><small>${e.time}</small></button>${o?`<div class="erx">
+  <div class="nums">${e.topic?`<span class="chip">${e.topic}</span>`:''}${e.shared?`<span class="chip p">✓ Shared with teacher</span>`:''}</div>
+  ${bubble(e.ch,e.p,e.line,'p'+e.id)}${e.thread.map((x,i)=>x.k==='ch'?bubble(x.ch,x.text,null,'p'+e.id+i):pBlock(x,k.n,i)).join('')}
+  ${e.badges.length?`<div class="pbdg">${e.badges.map(b=>`<span>${ic('star')} ${b}</span>`).join('')}</div>`:''}
+  <div class="rxrow">${e.rx.map(r=>`<span class="rx">${ic(r[0])} ${r[1]}</span>`).join('')}<button class="pa" data-act="preact" data-id="${e.id}">${e.rx.some(r=>r[1]===ME)?'Change':(ic('loved')+' React')}</button></div>
+  ${A.rxOpen===e.id?`<div class="emo">${['heart','loved','good','thinking','star','handoff'].map(m=>`<button data-act="prx" data-id="${e.id}" data-v="${m}" aria-label="React with ${({heart:'a heart',loved:'love',good:'a thumbs-up',thinking:'thinking',star:'a star',handoff:'a wave'})[m]}">${ic(m,'l')}</button>`).join('')}</div>`:''}
+  ${e.cm.map(c=>`<div class="pcm"><b>${c[0]}:</b> ${c[1]}</div>`).join('')}
+  ${e.sent.map(s=>`<div class="pcm sent">${ic('plus')} <b>${ME}</b> sent “${s}” to ${k.n}’s journal</div>`).join('')}
+  <div class="pin"><input data-f="pcm" data-id="${e.id}" value="${A.cmDraft[e.id]||''}" placeholder="Add a note for ${k.n}" aria-label="Note for ${k.n}"><button class="btn tl" data-act="pcmadd" data-id="${e.id}">Add</button></div>
+  <div class="pacts"><button class="pa" data-act="ptry" data-id="${e.id}">${ic('plus')} Try this with me</button>${e.ds?`<button class="pa" data-act="pread" data-id="${e.id}">${ic('plus')} Add a reading</button>`:''}<button class="pa" data-act="pmsg" data-id="${e.id}">${ic('info')} Message teacher</button><button class="pa" data-act="pshare" data-v="feed" data-id="${e.id}">${ic('gift')} Share</button></div>
+ </div>`:''}</div>`})});return h||'<div class="empty">Entries from your children show up here.</div>'}
+function pMoment(m){const k=KIDS[m.kid],dn=m.state!=='active';return `<div class="mom${dn?' dn':''}"><div class="mrow">${av(m.ch)}<b>${m.t}</b>${kchip(m.kid)}</div><div class="nums"><span class="chip y">${m.cat}</span><span class="chip">For ${k.n}</span>${m.state==='shared'?'<span class="chip p">'+ic('events')+' Shared with the community</span>':''}</div>
+ <div class="trn" style="background:#F3EEFC">${m.body}</div><div class="mq">${ic('tip')} ${m.q}</div>
+ ${dn?`${m.refl?`<div class="trn"><small>What happened</small>${m.refl}</div>`:''}${m.blocks.map((x,i)=>pBlock(x,ME,i)).join('')}<div class="pacts"><button class="pa" data-act="pshare" data-v="mom" data-id="${m.id}">${ic('gift')} Share</button>${m.state!=='shared'?`<button class="pa" data-act="pcomm" data-id="${m.id}">${ic('events')} Share with community</button>`:''}</div>`
+ :`<label class="flab">What happened?<textarea class="gwbox" data-f="refl" data-id="${m.id}" placeholder="What did your child do or say?">${m.refl}</textarea></label>${m.blocks.map((x,i)=>pBlock(x,ME,i,'pmrm',m.id)).join('')}<div class="addrow">${['snap','voice','draw'].map(t=>`<button data-act="padd" data-v="${t}" data-to="m" data-id="${m.id}"><span>${TOOLS[t][1]}</span>${t==='snap'?'Photo':TOOLS[t][0]}</button>`).join('')}<button class="tb" data-act="ptools" data-to="m" data-id="${m.id}"><span>${ic('tools')}</span>Tools</button></div><button class="btn grn" data-act="pmdone" data-id="${m.id}">Done ✓</button>`}</div>`}
+function pNotes(){let h=`<button class="kadd" style="min-height:64px;font-size:17px;font-family:Poppins" data-act="pnew">＋ New note</button>`;
+ A.notes.filter(n=>A.kid==='all'||n.kid===A.kid||!n.kid).forEach(n=>{const o=A.open===n.id;h+=`<div class="er ms"><button class="erh" data-act="popen" data-id="${n.id}" aria-expanded="${o}">${n.kid?kchip(n.kid):''}<b>${n.t}</b><span class="chip y">${n.kind}</span><small>${n.time}</small></button>${o?`<div class="erx">
+  ${n.act?`<div class="trn" style="background:#F1EDFB"><small>${ic('flag')} Activity</small>${n.act}</div>`:''}${n.items.map((x,i)=>x.k==='blk'?pBlock(x,ME,i,'pnrm',n.id):x.who==='me'?`<div class="mine"><b>${ME}:</b> ${x.t}</div>`:bubble(x.who,x.t,null,'n'+n.id+i)).join('')}
+  <div class="compose"><div class="addrow">${['write','snap','voice'].map(t=>`<button data-act="padd" data-v="${t}" data-to="n" data-id="${n.id}"><span>${TOOLS[t][1]}</span>${t==='snap'?'Photo':TOOLS[t][0]}</button>`).join('')}<button class="tb" data-act="ptools" data-to="n" data-id="${n.id}"><span>${ic('tools')}</span>Tools</button></div>
+  ${n.items.some(x=>x.k==='msg')?`<div class="pin"><input data-f="prep" data-id="${n.id}" value="${A.repDraft[n.id]||''}" placeholder="Reply to ${CH.liberty[2]}" aria-label="Reply"><button class="btn tl" data-act="psend" data-id="${n.id}">Send</button></div>`:`<button class="btn tl" data-act="ptalk" data-id="${n.id}">${ic('info')} Talk to me!</button>`}</div>
+  <div class="pacts"><button class="pa" data-act="pshare" data-v="note" data-id="${n.id}">${ic('gift')} Share</button></div></div>`:''}</div>`});return h}
+function pView(){let h=pHead()+`<div class="body">`;
+ if(A.tab==='family')h+=pFamily();
+ if(A.tab==='active'){const L=A.moments.filter(m=>m.state==='active'&&kidOK(m));h+=L.length?L.map(pMoment).join(''):'<div class="empty">Save a Math Moment from a tower or your Backpack and it waits here.</div>'}
+ if(A.tab==='done'){const L=A.moments.filter(m=>m.state!=='active'&&kidOK(m));h+=L.length?L.map(pMoment).join(''):'<div class="empty">Finished Math Moments show up here.</div>'}
+ if(A.tab==='notes')h+=pNotes();
+ h+=`</div>`;if(A.toast)h+=`<div class="toast" style="bottom:24px">${A.toast}</div>`;return h}
+function pFind(to,id){return to==='m'?A.moments.find(m=>m.id===id):A.notes.find(n=>n.id===id)}
+function pOverlay(){
+ if(A.ov==='pkid')return sheet('Show entries from',`<div class="opt">${[['all',ic('family'),'Everyone'],...Object.keys(KIDS).map(k=>[k,KIDS[k].e,KIDS[k].n])].map(o=>`<button class="${A.kid===o[0]?'onb':''}" data-act="pkidset" data-v="${o[0]}"><span>${o[1]}</span>${o[2]}</button>`).join('')}</div>`);
+ if(A.ov==='ptools')return sheet('Tools',`<span class="chip p" style="align-self:flex-start">Adding to this ${A.pto.to==='m'?'moment':'note'}</span><div class="tbx">${['write','snap','draw','voice','mu','tilt','motion','ds','circle','mg'].map(t=>`<button data-act="padd" data-v="${t}" data-to="${A.pto.to}" data-id="${A.pto.id}"><span>${TOOLS[t][1]}</span>${TOOLS[t][0]}</button>`).join('')}</div>`);
+ const e=A.feed.find(x=>x.id===A.pid),k=e?KIDS[e.kid]:null;
+ if(A.ov==='pmsg')return sheet(`Message ${k.n}’s teacher`,`<div class="trn"><small>About</small>${k.n} · ${e.t}</div><textarea class="gwbox" data-f="pmsgt" aria-label="Message">${A.msgDraft}</textarea><button class="btn pur" data-act="pmsgsend">Send</button>`);
+ if(A.ov==='ptry')return sheet('Try this with me',`<div class="tbx">${['snap','draw','voice','mu','motion','ds'].map(t=>`<button class="${A.tryTool===t?'onb':''}" data-act="ptrytool" data-v="${t}"><span>${TOOLS[t][1]}</span>${TOOLS[t][0]}</button>`).join('')}</div><input class="pinp" data-f="ptryt" value="${A.tryDraft}" aria-label="Your invitation"><button class="btn pur" data-act="ptrysend">Send to ${k.n}</button>`);
+ if(A.ov==='pread')return sheet(`Add to ${k.n}’s ${e.ds}`,`<div class="opt">${e.thread[0].nums.map((n,i)=>`<button data-act="preadgo" data-i="${i}"><span>＋1</span>${n[0]} (${n[1]})</button>`).join('')}</div>`);
+ if(A.ov==='pshare'){const s=A.shareItem;return sheet('Share',`<div class="scard"><div class="mrow">${s.kid?kchip(s.kid):''}<b>${s.t}</b></div>${s.svg?`<div class="pic">${S(s.svg)}</div>`:''}${s.nums?`<div class="nums">${s.nums.map(n=>`<span class="num">${n[1]}<small>${nu(n[0])}</small></span>`).join('')}</div>`:''}${s.ch?bubble(s.ch,s.text,null,'sh'):''}<small style="color:#6B6585;font-weight:600">From our Math! Everywhere! journal</small></div><div class="row2"><button class="btn gh" data-act="pshared" data-v="Messages">${ic('info')} Messages</button><button class="btn gh" data-act="pshared" data-v="Email">${ic('info')} Email</button></div><button class="btn gh" data-act="pshared" data-v="Photos">${ic('picture')} Save as picture</button>`)}
+ return ''}
+function pShareItem(kind,id){if(kind==='feed'){const e=A.feed.find(x=>x.id===id),b=e.thread.find(x=>x.k==='blk'&&x.svg),c=[...e.thread].reverse().find(x=>x.k==='ch');return {t:KIDS[e.kid].n+' · '+e.t,kid:e.kid,svg:b&&b.svg,nums:b&&b.nums,ch:c&&c.ch,text:c&&c.text}}
+ if(kind==='mom'){const m=A.moments.find(x=>x.id===id),b=m.blocks.find(x=>x.svg);return {t:m.t,kid:m.kid,svg:b&&b.svg,nums:b&&b.nums,ch:null}}
+ const n=A.notes.find(x=>x.id===id),b=n.items.find(x=>x.k==='blk'&&x.svg),c=[...n.items].reverse().find(x=>x.k==='msg'&&x.who!=='me');return {t:n.t,kid:n.kid,svg:b&&b.svg,nums:b&&b.nums,ch:c&&c.who,text:c&&c.t}}
+function pClick(a,b){
+ if(a==='ptab'){A.tab=b.dataset.v;A.open=null}
+ else if(a==='pkid')A.ov='pkid';
+ else if(a==='pkidset'){A.kid=b.dataset.v;A.ov=null}
+ else if(a==='popen'){A.open=A.open===b.dataset.id?null:b.dataset.id;A.rxOpen=null}
+ else if(a==='preact'){A.rxOpen=A.rxOpen===b.dataset.id?null:b.dataset.id}
+ else if(a==='prx'){const e=A.feed.find(x=>x.id===b.dataset.id);e.rx=e.rx.filter(r=>r[1]!==ME);e.rx.push([b.dataset.v,ME]);A.rxOpen=null}
+ else if(a==='pcmadd'){const id=b.dataset.id,t=(A.cmDraft[id]||'').trim();if(t){A.feed.find(x=>x.id===id).cm.push([ME,t]);A.cmDraft[id]=''}}
+ else if(a==='pmsg'){A.pid=b.dataset.id;const e=A.feed.find(x=>x.id===A.pid);A.msgDraft=`Hi! ${KIDS[e.kid].n} did “${e.t}” at home today. `;A.ov='pmsg'}
+ else if(a==='pmsgsend'){const e=A.feed.find(x=>x.id===A.pid);A.ov=null;A.toast=`✓ Sent to ${KIDS[e.kid].n}’s teacher`}
+ else if(a==='ptry'){A.pid=b.dataset.id;const e=A.feed.find(x=>x.id===A.pid);A.tryTool=e.tool;A.tryDraft=e.id==='f1'?'Let’s measure our real tent this weekend.':'Let’s try this together after dinner.';A.ov='ptry'}
+ else if(a==='ptrytool')A.tryTool=b.dataset.v;
+ else if(a==='ptrysend'){const e=A.feed.find(x=>x.id===A.pid);e.sent.push(A.tryDraft);A.ov=null;A.toast=`${ic('plus')} In ${KIDS[e.kid].n}’s journal`}
+ else if(a==='pread'){A.pid=b.dataset.id;A.ov='pread'}
+ else if(a==='preadgo'){const e=A.feed.find(x=>x.id===A.pid),n=e.thread[0].nums[+b.dataset.i];n[1]=String(+n[1]+1);e.cm.push([ME,`added 1 to ${n[0]} in ${e.ds}`]);A.ov=null;A.toast=`${ic('plus')} Added to ${KIDS[e.kid].n}’s ${e.ds}`}
+ else if(a==='pshare'){A.shareItem=pShareItem(b.dataset.v,b.dataset.id);A.ov='pshare'}
+ else if(a==='pshared'){A.ov=null;A.toast=`${ic('gift')} Ready to send in ${b.dataset.v}`}
+ else if(a==='pcomm'){const m=A.moments.find(x=>x.id===b.dataset.id);m.state='shared';A.toast=(ic('events')+' Shared with the community')}
+ else if(a==='ptools'){A.pto={to:b.dataset.to,id:b.dataset.id};A.ov='ptools'}
+ else if(a==='padd'){const x=pFind(b.dataset.to,b.dataset.id),nb=JSON.parse(JSON.stringify(ADD_P[b.dataset.v]));if(b.dataset.to==='n')x.items.push({k:'blk',...nb});else x.blocks.push(nb);A.ov=null}
+ else if(a==='pmrm'){const x=pFind('m',b.dataset.id);if(x)x.blocks.splice(+b.dataset.i,1)}
+ else if(a==='pnrm'){const x=pFind('n',b.dataset.id);if(x)x.items.splice(+b.dataset.i,1)}
+ else if(a==='pmdone'){const m=A.moments.find(x=>x.id===b.dataset.id);m.state='done';A.toast='✓ Moved to Completed'}
+ else if(a==='pnew'){const id='n'+NID();A.notes.unshift({id,t:'New note',kind:'Note',kid:A.kid==='all'?null:A.kid,time:'Now',items:[]});A.open=id;A.pto={to:'n',id};A.ov='ptools'}
+ else if(a==='ptalk'){const n=A.notes.find(x=>x.id===b.dataset.id);n.items.push({k:'msg',who:'liberty',t:'You noticed something real here. <q>What did your child say right after?</q>'})}
+ else if(a==='psend'){const id=b.dataset.id,t=(A.repDraft[id]||'').trim();const n=A.notes.find(x=>x.id===id),last=n.items[n.items.length-1];if(t){n.items.push({k:'msg',who:'me',t},{k:'msg',who:'liberty',t:'Try it with something at home first, then name it together. <q>What would you use?</q>'});A.repDraft[id]=''}else if(last&&last.k==='blk')n.items.push({k:'msg',who:'liberty',t:'I can see what you added. <q>What did your child notice first?</q>'})}
+ else return false;return true}
+/* ---------- shared ---------- */
+function sheet(t,inner){return `<div class="dim" data-act="close"></div><div class="sheet"><div class="shh"><h5>${t}</h5><button class="x" data-act="close" aria-label="Close">✕</button></div>${inner}</div>`}
+function draw(){dev.classList.toggle('kk',A.b==='k');let h='';
+ if(A.b==='p')h=pView()+pOverlay();else if(A.b==='k')h=(A.scr==='home'?kHome():kEntry())+kOverlay();else h=(A.scr==='home'?eHome():eEntry())+eOverlay();
+ const ob=dev.querySelector('.body'),key=A.b+A.scr+(A.cur||'')+(A.tab||''),keep=ob&&dev.dataset.k===key?ob.scrollTop:0;dev.innerHTML=h;dev.dataset.k=key;const nb=dev.querySelector('.body');if(nb){if(A.scrollEnd){nb.scrollTop=nb.scrollHeight;A.scrollEnd=false}else nb.scrollTop=keep}live()}
+/* the story record, for the teacher view and the pilot: shown beside the phone, not on it */
+function live(){const el=document.getElementById('live');if(!el)return;if(A.b==='p'){el.innerHTML='';return}const d=SHORTS[A.b],e=A.entries.find(z=>z.sh&&z.sh.key===A.b);let h=`<h3>Story record · ${d.t}</h3>`;if(!e){el.innerHTML=h+`<ul><li>Open ${d.t} (the ${ic('book')} card) to start it. Each page is recorded here as it’s turned.</li></ul>`;return}const s=e.sh;h+='<ul>';d.pages.forEach((p,i)=>{if(i>s.pg)return;const L=s.log.find(l=>l.pg===i),t=L?L.turns:s.turns;h+=`<li><b>Page ${i+1} · ${p.beat}</b> ${L?'✓ recorded':'(this page)'}<br><small>Framed from ${p.from}.</small><br>Turns: ${t} (${d.min} needed)${L?`<br>Math that came up: ${p.math.length?p.math.join(', '):'none new'}`:''}</li>`});el.innerHTML=h+'</ul>'}
+function openE(id){A.cur=id;A.scr='entry';A.ov=null;A.speak=A.b==='k'?'k0':null;const e=cur();if(e.sh&&A.b==='k'){let j=-1;e.thread.forEach((x,i)=>{if(x.k==='ch'||x.k==='call')j=i});A.speak='s'+j;A.scrollEnd=true}}
+function tickGoals(e,x){if(!e.mission)return;e.goals.forEach(g=>{if(g.done)return;if(g.need==='draw'&&x.type==='draw')g.done=true;if(g.need==='num'&&(x.nums||x.type==='write'))g.done=true;if(g.need==='voice'&&x.type==='voice')g.done=true})}
+dev.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;if(a==='toolback'){if(window.parent!==window)window.parent.postMessage({mjBack:A.fromTool},'*');return}
+ if((a==='kaddt'||a==='add')&&TOOL_URL[b.dataset.v]&&A.cur){A.ov=null;draw();openTool(b.dataset.v);return}if(A.b==='p'){if(a!=='speak')A.speak=null;A.toast=null;if(a==='speak')A.speak=A.speak===b.dataset.v?null:b.dataset.v;else if(a==='close')A.ov=null;else if(!pClick(a,b))return;draw();return}const e=A.cur?cur():null;
+ if(a!=='speak')A.speak=null;if(a!=='undo'&&a!=='ktrash')A.undo=null,A.toast=null;
+ if(a==='speak')A.speak=A.speak===b.dataset.v?null:b.dataset.v;
+ else if(a==='close')A.ov=null;
+ else if(a==='home'){A.scr='home';A.ov=null;A.cur=null;A.shared=false;A.refl=null}
+ else if(a==='msToggle')A.msOpen=!A.msOpen;
+ else if(a==='row')A.open=A.open===b.dataset.id?null:b.dataset.id;
+ else if(a==='pin'){const x=A.entries.find(z=>z.id===b.dataset.id);x.pin=!x.pin}
+ else if(a==='openE')openE(b.dataset.id);
+ else if(a==='new'){const id='n'+NID();A.entries.unshift({id,t:'New note',tool:'write',ch:null,group:'Today',time:'Now',free:true,thread:[],fam:null});openE(id)}
+ else if(a==='mission'&&A.missions.find(z=>z.id===b.dataset.id).short){const m=A.missions.find(z=>z.id===b.dataset.id);let x=A.entries.find(z=>z.id==='s'+m.id);if(!x){x=shNew(m.short,'s'+m.id);m.sh=x.sh;A.entries.unshift(x)}openE(x.id);A.scrollEnd=true}
+ else if(a==='mission'){const m=A.missions.find(z=>z.id===b.dataset.id);if(m.done)return;let x=A.entries.find(z=>z.mission===m);if(!x){x={id:'ms'+m.id,t:m.t+' · Task '+m.task,tool:'draw',ch:m.ch,group:'Today',time:'Now',mission:m,goals:m.goals.map(g=>({...g})),line:m.line,p:m.p,q:m.q,thread:[],fam:null};A.entries.unshift(x)}openE(x.id)}
+ else if(a==='spice')A.spice=+b.dataset.v;
+ else if(a==='goal'){const g=e.goals[+b.dataset.i];g.done=!g.done}
+ else if(a==='toolbox')A.ov='toolbox';
+ else if(a==='add'&&e.sh){shAdd(e,shBlock(e,b.dataset.v));A.ov=null}
+ else if(a==='add'){const x={k:'blk',...JSON.parse(JSON.stringify(ADD_E[b.dataset.v]))};e.thread.push(x);tickGoals(e,x);A.ov=null;A.scrollEnd=true}
+ else if(a==='rmblk'){const x=e.thread.splice(+b.dataset.i,1)[0];if(e.sh&&x&&x.turn&&x.pg===e.sh.pg&&!e.sh.ended){e.sh.turns--;e.sh.await=true}}
+ else if(a==='talk'&&e.sh){shSay(e,shPage(e).ch,REPLY.talk);A.scrollEnd=true}
+ else if(a==='talk'){e.thread.push({k:'ch',ch:e.ch||'liberty',text:e.q&&!e.asked?`<q>${e.q}</q>`:REPLY.talk});e.asked=true;A.scrollEnd=true}
+ else if(a==='checkin')A.ov='checkin';
+ else if(a==='ci'){const v=b.dataset.v;if(v==='way')e.usedWay=true;else e.usedHelp=true;if(v==='other')e.thread.push({k:'ch',ch:e.ch==='kamara'?'jack':'kamara',text:'Here’s how I’d start: one piece at a time. <q>What would you try first?</q>'});else e.thread.push({k:'ch',ch:e.ch||'liberty',text:REPLY[v]});if(e.sh)e.sh.await=true;A.ov=null;A.scrollEnd=true}
+ else if(a==='turn'){shTurn(e)}
+ else if(a==='njoo'){e.thread[+b.dataset.i].ans=true;const p=shPage(e);shSay(e,p.ch,p.p);A.scrollEnd=true}
+ else if(a==='kstory'){let x=A.entries.find(z=>z.id==='ks');if(!x){x=shNew('k','ks');A.entries.unshift(x)}openE('ks')}
+ else if(a==='done'){if(e.sh)shEnd(e);A.ov='done'}
+ else if(a==='done2'){A.ov=null;A.scr='home';A.toast=null}
+ else if(a==='share'){e.sharedT=true;A.ov=null}
+ else if(a==='probe'){e.pans=+b.dataset.v}
+ else if(a==='refl')A.refl=+b.dataset.v;
+ else if(a==='saved'){if(e.mission&&e.mission.task<e.mission.of){}A.ov='saved'}
+ /* TK–K */
+ else if(a==='kopen')openE(b.dataset.id);
+ else if(a==='kmission'){let x=A.entries.find(z=>z.id==='km');if(!x){const m=K_MISSION;x={id:'km',t:m.t,tool:'snap',ch:m.ch,when:'Today',p:m.p,line:m.line,q:m.q,blocks:[],thread:[]};A.entries.unshift(x)}openE('km')}
+ else if(a==='knew'){const id='kn'+NID();A.entries.unshift({id,t:'My entry',tool:'draw',ch:'kamara',when:'Today',p:'What did you find today? Show me!',blocks:[],thread:[]});openE(id);A.ov='kadd'}
+ else if(a==='kadd')A.ov='kadd';
+ else if(a==='kaddt'){const v=b.dataset.v;if(v==='motion'&&!A.grownOk){A.pending='motion';A.ov='grown'}else if(e.sh){shAdd(e,shBlock(e,v));A.ov=null}else{e.blocks.push(JSON.parse(JSON.stringify(ADD_K[v])));A.ov=null;A.scrollEnd=true}}
+ else if(a==='grownok'&&e.sh){A.grownOk=true;shAdd(e,shBlock(e,A.pending||'motion'));A.ov=null}
+ else if(a==='grownok'){A.grownOk=true;e.blocks.push(JSON.parse(JSON.stringify(ADD_K[A.pending||'motion'])));A.ov=null;A.scrollEnd=true}
+ else if(a==='ktrash'){const i=+b.dataset.i,arr=e.sh?e.thread:e.blocks,x=arr[i];A.undo={i,x};arr.splice(i,1);if(e.sh&&x.turn&&x.pg===e.sh.pg&&!e.sh.ended){e.sh.turns--;e.sh.await=true;A.undo.turn=true}A.toast='Removed'}
+ else if(a==='undo'){if(A.undo){(e.sh?e.thread:e.blocks).splice(A.undo.i,0,A.undo.x);if(A.undo.turn&&e.sh.await){e.sh.turns++;e.sh.await=false}}A.undo=null;A.toast=null}
+ else if(a==='mic'&&e.sh){if(A.rec){A.rec=false;shAdd(e,shBlock(e,'voice'))}else A.rec=true}
+ else if(a==='mic'){if(A.rec){A.rec=false;e.blocks.push({type:'voice',text:'I counted them. There are five!'});A.scrollEnd=true}else A.rec=true}
+ else if(a==='khelp')A.ov='khelp';
+ else if(a==='khelp2'&&e.sh){e.usedHelp=true;shSay(e,shPage(e).ch,b.dataset.v==='look'?'Look again. Touch each one.':'Start with just one. Then one more.');A.ov=null;A.scrollEnd=true}
+ else if(a==='khelp2'){e.usedHelp=true;e.thread.push({ch:e.ch,text:b.dataset.v==='look'?'Look at each one. Touch it as you count.':'Start with just one. Then one more.'});A.ov=null;A.scrollEnd=true;A.speak='kr'+(e.thread.length-1)}
+ else if(a==='ktalk'&&e.sh){shSay(e,shPage(e).ch,'Tell me about it! What happens next?');A.scrollEnd=true}
+ else if(a==='ktalk'){e.thread.push({ch:e.ch,text:e.q||'Tell me about it!'});A.scrollEnd=true;A.speak='kr'+(e.thread.length-1)}
+ else if(a==='gw')A.ov='gw';
+ else if(a==='gwok'&&e.sh){if(A.gw.trim())shAdd(e,{type:'gw',text:A.gw.trim()});A.gw='';A.ov=null}
+ else if(a==='gwok'){if(A.gw.trim())e.blocks.push({type:'gw',text:A.gw.trim()});A.gw='';A.ov=null;A.scrollEnd=true}
+ else if(a==='kdone'){if(e.sh){shEnd(e);A.speak='close'}A.ov='kdone'}
+ else if(a==='kmore'){A.ov='kadd'}
+ else if(a==='kfinish'){A.ov=null;A.scr='home';A.cur=null}
+ else if(a==='kshow'){A.ov=null;A.scr='home';A.cur=null;A.toast=(ic('gift')+' Sent to your family')}
+ else return;
+ draw()});
+dev.addEventListener('input',ev=>{const f=ev.target.dataset.f;if(A.b==='p'){const id=ev.target.dataset.id,v=ev.target.value;if(f==='pcm')A.cmDraft[id]=v;if(f==='prep')A.repDraft[id]=v;if(f==='pmsgt')A.msgDraft=v;if(f==='ptryt')A.tryDraft=v;if(f==='refl'){const m=A.moments.find(x=>x.id===id);if(m)m.refl=v}return}if(f==='title'&&cur())cur().t=ev.target.value;if(f==='gw')A.gw=ev.target.value});
+/* ---------- tools open for real (Oct 3): the tool opens in the phone on this entry's activity; its finish button and its back button hand the work back here ---------- */
+const TOOL_URL={voice:'voice_tool_mockup_v2.html',snap:'snap_tool_mockup_v4.html',draw:'draw_tool_mockup_v4.html',mu:'measure_up_mockup_v5.html',tilt:'tilt_meter_k8_v4.html',motion:'motion_math_mockup_v4.html',ds:'data_stories_mockup_v6.html',circle:'circle_art_mockup_v3.html'};
+const TGRADE={k:'k',e:'3','6':'6'};
+function openTool(t){const e=cur();if(!e)return;const chk={liwei:'li_wei'};
+ const E={g:TGRADE[A.b]||'3',t:e.t,ch:e.ch?(chk[e.ch]||e.ch):null,p:e.p||(e.sh?shPage(e).p.replace(/<[^>]+>/g,''):''),line:e.line||'',q:e.q||''};
+ A.toolOpen=t;dev.insertAdjacentHTML('beforeend',`<div class="tfr"><iframe title="${TOOLS[t][0]}" src="${TOOL_URL[t]}#entry=${encodeURIComponent(JSON.stringify(E))}"></iframe></div>`)}
+function toolReturn(d){const e=cur();const fr=dev.querySelector('.tfr');if(fr)fr.remove();const t=A.toolOpen;A.toolOpen=null;if(!e){draw();return}
+ const bl=(d.blocks||[]).map(x=>({...x,isNew:true}));if(d.draft)bl.push(typeof d.draft==='string'?{type:t,text:d.draft,isNew:true,draft:true}:{...d.draft,type:d.draft.type||t,isNew:true,draft:true});
+ bl.forEach(x=>{if(e.sh)shAdd(e,x);else if(A.b==='k')e.blocks.push(x);else{const y={k:'blk',...x};e.thread.push(y);tickGoals(e,y)}});
+ draw();const nb=dev.querySelector('.newb'),bd=dev.querySelector('.body');if(nb&&bd)bd.scrollTop=Math.max(0,nb.offsetTop-bd.offsetTop-24);
+ setTimeout(()=>{bl.forEach(x=>x.isNew=false)},4200)}
+window.addEventListener('message',ev=>{if(!A||!A.toolOpen)return;const fr=dev.querySelector('.tfr iframe');if(!fr||ev.source!==fr.contentWindow)return;const d=ev.data||{};if(d.toolDone||d.toolBack)toolReturn(d)});
+/* badges at the end: one for every tool used in the entry (Oct 3, moved here from the tools) */
+function badgeRow(e){const core=e.free||e.sh?null:(e.cb||'Area Architect');return `<div class="bdg dbdg">${usedTools(e).map((b,i)=>`<div class="badge"><div class="e">${MTA5.patch(bkey(b),(i+4)%5)}</div><b>${b}</b><small>Tool badge · Try${e.free?' (free play)':''}</small></div>`).join('')}${core?`<div class="badge"><div class="e">${MTA5.patch(bkey(core),3)}</div><b>${core}</b><small>Unit badge</small></div>`:''}</div>`}
+function usedTools(e){const L=[e.tool].concat((e.blocks||[]).map(x=>x.type),(e.thread||[]).filter(x=>x.k==='blk').map(x=>x.type));return [...new Set(L.map(t=>TB[t]).filter(Boolean))]}
+/* ---------- page ---------- */
+const NOTES={
+ k:`<h2>TK–K</h2><ul><li><b>Home:</b> big picture cards (the photo or drawing, the tool icon, the character’s face). The mission is a path of dots; the character’s face marks today’s task.</li><li><b>No title field and no difficulty chips.</b> Entries are named from the activity. The short word under each card is for the grown-up.</li><li><b>Prompt:</b> the character’s face and one short line, read aloud as the entry opens (shown here as the yellow speaking state), with a replay button.</li><li><b>Answering:</b> the mic is always on screen. Tap to talk, tap again to stop; the transcript becomes a block (no audio is kept). Snap, Draw and Voice sit in view as big tiles under the entry, with ＋ for the other tools (Oct 3).</li><li><b>Picture blocks are large; talk and written blocks fit their words</b>, so the tools stay in view. Delete sits inside the block, with Undo.</li><li><b>← shows where it goes:</b> the arrow carries the journal sticker. An entry opened from a tool shows that tool’s sticker instead and goes back to it.</li><li><b>Help:</b> one button, two picture choices (Look again, First step).</li><li><b>Done:</b> a badge sticker, then a belief probe with big picture answers (read aloud), Show my family, and <b>Let’s find more!</b> with the character’s face, which opens ＋ for the next find.</li><li><b>Grown-up:</b> the grown-up check before walking tools (tap the ${ic('motion')} in ＋), and Grown-up writes for the child’s words.</li><li><b>Data Stories:</b> one bar per kind, made of the thing itself (Toy Box Count).</li></ul><h3>Math Short (pilot, fully free)</h3><ul><li><b>${ic('book')} Shape Shoppers</b> sits above the mission path. Its dots are pages: ✓ done, the face marks the page you’re on, ${ic('journal')} pages still to come.</li><li><b>Story path</b> (Omo, Oct 1): the pages are stops on a path in the header. Finished pages are green checks, the narrator’s face marks the current page, and at the end every stop is green with the narrator at the finish.</li><li><b>Only page 1 is fixed</b> (Jack’s opening from the mission card). Every later page is written by Uncle Bob from what the child said and made, inside the call-and-response shape. The pages here are one sample path.</li><li><b>Call-and-response:</b> each of Uncle Bob’s pages opens with “Hadithi, hadithi?” The child answers “Hadithi njoo!” (tap or say it), then the page’s question is read aloud. The ritual answer doesn’t count as a turn.</li><li><b>1 turn per page.</b> A turn is the child’s answer to a character’s prompt: the mic, any ＋ tool, or Grown-up writes. ${ic('book')} <b>Turn the page</b> stays grey until then, and wiggles once it’s ready. Turning the page records the page as complete.</li><li><b>The last page</b> swaps ${ic('book')} for ${ic('check')} Done: Uncle Bob’s closing line, the belief probe, Show my family.</li><li>Uncle Bob’s first page opens from his own life (counting bananas with his dad on his block) before the question.</li></ul><h3>Placeholders</h3><ul><li>Character replies after Talk and Help are placeholders. The AI responses come in a later session.</li><li>Photos and drawings are drawn stand-ins. Activities are the October rows in Airtable Tool_Activities. The mission is Count with Me! from the Badge + Assessment doc.</li><li>Sign-in (picture password) sits outside the journal and isn’t shown.</li></ul>`,
+ p:`<h2>Parent view (the Tavares family: Lucia, Sofia, Marco)</h2><ul><li><b>One child picker</b> in the header (Everyone or one child). The chip row is gone.</li><li><b>Four tabs:</b> Family (the children’s entries), Active and Completed (Math Moments, each shown once), and My Notes (the parent’s own notes).</li><li><b>Children’s entries match the child’s journal:</b> the character’s name and face on every bubble, pictures, readings as numbers, badges earned, and “Shared with teacher”. A plain topic chip (Area, Counting, Fractions) replaces standards codes.</li><li><b>Signed reactions and notes:</b> each caregiver’s name shows (Mom, Dad). One reaction per caregiver.</li><li><b>Pass it on:</b> Try this with me sends an invitation to the child’s journal; Add a reading adds to the child’s data story (Toy Box Count).</li><li><b>Working buttons:</b> Message teacher opens a short message; Share opens a readable card (picture, numbers, the character’s last question) for Messages, Email or a saved picture.</li><li><b>All tools for parents:</b> Photo, Voice and Draw sit on every moment and note, and ${ic('tools')} Tools opens all ten. Voice keeps the transcript only.</li><li><b>Talk to me! keeps the whole conversation</b> (Bus stop shelter). Each note is one timeline: blocks and messages in the order they happen. The composer at the bottom (Write, Photo, Voice, ${ic('tools')} Tools and the reply box) stays after the conversation starts, so a parent can add a tool after replying to Liberty; new blocks land just above it.</li><li>No internal labels (type slugs, response types, standards codes). Tap targets are 44 pt or larger.</li></ul><h3>Placeholders and open items</h3><ul><li>Character replies are placeholders. The student “Talk to Me” and the parent “Talk to me!” still share a name.</li><li>The screen is titled Journal; the home tile still says My Notes in v31.</li><li>Moments come from v31’s MOMENT_DATA_V3 (Recipe helper, Harvest count). Entries are October tool activities.</li></ul>`,
+'6':`<h2>Grade 6 (placeholder: the Grades 1–5 design)</h2><ul><li>Grades 6–8 get their own journal UI later. Until then they use the Grades 1–5 design, shown here with a Grade 6 student (Jaylen) and Grade 6 content.</li><li><b>Kitchen Math</b> (Ubuntu, Grade 6 Unit 1, Article 25) is the first card in My Missions, told as a circle story by Rose. The circle's beats: the frame, your kitchen (the first voice), your crew's kitchens (the circle widens), the world's kitchens (the turn), then the Ubuntu reflection (the circle closes).</li><li><b>Only page 1 is fixed:</b> Uncle Bob's opening, rewritten Sep 30 so it starts inside a scene from his own life (walking the block in Harlem with his father) before it names Article 25. Every later page is framed by Rose from what the student said and measured.</li><li><b>2 turns per page</b>, then ${ic('book')} Turn the page; I'm done on the last page plays Rose's closing line, then the belief probe and share.</li><li>Measure Up gives the counter and stove areas; the crew's kitchens and the world figures (Stockholm, Mexico City, Dhaka) come in as numbers on the blocks.</li></ul><h3>Placeholders and open items</h3><ul><li>The replies and the student's answers are one sample path. The narrator engine is part of the AI-responses work.</li><li>The per-person kitchen figures need a source check. Rose's Bahia memory and the circle-story framing go through community review.</li><li>The belief probes are still the TK–5 set. Grades 6–8 probes in contribution framing are an open v31 item.</li><li>In Airtable, October's 24 Grades 6–8 shorts (Unit 2) carry the same story fields; Kitchen Math is a September (Unit 1) mission kept here as the storyboarded example.</li></ul>`,
+ e:`<h2>Grades 1–5 (shown with Grade 3 content)</h2><ul><li><b>Home:</b> My Missions (task progress, Continue mission or Look back), then entries by Today and This Week, pinned first. Tap a row to see its picture and what family said; Continue opens it. Delete is inside the entry, not on the list.</li><li><b>Mission tasks:</b> task chips (done, current, locked) and the task’s <b>goals as a checklist</b>. Goals tick as blocks come in, or by tap. I'm done with goals left shows what’s still to do.</li><li><b>Every bubble has the character’s name and face.</b> The first bubble is the activity’s moment and invitation.</li><li><b>Blocks from every tool</b> carry their <b>readings as numbers</b>: Motion Math feet, Measure Up length, width and area, Snap rows and dots, Data Stories totals. Voice keeps the transcript only. Circle Art saves to the journal; it sends nothing to Data Stories.</li><li><b>Add to this entry:</b> Snap, Draw, Write and the Toolbox (all 10 tools, “Adding to this entry”).</li><li><b>Footer:</b> Check In (four choices), Talk to Me (renamed from Check My Work) and I'm done. The I'm done pop-up holds Liberty’s line, a <b>belief probe</b> and Share with teacher / Just save / Keep working, then Saved with the tool badge and the unit badge.</li><li><b>Belief probes:</b> the six reflections from v31 (B1 identity, B2 mistakes, B3 help, B4 growth, B5 relevance, B6 speed). The entry picks one from what happened: another approach in Check In → B2, other help → B3, a Snap block → B5, a mission task → B4, otherwise they rotate. Answering is optional.</li><li><b>Free play:</b> “My house of shapes” has no activity; its save counts as a Try task toward Idea Sketcher.</li></ul><h3>Math Short (pilot, fully free)</h3><ul><li><b>Equal Groups Explorer</b> is the first card in My Missions (${ic('book')} Math Short), told as a cuento by Camila.</li><li><b>Story path</b> (Omo, Oct 1): the page chips became a path of stops in the header. Finished pages are green checks; the face of whoever tells the current page marks where you are (Leeko on page 1, Camila after); at the end every stop is green and Camila waits at the finish.</li><li><b>Only page 1 is fixed</b> (Leeko’s opening from the mission card). Every later page is framed by the narrator from the story so far (the child’s numbers, pictures and ideas) and the cuento’s next beat: <i>había una vez</i> and a trouble, the trouble grows, the fix, the dicho, <i>colorín colorado</i>. The pages here are one sample path; on page 2 the child steers the chairs into circles.</li><li><b>2 turns per page.</b> A turn is the child’s answer to a character’s prompt; more blocks in the same turn are welcome but don’t add turns. The dots on the button fill as turns come in. Talk to Me and Check In replies ask a question, so they open another turn.</li><li><b>${ic('book')} Turn the page</b> unlocks after 2 turns and records that page as complete (${ic('check')} in the page chips, a page divider in the story). On the last page the button is <b>I’m done</b>: Camila’s closing rhyme, the belief probe, then Share with teacher / Just save.</li><li><b>Saved:</b> the story goes into the unit’s story book, and each tool used earns its Try.</li><li><b>No goals checklist.</b> In the free pilot there are no waypoints. Instead each page is tagged with the math that came up, shown below as the story record.</li></ul><h3>Still open for shorts</h3><ul><li>Whether a short counts toward the unit badge, and by page or by math covered.</li><li>Leaving mid-story: Back to Journal keeps the page; the save-point line is part of the AI work.</li><li>Community review of the dichos and Spanish lines.</li></ul><h3>Placeholders and open items</h3><ul><li>Character replies are placeholders; the AI responses come later.</li><li>Check In stays in the footer (mid-task), as in the app today. Its placement is still an open decision.</li><li>A MathGlasses start that opens on the card’s question is not shown; it is still open.</li><li>Garden Plots is a sample mission built from the Grade 3 October activity; other entries are the October rows.</li><li>Grades 6–8 use this design as a placeholder.</li></ul>`};
+const segs=document.getElementById('segs'),notes=document.getElementById('notes');
+function start(b){A=fresh(b);draw();segs.querySelectorAll('.segb').forEach(x=>x.classList.toggle('on',x.dataset.b===b));document.getElementById('pk').classList.toggle('on',b==='k');document.getElementById('pe').classList.toggle('on',b==='e');document.getElementById('pp').classList.toggle('on',b==='p');document.getElementById('p6').classList.toggle('on',b==='6');notes.innerHTML=NOTES[b]+'<div class="live" id="live"></div>';live();try{localStorage.setItem('mj_band',b)}catch(e){}}
+segs.querySelectorAll('.segb').forEach(x=>x.onclick=()=>start(x.dataset.b));
+document.getElementById('pk').onclick=()=>start('k');document.getElementById('pp').onclick=()=>start('p');document.getElementById('pe').onclick=()=>start('e');document.getElementById('p6').onclick=()=>start('6');document.getElementById('preset').onclick=()=>start(A.b);
+const hash=(location.hash||'').slice(1);
+if(hash==='cap'){document.body.classList.add('cap');window.APP={reset(b){start(b)},st:()=>A,snap:()=>JSON.stringify(A),load(x){A=JSON.parse(x);draw()}};window.CAPX={exclude:'[data-act=speak],input[data-f=title],.ksh [data-act=ktrash],[data-act=rmblk],[data-act=spice]:not([data-v="1"]),[data-act=goal],[data-act=pin],[data-act=msToggle],[data-act=pnrm],[data-act=pmrm],[data-act=prx]:not([data-v=heart]),input[data-f=pcm],input[data-f=prep]',
+ label:()=>{const sh=dev.querySelector('.sheet h5');if(sh&&sh.textContent)return sh.textContent;if(A.ov==='kdone')return 'Done';if(A.ov==='kadd')return 'Add';if(A.ov==='khelp')return 'Help';if(A.b==='p')return 'Parent · '+({family:'Family',active:'Active',done:'Completed',notes:'My Notes'}[A.tab]||A.tab);if(A.scr==='home')return 'Home';const e=cur();if(!e)return 'Entry';if(e.sh)return e.t+' · '+(e.sh.ended?'The end':'Page '+(e.sh.pg+1));return e.t},
+ fam:()=>{const e=A.cur?cur():null;const nb=e?(e.thread||[]).filter(x=>x.k==='blk'||(!x.k&&x.type)).length+(e.blocks||[]).length:0;const s=e&&e.sh;const call=s?(e.thread||[]).some(x=>x.k==='call'&&!x.ans):false;
+  return [A.b,A.scr,A.cur||'',A.tab||'',A.kid||'',A.open||'',A.msOpen?1:0,s?(A.b==='k'?s.pg+'/'+s.turns+(s.ended?'E':'')+(call?'C':''):s.pg+(shReady(e)?'R':'')+(call?'C':'')+(s.ended?'E':'')):'',s&&A.b!=='k'?0:Math.min(nb,2),A.rec?1:0,A.toast?1:0,A.rxOpen||'',e&&e.pans!=null?'p':'',e&&e.mission?(e.goals||[]).filter(g=>g.done).length:''].join('|')}}}
+const PHONE=hash==='phone'||(hash!=='desktop'&&hash!=='cap'&&!hash.startsWith('from=')&&window.matchMedia('(max-width: 600px)').matches);
+if(PHONE)document.body.classList.add('phone');
+let b0='e';try{const v=localStorage.getItem('mj_band');if(v==='k'||v==='e'||v==='p'||v==='6')b0=v}catch(e){}
+if(hash.startsWith('from=')){let F=null;try{F=JSON.parse(decodeURIComponent(hash.slice(5)))}catch(e){}
+ if(F){document.body.classList.add('cap');start(F.b);A.fromTool=F.tool;A.fromId=F.entry.id;A.entries=A.entries.filter(x=>x.id!==F.entry.id);A.entries.unshift(F.entry);A.cur=F.entry.id;A.scr='entry';A.speak=null;draw();const nb=dev.querySelector('.newb'),bd=dev.querySelector('.body');if(nb&&bd)bd.scrollTop=Math.max(0,nb.offsetTop-bd.offsetTop-24)}else start(b0)}
+else start(hash==='cap'?'e':b0);
+})();
+</script>

@@ -1,0 +1,148 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tilt Meter and Motion Math UI/UX Ideas Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F4FA;--panel:#fff;--ink:#22163F;--muted:#6E6684;--line:#E6E1F0;--accent:#4B2BA8;--accent-soft:#EDE8FA;--teal:#17706B;--teal-soft:#E1F3EF;--frame:#1c1530}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15111F;--panel:#1F1A2E;--ink:#EEEAF7;--muted:#A9A1BF;--line:#342C49;--accent:#B9A6FF;--accent-soft:#2B2442;--teal:#7FD3C3;--teal-soft:#1D3330;--frame:#000}}
+:root[data-theme="dark"]{--bg:#15111F;--panel:#1F1A2E;--ink:#EEEAF7;--muted:#A9A1BF;--line:#342C49;--accent:#B9A6FF;--accent-soft:#2B2442;--teal:#7FD3C3;--teal-soft:#1D3330;--frame:#000}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Source Sans 3',system-ui,sans-serif}
+.wrap{max-width:1140px;margin:0 auto;padding:24px 16px 48px}
+h1{font:600 26px/1.2 Fredoka,system-ui,sans-serif;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:760px}
+.lead a{color:var(--accent);font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:16px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;color:var(--muted);font:600 15px 'Source Sans 3',sans-serif;padding:7px 12px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--accent-soft);color:var(--accent)}
+.label{font-weight:700;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-right:6px}
+.stage{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.phoneBox{flex:none}
+.phone{width:414px;height:868px;border-radius:56px;background:var(--frame);padding:12px;box-shadow:0 10px 40px rgba(34,22,63,.22);transform-origin:top left;position:relative}
+.phone iframe{width:390px;height:844px;border:0;border-radius:44px;display:block;background:#F3F1F8}
+.notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:150px;height:30px;background:var(--frame);border-radius:0 0 18px 18px;z-index:2}
+.side{flex:1;min-width:280px;display:flex;flex-direction:column;gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.box h2{font:600 18px Fredoka,system-ui,sans-serif;margin:0 0 4px}
+.box p{margin:4px 0;font-size:15px;color:var(--muted)}
+.chg{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.chg li{display:flex;gap:10px;font-size:15px}
+.chg .n{flex:none;min-width:34px;height:24px;padding:0 6px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font:700 12px/24px 'Source Sans 3',sans-serif;text-align:center}
+.chg .n.new{background:var(--teal-soft);color:var(--teal)}
+.chg b{font-weight:700}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:12px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:22px;height:14px;border-radius:5px;background:var(--accent-soft)}
+.key i.new{background:var(--teal-soft)}
+.later{margin-top:12px!important;padding-top:12px;border-top:1px solid var(--line);font-size:14px!important}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.val{font:600 22px Fredoka,sans-serif}
+a{color:var(--accent);font-weight:700}
+.btn{display:inline-block;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:7px 12px;font:600 14px 'Source Sans 3',sans-serif;cursor:pointer}
+.try li{font-size:15px;margin:3px 0}
+.wrap>.try{margin:0 0 14px}
+</style>
+</head><body>
+<div class="wrap">
+  <h1>Tilt Meter and Motion Math UI/UX Ideas Prototype</h1>
+  <p class="lead">A clickable prototype of the Tilt Meter and Motion Math UI/UX ideas. Pick a tool and a grade. Activities and what each grade learns stay the same.</p>
+
+  <div class="controls">
+    <span><span class="label">Tool</span><span class="seg" id="tool"><button data-t="tilt" class="on">Tilt Meter</button><button data-t="motion">Motion Math</button></span></span>
+    <span><span class="label">Grade</span><span class="seg" id="grade"></span></span>
+  </div>
+
+  <div class="stage">
+    <div class="phoneBox" id="phoneBox"><div class="phone" id="phone"><div class="notch"></div><iframe id="fr" title="Phone prototype" allow="accelerometer; gyroscope; magnetometer; camera"></iframe></div></div>
+    <div class="side">
+      <div class="box" id="simTilt"><h2>Tilt the phone (on a computer)</h2><p>Drag to tilt. Let go and the phone settles, then Capture is ready.</p>
+        <input type="range" id="tiltR" min="-90" max="90" value="0" step="1"><div class="val" id="tiltV">0°</div></div>
+      <div class="box" id="simMotion" style="display:none"><h2>Walking (on a computer)</h2><p>Tap Start walking, then Go. On a computer, steps come in by themselves. On a phone, Motion Math counts your real steps and hops (the iPhone asks for Motion access on the first Go). Tap Stop walking to see Your walk.</p></div>
+      <div class="box" id="chgTilt"><h2>What changed in Tilt Meter</h2><p>The numbers match the rows in the doc's Tilt Meter audit.</p>
+        <ul class="chg">
+          <li><span class="n">#1</span><span><b>A coach line under the dial says what to do:</b> "Lay me flat on it", then "Hold still…", then "Got it! Tap Capture." The Capture button fills as the phone steadies, replacing the thin bar.</span></li>
+          <li><span class="n">#2</span><span><b>Comparisons fit the grade.</b> TK–3 hear about slides, ramps, stairs and hills. Grades 4–5 add a wheelchair ramp and a roof, and Grades 6–8 add a treadmill and a road sign.</span></li>
+          <li><span class="n">#3</span><span><b>Real characters</b> instead of a letter in a circle. The character speaks at the top, above the dial, in a yellow speech bubble, the same as in Motion Math.</span></li>
+          <li><span class="n">#5–6</span><span><b>Hinge: side A and side B sit at the bottom.</b> Each one turns green with a ✓ when it's done. "Lay me on side A", then "Now lay me on side B". Start over is a small link.</span></li>
+          <li><span class="n">#8</span><span><b>Flat / On edge</b> stays at the bottom, as smaller buttons. One walkthrough tip explains both: Flat is lying face up on the thing, On edge is standing on the long side against it.</span></li>
+          <li><span class="n">#10</span><span><b>Activities in safe places,</b> shown as cards with the mode, the character and the task.</span></li>
+          <li><span class="n new">New</span><span><b>Capture opens a sheet</b> of what you measured: the dial, the number and the comparison. Then the character's question and Save to MathJournal.</span></li>
+          <li><span class="n new">New</span><span><b>My readings works like My walks:</b> Name it opens a name box with a mic, the journal button saves, and Open in MathJournal appears once something is saved.</span></li>
+          <li><span class="n new">New</span><span><b>"Level ▾" opens the modes</b> (Level, Hinge, Turn, Camera Protractor, Sight), the same way "Walk ▾" works in Motion Math.</span></li>
+          <li><span class="n new">New</span><span><b>Walkthrough for new children:</b> the first time, a character points at "Level ▾", Flat / On edge, Capture, the clipboard and ☰. Tool tips has "Show me" walkthroughs (Measure a tilt, Switch modes, Measure an opening, Name a reading), the same as in Motion Math. The first time a child opens a mode, a short tip shows how to measure with it: side A, then side B in Hinge; how to hold the phone in Turn and Sight; take a photo, drag the dots and the tools in Camera Protractor.</span></li>
+          <li><span class="n new">New</span><span><b>Camera Protractor, step by step:</b> it first asks for a photo (Take a photo or Choose a photo). On the photo you drag the dots of each angle. The photo sits in one frame (the full card width, a fixed most height; a taken photo is cut to fit, a chosen photo keeps its shape), so the coach line and Capture always show. Three small round tools sit in the card's top-right corner: add an angle, add a middle line that splits the angle in two (like the middle of a protractor, so 101° = 50° + 51°), and the camera (take a new photo, choose one, or remove it). Delete sits next to the angle you picked. The number and type (acute, right, obtuse) show below, with Capture and the clipboard at the bottom.</span></li>
+          <li><span class="n new">New</span><span><b>Add a photo in My readings:</b> pick the reading, then Take a photo; the picture replaces that reading's thumbnail. Back returns to My readings. An empty My readings (and My walks) shows a picture and a line instead of a blank sheet.</span></li>
+          <li><span class="n new">New</span><span><b>Only the modes open at your grade</b> show in the Level ▾ menu. Every coach line under the dial has its own sticker (Flat and On edge use phone-on-a-surface pictures); when Capture is ready, "Got it! Tap Capture." pops in purple. It only turns ready after you've moved the phone (or the slider) since the mode started or since the last capture. In Camera Protractor it says "Nice angle! Tap Capture to keep it." The mic and delete buttons use stickers too.</span></li>
+          <li><span class="n new">New</span><span><b>Hinge works on a phone again:</b> side A shows the live angle while you lay the phone on it, the tip on side B goes away with a tap, and Capture and the clipboard work. The character no longer blinks while you tilt. In Camera Protractor everything sits in the middle: with a middle line, the sum ("50° + 51° =") sits above the number and the type (acute, right, obtuse) under it. The two parts always add up to the whole angle: the middle line stays inside the angle, and rounding can't make them add to one more. A tap outside the camera menu closes it.</span></li>
+        </ul>
+        <div class="key"><span><i></i>From the audit</span><span><i class="new"></i>New in the prototype</span></div>
+        <p class="later"><b>In the doc, not in the prototype:</b> #7 AI replies that match the card (this lives in the MathJournal AI, not in the tool). #11 ("Off by" wording) has no screen here because this Tilt Meter has no guess step; Motion Math uses the same "compare, don't grade" wording.</p>
+      </div>
+      <div class="box" id="chgMotion" style="display:none"><h2>What changed in Motion Math</h2><p>The numbers match the rows in the doc's Motion Math audit.</p>
+        <ul class="chg">
+          <li><span class="n">#1</span><span><b>Eyes-up walks.</b> While walking, the character says "Eyes up! Look where you're going." The count, footprints, path, graph and numbers still draw live, so a child can draw with their walk.</span></li>
+          <li><span class="n">#2</span><span><b>Guess, walk, then look back.</b> "Walk until the bar fills at 10 feet" becomes "Guess where 10 feet ends. Walk there, then check."</span></li>
+          <li><span class="n">#3</span><span><b>"Walk ▾" holds Walk, In place and Hop,</b> the way Tilt Meter keeps its modes in a menu.</span></li>
+          <li><span class="n">#4</span><span><b>Meet your step comes first.</b> A small sheet offers it when Motion Math opens, with Yes or Later. It also lives in ☰ as My step. TK–1 get "Who counts better, you or the phone?"</span></li>
+          <li><span class="n">#5</span><span><b>The preset step shows</b> under the feet: "Using a typical Grade 7 step. Meet yours ›".</span></li>
+          <li><span class="n new">New</span><span><b>Find my step walks you through it:</b> 1) walk 10 steps while it counts and buzzes at 10, 2) measure with Measure Up or a tape and type it in, 3) see the maths (22.5 ÷ 10 = 2.25 feet) and use it. Grades 2–4 type feet and inches. Find my hop (Settings) works the same way: hop 5 times, measure, ÷ 5. "I'll know how long your stride is."</span></li>
+          <li><span class="n new">New</span><span><b>When the phone won't share its motion sensor</b> a sheet says why. Inside Claude it can't be fixed (open the prototype from its own web link); on its own page, "Turn on step counting" asks the phone, with the Settings steps if Motion access was turned off. Use pretend steps stays for now. Tilt Meter does the same. Deleting a walk in My walks now looks like deleting a reading: the walk stays in view with Keep and Delete under it.</span></li>
+          <li><span class="n new">New</span><span><b>Real steps on a phone.</b> Walks, hops, Find my step and Find my hop count with the phone's motion sensor; the path follows the compass when there is one. The pretend walk runs only on a computer.</span></li>
+          <li><span class="n new">New</span><span><b>First-time tips</b> say what the guess is for, and (the first time each is picked) what In place and Hop do.</span></li>
+          <li><span class="n new">New</span><span><b>No grid on Steps.</b> Path and Graph keep the grid, where it works like map paper.</span></li>
+          <li><span class="n">#6</span><span><b>The guess is optional, before Start.</b> A guess row sits right above Start walking and asks the question ("How far will you go?", "Who will take more steps?"). Once guessed it shows My guess, with a small Remove. Skip is a small link, and the phone buzzes when you reach your guess.</span></li>
+          <li><span class="n">#7</span><span><b>Grades 1–2</b> open the Graph after Stop, as a picture to look back at.</span></li>
+          <li><span class="n">#8–9</span><span><b>Safer words:</b> "Around the park", "To the big tree", "Walk in place" and "Walk faster".</span></li>
+          <li><span class="n">#11, #13</span><span><b>Your walk is redesigned.</b> First what happened (the footprints, path or graph and the main number), then your guess beside the walk, the tiles (steps, turns, feet, seconds, speed) and the question. Save to MathJournal comes next, with Walk again and Check my count under it.</span></li>
+          <li><span class="n new">New</span><span><b>Walkthrough for new children:</b> the first time, a character points at "Walk ▾", Start walking, the clipboard and ☰. Tool tips has "Show me" walkthroughs, the same as in Tilt Meter.</span></li>
+          <li><span class="n new">New</span><span><b>The same header, ☰ menu, Activities cards and sheets as Tilt Meter.</b> The character speaks above the count. Target line and Swap the axes say what they do; in Grades 1–2 the Graph keeps the turtle and rabbit as pictures, and Walk / In place is chosen only at the top.</span></li>
+          <li><span class="n new">New</span><span><b>End activity.</b> While an activity is on, its name sits above the tabs with ✕ End activity, which goes back to a free walk.</span></li>
+          <li><span class="n new">New</span><span><b>Mirror Walk is clear.</b> The guess sheet shows the three steps (you walk, your partner walks the same path, see who took more). Between walks the character says how many steps you took and to hand over the phone. Your walk shows Me and My partner side by side, a "My guess" tag and one line ("You took 6 more steps. Just like you guessed!"). In K the partner is My grown-up.</span></li>
+          <li><span class="n new">New</span><span><b>One-Minute Walk plan is a bottom sheet:</b> 1) where will you walk, with picture choices, 2) how far, in steps or feet. Until it's set, the canvas shows 1:00 and Set my plan, and Plan first stays greyed out.</span></li>
+          <li><span class="n new">New</span><span><b>Walk with a partner demo</b> has the tool header with a back arrow, Camila asks the question in the speech bubble, and a 3‑2‑1 countdown ring starts the walk. Demos opens in the same sheet as the menu.</span></li>
+          <li><span class="n new">New</span><span><b>One look everywhere:</b> white number tiles with coloured numbers, the same yellow character card for the question in every result sheet, Check my count as the same button on every screen, the same paper counter buttons (− white, + green), Settings in grouped cards, and every sheet closes with ✕.</span></li>
+          <li><span class="n new">New</span><span><b>No number tiles before a walk.</b> The steps / feet / seconds row is gone, so the Steps, Path or Graph box is bigger. The numbers still show in a slim line while you walk, and in Your walk after.</span></li>
+          <li><span class="n new">New</span><span><b>The character no longer blinks while you walk,</b> and the graph menus (Target line, the distance and time labels) are white lists with a highlight on the one picked. Each opens right under its button (the time menu, above it) and stays inside the graph card. The picked one has the check sticker, and a tap anywhere outside closes the menu.</span></li>
+        </ul>
+        <div class="key"><span><i></i>From the audit</span><span><i class="new"></i>New in the prototype</span></div>
+        <p class="later"><b>Also in the prototype:</b> #10 the demo starts with a 3‑2‑1 countdown ring (it was "Ready? Go!"), and there is no running "5 of 8 seconds" timer. "3 feet more than my guess" instead of "Off by" (the Tilt Meter audit's row #11). Row #14 is the evidence for #4.</p>
+      </div>
+      <div class="box try"><h2>Try on a phone</h2>
+        <p>Open a tool on its own in your phone's browser (Safari or Chrome, not inside the Claude app). On an iPhone, tap "Tap here to turn on the tilt sensor" and then Allow:</p>
+        <p><a id="openTilt" target="_blank" rel="noopener">Tilt Meter</a> · <a id="openMotion" target="_blank" rel="noopener">Motion Math</a></p>
+        <ul><li>Tilt Meter: does the coach line make it clear what to do?</li><li>Motion Math: can a child walk 20 steps without looking down? On the first Go, tap Allow so it can count your real steps.</li></ul>
+        <p><button class="btn" id="reset">Start fresh (clears readings, walks and "Meet your step")</button></p></div>
+    </div>
+  </div>
+</div>
+<script>
+const G=['TK','K','1','2','3','4','5','6','7','8'];let tool='tilt',grade='7';
+const $=s=>document.querySelector(s);
+$('#grade').innerHTML=G.map(g=>`<button data-g="${g}" class="${g===grade?'on':''}">${g}</button>`).join('');
+function load(){
+  $('#fr').src=`${tool}.html?g=${grade}&frame=1`;
+  $('#openTilt').href=`tilt.html?g=${grade}`;$('#openMotion').href=`motion.html?g=${grade}`;
+  const t=tool==='tilt';
+  $('#simTilt').style.display=t?'':'none';$('#simMotion').style.display=t?'none':'';
+  $('#chgTilt').style.display=t?'':'none';$('#chgMotion').style.display=t?'none':'';
+  document.querySelectorAll('#tool button').forEach(b=>b.classList.toggle('on',b.dataset.t===tool));
+  document.querySelectorAll('#grade button').forEach(b=>b.classList.toggle('on',b.dataset.g===grade));
+}
+document.querySelectorAll('#tool button').forEach(b=>b.onclick=()=>{tool=b.dataset.t;load()});
+document.querySelectorAll('#grade button').forEach(b=>b.onclick=()=>{grade=b.dataset.g;load()});
+$('#tiltR').oninput=e=>{$('#tiltV').textContent=e.target.value+'°';$('#fr').contentWindow.postMessage({type:'tilt',v:+e.target.value},'*')};
+$('#reset').onclick=()=>{try{Object.keys(localStorage).filter(k=>/^(mt_|mm|mtg)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}load()};
+/* Dec 8: on a phone, "Try on a phone" moves up under the first line, so it can be tapped straight away; on a computer it stays in the side column */
+const tryBox=$('.box.try'),tryHome=tryBox.parentElement,phoneQ=matchMedia('(max-width:700px), (pointer:coarse) and (max-width:900px)');
+function placeTry(){if(phoneQ.matches){if(tryBox.parentElement!==$('.wrap'))$('.lead').after(tryBox)}else if(tryBox.parentElement!==tryHome)tryHome.appendChild(tryBox)}
+placeTry();phoneQ.addEventListener?phoneQ.addEventListener('change',placeTry):phoneQ.addListener(placeTry);
+function fit(){const w=Math.min(414,$('.wrap').clientWidth-32);const s=w/414;$('#phone').style.transform=`scale(${s})`;$('#phoneBox').style.width=414*s+'px';$('#phoneBox').style.height=868*s+'px'}
+addEventListener('resize',fit);fit();load();
+</script>
+</body></html>
+
+</body></html>

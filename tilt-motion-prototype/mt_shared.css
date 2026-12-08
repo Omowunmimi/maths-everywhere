@@ -1,0 +1,114 @@
+/* Shared by Tilt Meter and Motion Math so they read as one product.
+   Master Art: A5 stickers, Fredoka titles, Source Sans 3 text. One radius per size, subtle shadows. */
+:root{
+  --mt-bg:#F3F1F8; --mt-sheet:#F6F4FA; --mt-card:#fff; --mt-line:#E6E1F0; --mt-ink:#22163F; --mt-mut:#6E6684;
+  --mt-pur:#4B2BA8; --mt-pur-s:#EDE8FA; --mt-teal:#17706B; --mt-teal-s:#E1F3EF; --mt-or:#FF4C00; --mt-or-s:#FFE9DE;
+  --mt-yel:#FFF3C4; --mt-blue:#2563A8; --mt-blue-s:#E3EEFB; --mt-amber:#EBA63F;
+  --mt-sh:0 1px 2px rgba(34,22,63,.07);
+  --mt-head:'Fredoka','Source Sans 3',system-ui,sans-serif; --mt-body:'Source Sans 3',system-ui,sans-serif;
+}
+/* header: same size in both tools */
+.mt-hdr{display:flex;align-items:center;gap:10px;padding:6px 16px 10px;border-bottom:1px solid var(--mt-line);flex:none}
+.mt-back{display:flex;align-items:center;gap:6px;height:40px;padding:0 10px 0 12px;background:#fff;border:1px solid var(--mt-line);border-radius:14px;box-shadow:var(--mt-sh);cursor:pointer}
+.mt-back svg.arr{width:20px;height:20px}
+.mt-back .mt-i{width:26px;height:26px}
+.mt-title{flex:1;display:flex;align-items:center;gap:8px;font:600 20px var(--mt-head);color:var(--mt-ink);margin:0;white-space:nowrap}
+.mt-title .mt-i{width:28px;height:28px}
+.mt-menu{width:40px;height:40px;flex:none;display:grid;place-items:center;background:#fff;border:1px solid var(--mt-line);border-radius:14px;box-shadow:var(--mt-sh);cursor:pointer;padding:0}
+.mt-menu i{display:block;width:18px;height:2px;background:var(--mt-teal);border-radius:2px;box-shadow:0 6px 0 var(--mt-teal),0 -6px 0 var(--mt-teal)}
+.mt-i{display:inline-flex;flex:none}.mt-i svg{width:100%;height:100%}
+
+/* mode row: "Level ▾" / "Walk ▾" */
+.mt-mrow{display:flex;align-items:center;gap:10px;padding:12px 16px 0;flex:none}
+.mt-pill{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 10px;border-radius:15px;border:0;background:var(--mt-pur-s);color:var(--mt-pur);font:600 14px var(--mt-head);cursor:pointer}
+.mt-pill .mt-i{width:20px;height:20px}
+.mt-pill svg.car{width:12px;height:12px}
+.mt-pill[disabled]{cursor:default}
+.mt-sub{color:var(--mt-mut);font:600 14px var(--mt-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* bottom sheets */
+.mt-shw{position:absolute;inset:0;z-index:1000;display:flex;flex-direction:column;justify-content:flex-end;font-family:var(--mt-body);color:var(--mt-ink)}
+.mt-scrim{position:absolute;inset:0;background:rgba(34,22,63,.32)}
+.mt-sheet{position:relative;background:var(--mt-sheet);border-radius:24px 24px 0 0;padding:16px 16px 22px;max-height:86%;overflow-y:auto;animation:mtUp .22s ease}
+@keyframes mtUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.mt-shh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.mt-shh h3{margin:0;font:600 20px var(--mt-head);color:var(--mt-ink)}
+.mt-x{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid var(--mt-line);background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:var(--mt-sh)}
+.mt-x svg{width:13px;height:13px}
+.mt-p{margin:0 0 10px;color:var(--mt-mut);font-size:14px;line-height:1.4}
+.mt-h4{font:600 15px var(--mt-head);margin:12px 2px 8px;color:var(--mt-ink)}
+.mt-h4:first-of-type{margin-top:2px}
+
+/* grouped list (menu): white container, separators between rows */
+.mt-group{background:#fff;border:1px solid var(--mt-line);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.mt-row{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;border:0;background:none;text-align:left;font:600 15px var(--mt-body);color:var(--mt-ink);cursor:pointer}
+.mt-row+.mt-row{border-top:1px solid var(--mt-line)}
+.mt-row .mt-i{width:24px;height:24px}
+.mt-row small{display:block;font-weight:400;color:var(--mt-mut);font-size:12px}
+.mt-row.on{background:var(--mt-pur-s);color:var(--mt-pur)}
+.mt-row[disabled]{opacity:.45;cursor:default}
+.mt-row .ct{margin-left:auto;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--mt-or);color:#fff;font:700 12px/22px var(--mt-body);text-align:center}
+.mt-row .mt-chk{margin-left:auto;color:var(--mt-pur);font-weight:700}
+
+/* activity cards (both tools) */
+.mt-act{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--mt-line);border-radius:16px;padding:12px 14px;margin-bottom:10px;cursor:pointer;font-family:var(--mt-body);color:var(--mt-ink);box-shadow:var(--mt-sh)}
+.mt-act.on{border:2px solid var(--mt-pur)}
+.mt-tag{display:inline-block;border-radius:10px;padding:2px 10px;font:700 12px var(--mt-body);background:var(--mt-blue-s);color:var(--mt-blue);margin:0 6px 8px 0}
+.mt-tag.t{background:var(--mt-teal-s);color:var(--mt-teal)}
+.mt-tag.o{background:var(--mt-or-s);color:#C2410C}
+.mt-tag.p{background:var(--mt-pur-s);color:var(--mt-pur)}
+.mt-tag.z{background:#FFE6CC;color:#8A4A00}
+.mt-tag.n{background:var(--mt-pur);color:#fff}
+.mt-at{display:flex;align-items:center;gap:10px;font:700 16px var(--mt-body);color:#1F1550}
+.mt-at img,.mt-at .av,.mt-at .em{width:34px;height:34px;border-radius:50%;flex:none;object-fit:cover;display:grid;place-items:center;font-size:24px}
+.mt-ad{margin:6px 0 0;color:var(--mt-mut);font-size:14px;line-height:1.4}
+
+/* buttons: one radius, the app's own colors */
+.mt-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 18px;border-radius:16px;border:0;font:600 16px var(--mt-head);cursor:pointer}
+.mt-btn .mt-i{width:22px;height:22px}
+.mt-btn.yel{background:#FFD15C;color:#3A2A08}
+.mt-btn.amb{background:var(--mt-amber);color:#2A1A00}
+.mt-btn.pur{background:#7B5EA7;color:#fff}
+.mt-btn.teal{background:#1D9E75;color:#fff}
+.mt-btn.out{background:#fff;color:var(--mt-pur);border:1.5px solid #CFC3EE}
+.mt-btn.ghost{background:#fff;color:var(--mt-pur);border:1px solid var(--mt-line)}
+.mt-btn.sm{height:38px;padding:0 14px;font-size:14px;border-radius:16px}
+.mt-rb{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:8px}
+.mt-link{border:0;background:none;color:var(--mt-pur);font:700 15px var(--mt-body);padding:8px 6px;cursor:pointer}
+.mt-shw.still .mt-sheet{animation:none}
+.mt-btn.wide{width:100%}
+/* walkthrough bubble and Tool tips (mt_guide.js), in the same style as the rest */
+body .mtg-haze{background:rgba(34,22,63,.18)}
+body .mtg-tip{left:12px;right:12px;gap:10px;border-radius:18px;padding:10px 10px 10px 12px;box-shadow:0 6px 20px rgba(34,22,63,.18);border:1px solid var(--mt-line);font:600 15px/1.35 var(--mt-body);color:var(--mt-ink)}
+body .mtg-tip.tk{font:600 16px/1.3 var(--mt-body)}
+body .mtg-tip .mtg-hs{width:40px;height:40px}
+body .mtg-tip .mtg-hs>*{width:40px!important;height:40px!important}
+body .mtg-tip .mtg-hs img{border:2px solid #fff;box-shadow:0 0 0 1px var(--mt-line)}
+body .mtg-tip.ask{background:var(--mt-yel)}
+body .mtg-tip button{width:36px;height:36px}
+body .mtg-tip button svg{width:18px;height:18px}
+body .mtg-tip .mtg-ok{width:42px;height:42px;background:#1D9E75;box-shadow:none}
+body .mtg-tip .mtg-stop{box-shadow:none}
+body .mtg-tip:after{width:14px;height:14px;border-radius:2px;box-shadow:none}
+body .mtg-tip .mtg-dots i.on{background:var(--mt-pur)}
+@keyframes mtgpz2{0%{box-shadow:0 0 0 0 rgba(75,43,168,.45),0 0 0 3px #7B5EA7}70%{box-shadow:0 0 0 12px rgba(75,43,168,0),0 0 0 3px #7B5EA7}100%{box-shadow:0 0 0 0 rgba(75,43,168,0),0 0 0 3px #7B5EA7}}
+body .mtg-pulse{animation:mtgpz2 1.6s ease-out infinite!important}
+body .mtg-path{gap:8px}
+body .mtg-bdg{background:#fff;border:1px solid var(--mt-line);border-radius:16px;padding:10px 12px}
+body .mtg-bdg b{font:600 17px var(--mt-head)}
+body .mtg-sk{border:1px solid var(--mt-line);border-radius:16px;box-shadow:none;padding:8px 8px 8px 10px}
+body .mtg-sk.next{border:1.5px solid #CFC3EE;background:var(--mt-pur-s)}
+body .mtg-sk .mtg-n{background:var(--mt-pur-s);color:var(--mt-pur)}
+body .mtg-sk.done .mtg-n{background:#1D9E75;color:#fff}
+body .mtg-go{border-radius:14px!important;background:#7B5EA7!important;color:#fff!important;border:0!important;font:600 14px var(--mt-head)!important;height:36px!important;padding:0 12px!important;box-shadow:none!important}
+body .mtg-sk.done .mtg-go{background:#fff!important;color:var(--mt-pur)!important;border:1.5px solid #CFC3EE!important}
+body .mtg-go{min-height:36px!important}body .mtg-st{font:600 15px/1.25 var(--mt-body)!important}
+
+/* bigger, easier taps on a phone */
+.mt-btn{height:50px;font-size:17px}.mt-btn.sm{height:44px;font-size:15px}
+.mt-row{padding:11px 14px;font-size:16px}.mt-row .mt-i{width:28px;height:28px}.mt-row small{font-size:13px}
+.mt-pill{height:34px;font-size:15px;padding:0 13px 0 11px}.mt-pill .mt-i{width:22px;height:22px}.mt-sub{font-size:15px}
+.mt-back{height:44px}.mt-menu{width:44px;height:44px}.mt-x{width:40px;height:40px}
+.mt-link{font-size:16px;padding:10px 8px}
+.mt-shh h3{font-size:21px}
+.mt-act{padding:14px 16px}.mt-at{font-size:17px}.mt-ad{font-size:15px}

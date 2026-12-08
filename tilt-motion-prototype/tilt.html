@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tilt Meter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="mt_shared.css">
+<link rel="stylesheet" href="mt_master.css">
+<style>
+.main{gap:10px;padding-top:10px}
+.coach{display:inline-flex;align-self:center;align-items:center;gap:8px;padding:6px 12px;border-radius:14px;background:#fff;border:1px solid var(--mt-line);font-weight:600;font-size:15px;color:var(--mt-mut)}
+.coach .dot{width:9px;height:9px;border-radius:50%;background:#F5B83D;flex:none}
+.coach.ok{background:var(--mt-teal-s);border-color:#BFE3D9;color:var(--mt-teal)}
+.coach.ok .dot{background:#1D9E75}
+.dialcard{background:#fff;border:1px solid var(--mt-line);border-radius:22px;box-shadow:var(--mt-sh);padding:14px 14px 12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.dial{width:100%;max-width:310px;display:block}
+.read{font:700 50px/1 var(--mt-head);color:var(--mt-or);min-height:54px}
+.read.word{font-size:32px;line-height:1.1;text-align:center}
+.apill{background:var(--mt-pur-s);color:var(--mt-ink);border-radius:14px;padding:4px 14px;font-weight:700;font-size:16px}
+.capd{background:var(--mt-teal-s);color:var(--mt-teal);border-radius:14px;padding:4px 14px;font-weight:700;font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.capd .mt-i{width:18px;height:18px}
+.cmp{text-align:left;display:flex;gap:10px;align-items:center;background:var(--mt-yel);border-radius:16px;padding:8px 12px;font-weight:600;font-size:15px;line-height:1.3}
+.cmp img{width:36px;height:36px;border-radius:50%;flex:none;object-fit:cover;border:2px solid #fff}
+.again{align-self:flex-end;font-size:14px}
+.surf{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.st2{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:16px;background:#fff;border:1px solid var(--mt-line);font:600 16px var(--mt-head);color:var(--mt-ink);cursor:pointer}
+.st2 .mt-i{width:28px;height:28px}
+.st2.on{border:2px solid var(--mt-pur);background:var(--mt-pur-s);color:var(--mt-pur)}
+.surf{position:relative}
+.hs{display:flex;align-items:center;gap:10px;height:56px;padding:0 12px;border-radius:16px;background:#fff;border:1.5px solid var(--mt-line);color:var(--mt-mut);font:600 12px/1.2 var(--mt-body);transition:background .2s,border-color .2s}
+.hs .hb{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 15px var(--mt-head);color:#fff;background:#C9C2DA}
+.hs b{display:block;font:600 15px var(--mt-head);color:var(--mt-ink)}
+.hs.now{border:2px solid var(--mt-pur);background:#fff;box-shadow:0 0 0 4px var(--mt-pur-s)}
+.hs.now.a .hb{background:#17706B}.hs.now.b .hb{background:#E2551B}
+.hs.done{background:var(--mt-teal-s);border-color:#BFE3D9;color:var(--mt-teal)}
+.hs.done .hb{background:#fff}
+.hs.done b{color:var(--mt-teal)}
+.hs.wait{opacity:.7}
+/* capture sheet */
+.cwhat{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:1px solid var(--mt-line);border-radius:18px;padding:10px 12px 12px;margin-bottom:10px}
+.cwhat svg{width:190px}
+.cwhat .big{font:700 34px/1 var(--mt-head);color:var(--mt-or)}
+.cwhat .cm{color:var(--mt-mut);font-size:14px;text-align:center}
+.cask{display:flex;gap:10px;align-items:center;background:var(--mt-yel);border-radius:16px;padding:8px 12px;font-size:15px;line-height:1.3;margin-bottom:12px}
+.cask img{width:36px;height:36px;border-radius:50%;border:2px solid #fff}
+.wide{width:100%}
+/* name editor and journal button: the same parts as Motion Math's My walks */
+.tvb{display:flex;align-items:center;gap:6px;border:2px solid #E6DFFB;border-radius:14px;background:#fff;padding:4px 4px 4px 10px}
+.tvb:focus-within{border-color:#B9A6EE}
+.tvb input{flex:1;min-width:0;border:0;outline:0;font:600 15px var(--mt-body);color:var(--mt-ink);height:34px}
+.tmic{width:34px;height:34px;flex:none;border:0;border-radius:10px 15px 11px 14px;background:#FFF3C4;display:grid;place-items:center;cursor:pointer}
+.tmic svg{width:18px;height:18px}
+.nmed{grid-column:1/-1;display:flex;flex-direction:column;gap:8px}
+.rsd{position:relative;width:40px;height:40px;flex:none;border:0;background:none;display:grid;place-items:center;cursor:pointer;padding:0}
+.rsd .mt-i{width:24px;height:24px}
+.rsd i{position:absolute;right:0;bottom:2px;width:16px;height:16px;border-radius:50%;background:#1D9E75;color:#fff;font:700 11px/16px var(--mt-body);text-align:center;font-style:normal}
+.bar{padding:10px 16px 10px}
+.clip{border:0!important;border-radius:10px 18px 12px 16px;box-shadow:1.5px 2.5px 3px rgba(34,22,63,.2);width:56px;height:52px;background:#fff}
+.clip .mt-i,.clip .ico{width:34px;height:34px}
+.cap{position:relative;overflow:hidden;flex:1;height:52px;border-radius:16px;border:0;background:#FFD15C;color:#3A2A08;font:600 18px var(--mt-head);cursor:pointer}
+.cap .fill{position:absolute;inset:0;width:0;background:#FFD15C;transition:width .12s linear}
+.cap span{position:relative}
+.cap.hold{background:#F6EBC4;color:#857A5C}
+.cam{position:relative;width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--mt-pur-s);display:grid;place-items:center}
+.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam svg.ov{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.cam .empty{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mt-mut);font-weight:600;text-align:center;padding:16px}
+.cam .empty .mt-i{width:56px;height:56px}
+.camrow{display:flex;gap:8px;width:100%;justify-content:center}
+.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.rbtns .mt-btn{width:100%;padding:0 10px;height:38px;font-size:14px}
+.rcard{display:grid;grid-template-columns:60px 1fr;gap:6px 12px;align-items:center;background:#fff;border:1px solid var(--mt-line);border-radius:20px;padding:12px;margin-bottom:10px}
+.rthumb{width:60px;height:60px}
+.rinfo{min-width:0}
+.rinfo .w{font:700 19px/1.15 var(--mt-head);color:var(--mt-or)}
+.rinfo .d{color:var(--mt-mut);font-size:15px;margin-top:2px}
+.racts{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--mt-line)}
+.racts .sp{flex:1}
+.namebtn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:12px;border:2px dashed #CFC3EE;background:#fff;color:var(--mt-pur);font:700 14px var(--mt-body);cursor:pointer;white-space:nowrap}
+.namebtn .mt-i{width:18px;height:18px}
+.namein{height:38px;border:2px solid var(--mt-pur);border-radius:14px;padding:0 10px;font:600 15px var(--mt-body);width:160px}
+.del{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:var(--mt-pur-s);display:grid;place-items:center;cursor:pointer}
+.del svg{width:18px;height:18px}
+.mt-btn.saved{background:var(--mt-teal-s);color:var(--mt-teal)}
+.tip{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--mt-line);border-radius:20px;padding:12px 14px;margin-bottom:10px;font-size:15px;line-height:1.4}
+.tip img{width:40px;height:40px;border-radius:50%}
+.sw{margin-left:auto;width:44px;height:26px;border-radius:13px;background:#D8D2E6;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s}
+.sw.on{background:#1D9E75}.sw.on::after{left:21px}
+.rcard.arm{background:#FFE4D6;border-color:#F6C9B3}
+.arm .ask{background:none;padding:0;margin:0;border-radius:0;grid-column:1/-1;display:flex;align-items:center;gap:8px;font:600 15px var(--mt-body);color:#7A2E0E}
+.arm .ask span{flex:1}
+.keep{height:42px;padding:0 14px;border-radius:14px;border:1.5px solid #CFC3EE;background:#fff;color:var(--mt-pur);font:600 15px var(--mt-head);cursor:pointer}
+.delc{height:42px;padding:0 16px;border-radius:14px;border:0;background:#E04400;color:#fff;font:600 15px var(--mt-head);cursor:pointer}
+.mt-fly{position:fixed;z-index:3000;pointer-events:none;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(34,22,63,.25);transition:transform .65s cubic-bezier(.5,-0.2,.7,1),opacity .65s ease}
+.clip.bump{animation:clipBump .45s ease}
+@keyframes clipBump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+/* bigger, easier taps on a phone */
+.st2{height:52px;font-size:17px}.hs{height:60px}.cap{height:56px;font-size:19px}.clip{width:58px!important;height:56px!important}
+.namebtn{height:40px;font-size:15px}.del{width:44px;height:44px}.rsd{width:44px;height:44px}.rsd .mt-i{width:26px;height:26px}
+.coach{font-size:16px;padding:7px 14px}
+.coach.tap{cursor:pointer;background:var(--mt-pur);color:#fff;border-color:var(--mt-pur)}.coach.tap .dot{background:#fff}
+
+/* Dec 4: the character speaks the way it does in Motion Math: the character, then a yellow speech bubble pointing at it */
+.cmp{background:none!important;padding:0!important;border:0!important;box-shadow:none!important;outline:0!important;gap:10px;align-items:center;font:600 15px/1.3 var(--mt-body)!important;color:var(--mt-ink)}
+.cmp img{width:44px!important;height:44px!important;border:2px solid #fff!important;box-shadow:0 0 0 1px var(--mt-line)}
+.cmp .bub{position:relative;flex:1;display:flex;align-items:center;gap:8px;background:var(--mt-yel);border-radius:16px;padding:10px 12px;min-height:24px}
+.cmp .bub::before{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right-color:var(--mt-yel);border-left:0}
+
+/* Dec 7: coach line sticker when ready */
+.coach .cico:empty{display:none}.coach .cico{display:flex}.coach .cico .mt-i{width:24px;height:24px}
+.coach.ok .dot{display:none}
+/* Dec 7: Camera Protractor: ask for a photo first, then the photo with tools under it */
+.camempty{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:18px 6px 6px;width:100%}
+.camempty .cei{width:84px;height:84px;border-radius:50%;background:var(--mt-pur-s);display:grid;place-items:center}
+.camempty .cei .mt-i{width:52px;height:52px}
+.camempty h4{margin:4px 0 0;font:600 20px var(--mt-head);color:var(--mt-ink)}
+.camempty p{margin:0 0 6px;color:var(--mt-mut);font-size:15px}
+.camempty .mt-btn{display:flex;align-items:center;justify-content:center;gap:8px}
+.camempty .mt-btn .mt-i,.camtools .mt-i,.camlinks .mt-i{width:24px;height:24px}
+.camempty .mt-link{margin-top:2px}
+.cam2{position:relative;width:100%;border-radius:16px;overflow:hidden;background:#000;line-height:0}
+.cam2 img{width:100%;height:auto;display:block}
+.cam2 svg.ov{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.camtools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin-top:10px}
+.ctool{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:1.5px solid var(--mt-line);background:#fff;border-radius:var(--cp,10px 16px 9px 15px);font:600 13px var(--mt-body);color:var(--mt-pur);cursor:pointer}
+.ctool .mt-i{width:28px!important;height:28px!important}
+.ctool:disabled{opacity:.4;cursor:default}
+.camlinks{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;color:var(--mt-mut)}
+.camlinks .mt-link{display:inline-flex;align-items:center;gap:6px}
+.rthumb.rph{display:block;border-radius:14px;overflow:hidden;flex:none}.rthumb.rph img{width:100%;height:100%;object-fit:cover;display:block}
+.cwhat .cphoto{width:100%;max-height:200px;object-fit:cover;border-radius:14px}
+
+/* Dec 8: My readings: empty state, Add a photo picks a reading first */
+.mt-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 12px 26px}
+.mt-empty .mt-emi{width:96px;height:96px;border-radius:50%;background:var(--mt-pur-s);display:grid;place-items:center;margin-bottom:6px}
+.mt-empty .mt-emi .mt-i{width:58px;height:58px}
+.mt-empty b{font:600 19px var(--mt-head);color:var(--mt-ink)}
+.mt-empty p{margin:0;max-width:260px;color:var(--mt-mut);font-size:15px;line-height:1.4}
+.mt-back2{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--mt-pur);font:700 15px var(--mt-body);padding:2px 0 8px;cursor:pointer}
+.mt-back2 svg{width:20px;height:20px}
+.rcard.rpick{display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;font:inherit}
+.rcard.rpick.on{border-color:var(--mt-pur);box-shadow:0 0 0 2px var(--mt-pur) inset;background:var(--mt-pur-s)}
+.rradio{margin-left:auto;width:28px;height:28px;border-radius:50%;border:2px solid #CFC3EE;display:grid;place-items:center;flex:none;background:#fff}
+.rcard.rpick.on .rradio{border-color:var(--mt-pur)}.rradio .mt-i{width:22px;height:22px}
+.pkfoot{position:sticky;bottom:-24px;background:var(--mt-sheet,#F7F5FC);padding:10px 0 4px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pkfoot .mt-btn{display:flex;align-items:center;justify-content:center;gap:8px}.pkfoot .mt-btn .mt-i{width:24px;height:24px}
+.pkfoot [disabled]{opacity:.45}
+
+/* Dec 8: Camera Protractor: small round tools on the photo (add angle, middle line, photo), delete sits by the picked angle */
+.cam2{position:relative}
+.camfab{position:absolute;top:10px;right:10px;display:flex;gap:8px;z-index:2}
+.cfab{width:50px;height:50px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:1.5px 2.5px 3px rgba(34,22,63,.25);padding:0}
+.cfab .mt-i,.cfab>svg{width:30px!important;height:30px!important}
+.cfab.on{box-shadow:0 0 0 3px var(--mt-pur),1.5px 2.5px 3px rgba(34,22,63,.25)}
+.cfab:disabled{opacity:.5}
+.ctplus{position:relative;display:grid;place-items:center}.ctplus b{position:absolute;right:-7px;top:-8px;width:18px;height:18px;border-radius:50%;background:#F26A4B;color:#fff;font:700 14px/18px var(--mt-body);text-align:center}
+.camhint .ctplus{display:inline-grid;vertical-align:middle;margin:0 4px}.camhint .ctplus .mt-i{width:24px;height:24px}
+.cmenu{position:absolute;top:68px;right:10px;z-index:3;background:#fff;border-radius:16px;padding:6px;box-shadow:0 6px 18px rgba(34,22,63,.22);display:flex;flex-direction:column;min-width:200px}
+.cmenu button{display:flex;align-items:center;gap:10px;border:0;background:none;padding:10px 10px;border-radius:12px;font:600 15px var(--mt-body);color:var(--mt-ink);cursor:pointer;text-align:left}
+.cmenu button:hover{background:var(--mt-pur-s)}.cmenu .mt-i{width:24px;height:24px}
+.cdel{position:absolute;z-index:2;width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid #F26A4B;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:1.5px 2.5px 3px rgba(34,22,63,.25)}
+.cdel .mt-i{width:24px;height:24px}
+.camread{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin-top:10px;width:100%}
+.camread .read{margin:0!important}
+.csum{order:-1;width:100%;text-align:center;font:600 16px var(--mt-head);color:var(--mt-mut)}
+.camhint{text-align:center;margin:10px 0 0!important}
+
+/* Dec 8: the coach line: a sticker for each instruction; when Capture is ready it pops in purple and points down at Capture */
+.coach .dot{display:none!important}
+.coach{gap:10px!important;padding:6px 14px 6px 8px!important;border-radius:999px!important}
+.coach .cico{display:grid!important;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mt-pur-s);flex:none}
+.coach .cico .mt-i,.coach .cico svg{width:26px!important;height:26px!important}
+.coach.ok{background:var(--mt-pur)!important;border-color:var(--mt-pur)!important;color:#fff!important;font-weight:700!important;position:relative;box-shadow:0 0 0 0 rgba(123,94,167,.45);animation:cring 1.6s ease-out infinite}
+.coach.ok .cico{background:#fff}
+.coach.ok::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--mt-pur);border-bottom:0}
+.coach.pop{animation:cpop .45s cubic-bezier(.3,1.6,.5,1),cring 1.6s .45s ease-out infinite}
+@keyframes cpop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes cring{0%{box-shadow:0 0 0 0 rgba(123,94,167,.45)}100%{box-shadow:0 0 0 14px rgba(123,94,167,0)}}
+.coach.tap .cico{background:#fff}
+
+/* Dec 8: on a phone nothing in the screen gets squeezed (the main area scrolls instead); the coach line is a plain pill, no tooltip arrow */
+.main>*{flex-shrink:0}
+.coach{white-space:nowrap;max-width:100%}
+.coach.ok::after{display:none!important}
+.cam2{margin:0 auto}.cam2 img{width:100%;height:100%;object-fit:fill}
+
+/* Dec 8: in Camera Protractor the Capture button already says what to do, so the coach line steps aside and nothing gets squeezed */
+
+
+.cfab{width:44px!important;height:44px!important}.cfab .mt-i,.cfab>svg{width:26px!important;height:26px!important}.camfab{top:8px!important;right:8px!important;gap:6px!important}
+
+/* Dec 8: Camera Protractor tools have one place, the card's top-right corner (they may sit over the photo) */
+#card{position:relative}
+body.cammode #card{padding-top:14px}
+body.cammode #card .camfab{position:absolute;top:22px;right:22px}
+body.cammode #card .cmenu{position:absolute;top:76px;right:22px}
+body.cammode .camempty+.camfab{display:none}
+
+body.cammode #card .camfab{z-index:5}
+body.cammode .camread .read{font-size:42px;min-height:0}
+body.cammode .camread{margin-top:6px}
+/* the empty Camera Protractor screen is compact, so the coach line and Capture always show */
+.camempty{gap:8px!important;padding:6px 4px 2px!important}
+.camempty .cei{width:64px!important;height:64px!important}.camempty .cei .mt-i{width:40px!important;height:40px!important}
+.camempty h4{font-size:18px!important;margin:0!important}.camempty p{margin:0 0 2px!important;font-size:14px!important}
+.camempty .mt-btn{min-height:46px!important}
+
+/* short phones (iPhone SE): everything a little tighter so the coach line and Capture still show without scrolling */
+@media (max-height:620px){
+ .main{gap:6px!important;padding-top:6px!important}
+ .cmp .bub{padding:7px 10px!important;font-size:14px!important;line-height:1.25!important}.cmp img{width:36px!important;height:36px!important}
+ body.cammode .camread .read{font-size:32px!important}body.cammode .apill{font-size:13px!important}
+ .camempty .cei{display:none!important}.camempty .mt-btn{min-height:42px!important}
+ .coach{font-size:14px!important;padding:4px 12px 4px 6px!important}.coach .cico{width:28px!important;height:28px!important}
+ .dialcard{padding:10px 12px 8px!important}
+}
+
+/* Dec 8: Camera Protractor number with the angle type under it, like the other modes */
+body.cammode .camread{flex-direction:column;align-items:center;gap:4px!important}
+body.cammode .camread .apill{margin:0}
+</style>
+</head><body>
+<div class="app" id="app">
+  <div id="hdr"></div>
+  <div class="mt-mrow" id="mrow"></div>
+  <div class="main" id="main">
+    <div class="cmp" id="cmp"></div>
+    <div class="dialcard" id="card"></div>
+    <div class="coach" id="coach"><span class="dot"></span><span class="cico" id="coachI"></span><span id="coachT">Lay me flat on it.</span></div>
+  </div>
+  <div class="surf" id="surf"></div>
+  <div class="bar">
+    <button class="clip" id="clipBtn" aria-label="My readings"><span id="clipIco"></span><span class="badge hide" id="badge">0</span></button>
+    <button class="cap hold" id="capBtn"><div class="fill" id="capFill"></div><span id="capT">Hold still…</span></button>
+  </div>
+  <div class="toast" id="toast"></div>
+  <input type="file" accept="image/*" capture="environment" id="photo" hidden>
+</div>
+<script src="mt_a5.js"></script>
+<script src="common.js"></script>
+<script src="mt_shared.js"></script>
+<script src="mt_guide.js"></script>
+<script>
+const {N,$,toast,buzz,store,say}=MT;const I=MTS.icon;
+const app=$('#app');
+const young=N<=3, mid=N>=4&&N<=5, older=N>=6;
+const AVS=['liwei','camila','jack','kamara','leeko','marisol','uncle_bob'];
+const AVN={liwei:'Li-Wei',camila:'Camila',jack:'Jack',kamara:'Kamara',leeko:'Leeko',marisol:'Marisol',uncle_bob:'Uncle Bob'};
+const img=k=>`<img src="data_stories_assets/h_${k}.png" alt="${AVN[k]}">`;
+const TRASH='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let mode='level', surface='flat', v=0, samples=[], steadyT=0, ready=false, live=false, simOn=false, simX=0, simJ=0;
+let moved=false,base=null;
+let hinge={step:0,a:null}, turnRef=null, caps=store('tilt_caps2')||[], justCap=null, photo=null;
+let cam={v:[0.5,0.72],a:[0.88,0.72],b:[0.72,0.3]};
+
+/* header + mode row: same parts as Motion Math */
+$('#hdr').innerHTML=MTS.header({backIcon:'backpack',icon:'tilt',title:'Tilt Meter'});
+$('#clipIco').innerHTML=I('clipboard');
+const MODES=[
+  {k:'level',name:'Level',sub:'How tilted is it?',icon:'tilt',ok:true},
+  {k:'hinge',name:'Hinge',sub:'How wide is it open?',icon:'book',ok:N>=1,note:'From Grade 1'},
+  {k:'turn',name:'Turn',sub:'How far did it turn?',icon:'loop',ok:(N>=1&&N<=4)||N===8,note:'Grades 1–4 and 8'},
+  {k:'camera',name:'Camera Protractor',sub:'Measure an angle in a photo',icon:'picture',ok:N>=4,note:'From Grade 4'},
+  {k:'sight',name:'Sight',sub:'How high am I looking?',icon:'eyes',ok:N>=4,note:'From Grade 4'},
+];
+const M=()=>MODES.find(o=>o.k===mode);
+function modeRows(){return MODES.filter(o=>o.ok).map(o=>({k:o.k,icon:o.icon,name:o.name,sub:o.ok?o.sub:o.note,on:o.k===mode,disabled:!o.ok}))}
+function modeSheet(){const w=MTS.sheet(app,{title:'Modes',html:MTS.list([{rows:modeRows()}])});w.dataset.key='modes';
+  w.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{MTS.close(app);setMode(b.dataset.k)})}
+function menu(){
+  const w=MTS.sheet(app,{title:'Menu',html:MTS.list([{head:'Modes',rows:modeRows()},{head:'More',rows:[
+    {k:'acts',icon:'flag',name:'Activities',sub:'Things to measure this month',ct:acts().reduce((n,s)=>n+s.items.length,0)},
+    {k:'tips',icon:'tip',name:'Tool tips'},{k:'set',icon:'gear',name:'Settings'}]}])});
+  w.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+    if(k==='acts')actSheet();else if(k==='tips')tipSheet();else if(k==='set')setSheet();else{MTS.close(app);setMode(k)}})}
+document.querySelector('.mt-menu').onclick=menu;
+document.querySelector('.mt-back').onclick=()=>toast('Back to your Backpack');
+
+/* activities: same card as Motion Math */
+function acts(){
+  const S=[];
+  if(N>=4)S.push({head:'December',items:[
+    {m:'camera',tags:[['Camera Protractor']],ch:'camila',title:'Roof Triangles',desc:'Snap a triangle and measure all three angles.'},
+    {m:'camera',tags:[['Camera Protractor']],ch:'marisol',title:'Kite String',desc:'Snap something leaning, like a pole, a rake or a string. Measure its angle.'}]});
+  const L=young?[
+    {m:'level',tags:[['Level','t']],ch:'jack',title:'Slide Check',desc:'Find a slide at the park. Is it a little tilted or very tilted?'},
+    {m:'level',tags:[['Level','t']],ch:'liwei',title:'Book Ramp',desc:'Lay me on a book. Lift one end. What changed?'}]
+   :mid?[
+    {m:'level',tags:[['Level','t']],ch:'leeko',title:'School Ramp',desc:'Measure the ramp at your school door. Is it more or less than 10°?'},
+    {m:'level',tags:[['Level','t']],ch:'kamara',title:'Find 30°',desc:'Find something tilted about 30°, like a slide at the park.'}]
+   :[{m:'level',tags:[['Level','t']],ch:'uncle_bob',title:'Ramp Detective',desc:'Measure the ramp at a store door. Is its angle acute?'},
+    {m:'level',tags:[['Level','t']],ch:'kamara',title:'Twin Tilts',desc:'Find two things with about the same tilt, like two roofs or two slides.'}];
+  if(N>=1)L.push({m:'hinge',tags:[['Hinge','o']],ch:'liwei',title:young?'Open Wide':'Right Angle Book',desc:young?'Open a book a little, then a lot. Which is wider?':'Open a book to a right angle. Measure it with Hinge.'});
+  if((N>=1&&N<=4)||N===8)L.push({m:'turn',tags:[['Turn','p']],ch:'leeko',title:'Quarter Turns',desc:'Stand still and turn to face the door. How far did you turn?'});
+  S.push({head:'More to try',items:L});
+  let i=0;S.forEach(s=>s.items.forEach(a=>{a.i=i++;a.av=img(a.ch)}));return S;
+}
+function actSheet(){const S=acts();const flat=S.flatMap(s=>s.items);
+  const w=MTS.sheet(app,{title:'Activities',html:MTS.acts(S)});
+  w.querySelectorAll('.mt-act').forEach(b=>b.onclick=()=>{const a=flat[+b.dataset.i];MTS.close(app);setMode(a.m);toast(a.title)})}
+function tipSheet(){if(window.MTG&&MTG.pathHTML){const w=MTS.sheet(app,{title:'Tool tips',html:MTG.pathHTML()});w.dataset.key='tips';return}const T=[['liwei','Lay me flat on the thing you want to measure. When I stop moving, Capture lights up.'],['camila','Every reading goes to My readings. Name it, then Save it to your MathJournal.'],['leeko',young?'Is it flat, a little tilted or very tilted? Guess before you look!':'Is your angle acute, right or obtuse? Check the word under the number.']];
+  MTS.sheet(app,{title:'Tool tips',html:T.map(t=>`<div class="tip">${img(t[0])}<span>${t[1]}</span></div>`).join('')})}
+function setSheet(){const w=MTS.sheet(app,{title:'Settings',html:`<div class="mt-group"><div class="mt-row">${I('speaker')}<span>Read it to me<small>${N<=1?'On for TK–1':'Hear the coach out loud'}</small></span><span class="sw ${N<=1?'on':''}"></span></div><div class="mt-row">${I('vibrate')}<span>Buzz<small>When a reading is ready</small></span><span class="sw on"></span></div></div>`});
+  w.querySelectorAll('.sw').forEach(s=>s.onclick=()=>s.classList.toggle('on'))}
+
+/* words by grade */
+const BL=mid?[[0,'a table'],[4.8,'a wheelchair ramp'],[15,'a steep hill'],[26.6,'a roof'],[30,'a park slide'],[35,'stairs'],[75,'a ladder'],[90,'a wall']]
+ :[[0,'a table'],[4.8,'a wheelchair ramp'],[5.7,'a "steep hill" road sign'],[8.5,'a treadmill at top incline'],[18.4,'a low roof'],[26.6,'a steep roof'],[35,'stairs'],[75,'a ladder'],[90,'a wall']];
+const BH=[[0,'a closed book'],[45,'the tip of a pizza slice'],[90,'the corner of a room'],[110,'an open laptop'],[180,'a book lying open flat']];
+const BT=[[0,'not turning'],[90,'a quarter turn'],[180,'a half turn'],[270,'three quarters of a turn'],[360,'a whole turn']];
+function word(a){a=Math.abs(a);
+  if(mode==='hinge')return a<20?'Almost closed':a<80?'A little open':a<100?'Like a corner':a<170?'Wide open':'Open flat';
+  if(mode==='turn')return a<20?'Just a little':a<110?'A quarter turn':a<200?'A half turn':'Almost all the way';
+  if(mode==='sight')return a<3?'Straight ahead':v>0?'Looking up':'Looking down';
+  if(mode==='camera')return a<89.5?'Acute angle':a<=90.5?'Right angle':'Obtuse angle';
+  return a<2?'Flat':a<10?'A little tilted':a<40?'Tilted':a<70?'Very tilted':'Almost standing up'}
+function cmpText(a){const x=Math.abs(a);
+  if(young){if(mode==='hinge')return x<20?'Closed, like a book on a shelf':x<80?'Open a little, like a mouth saying “oh”':x<100?'Like the corner of a room':x<170?'Wide open, like a laptop':'Flat open, like a book on a table';
+    if(mode==='turn')return x<20?'Hardly turned at all':x<110?'Like turning to face a side wall':x<200?'Like turning to face behind you':'Nearly all the way around';
+    return x<2?'Flat, like a table':x<8?'A little tilted, like a ramp':x<20?'Tilted, like a hill':x<35?'Tilted like a slide':x<50?'Steep, like stairs':'Very steep, like a ladder'}
+  if(mode==='sight')return x<3?'Looking straight ahead':v>0?'Looking up, like at the top of a door across the room':'Looking down, like at the floor in front of you';
+  const B=mode==='hinge'?BH:mode==='turn'?BT:BL;
+  const near=B.reduce((p,c)=>Math.abs(c[0]-x)<Math.abs(p[0]-x)?c:p);
+  if(Math.abs(near[0]-x)<=1.5)return `About the same as ${near[1]}`;
+  const lo=[...B].reverse().find(c=>c[0]<x),hi=B.find(c=>c[0]>x);
+  if(!lo)return `Less than ${hi[1]}`;if(!hi)return `More than ${lo[1]}`;
+  return mode==='hinge'?`Wider than ${lo[1]}, narrower than ${hi[1]}`:mode==='turn'?`More than ${lo[1]}, less than ${hi[1]}`:`Steeper than ${lo[1]}, gentler than ${hi[1]}`;
+}
+const atype=a=>{a=Math.abs(Math.round(a));return a===0?'zero angle':a<90?'acute':a===90?'right angle':a<180?'obtuse':a===180?'straight angle':'reflex'};
+function pillText(a){if(young)return '';
+  if(mode==='level'&&older){const d=Math.round(a)===0?'level':a>0?'uphill':'downhill';return `${d} · ${atype(a)}`}
+  if(mode==='sight')return Math.abs(a)<3?'straight ahead':a>0?'looking up':'looking down';
+  if(mode==='turn')return `${atype(a)} · ${a>=0?'clockwise':'counterclockwise'}`;
+  return atype(a)}
+const fmt=a=>(mode==='level'&&older&&Math.round(a)>0?'+':'')+Math.round(mode==='level'&&!older?Math.abs(a):a)+'°';
+function question(a){const x=Math.abs(Math.round(a));
+  if(mode==='hinge')return young?'Can you open it wider, like a corner?':`Is ${x}° acute, right or obtuse? How do you know?`;
+  if(mode==='turn')return young?'Can you turn all the way around?':'How many of these turns make a whole turn?';
+  if(mode==='sight')return young?'What is the highest thing you can see?':'If you walked closer, would the angle get bigger or smaller?';
+  if(mode==='camera')return 'Can you find the other two angles in the triangle? What do all three add up to?';
+  return young?'Can you find something flatter? Or more tilted?':mid?`Can you find something tilted about twice as much, about ${2*x}°?`:`Find something tilted twice as much (${2*x}°). What kind of angle is that?`}
+
+/* dial: −180…180 on a half circle, 0 at the top */
+const cx=160,cy=168,R=150;const P=(r,d)=>[cx+r*Math.cos(d*Math.PI/180),cy-r*Math.sin(d*Math.PI/180)];const ang=L=>90-L/2;
+function dialSVG(val){
+  let s=`<path d="M${cx-R} ${cy}A${R} ${R} 0 0 1 ${cx+R} ${cy}Z" fill="#F2EFF8"/>`;
+  for(let L=-180;L<=180;L+=10){const maj=Math.abs(L)===90;const a=ang(L);const [x1,y1]=P(R-6,a),[x2,y2]=P(R-(maj?24:14),a);
+    s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${maj?'#22163F':'#6E6684'}" stroke-width="${maj?3:1.3}" stroke-linecap="round"/>`}
+  if(!young)[-180,-135,-90,-45,45,90,135,180].forEach(L=>{const a=ang(L);const r=Math.abs(L)===180?R-40:R-46;const [lx,ly]=P(r,a);
+    s+=`<text x="${lx}" y="${Math.abs(L)===180?cy-4:ly+5}" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="14" fill="#22163F">${L<0?'−'+(-L):L}</text>`});
+  s+=`<line x1="${cx-R}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="#22163F" stroke-width="1.6"/>`;
+  const w=Math.max(-180,Math.min(180,val));const [zx,zy]=P(R-12,90),[rx,ry]=P(R-10,ang(w));
+  const r0=58,[p1x,p1y]=P(r0,90),[p2x,p2y]=P(r0,ang(w));
+  if(Math.abs(w)>1)s+=`<path d="M${cx} ${cy}L${p1x} ${p1y}A${r0} ${r0} 0 0 ${w>0?1:0} ${p2x} ${p2y}Z" fill="#FFE3B0" opacity=".85"/>`;
+  s+=`<line x1="${cx}" y1="${cy}" x2="${zx}" y2="${zy}" stroke="#4B2BA8" stroke-width="6" stroke-linecap="round"/>`;
+  s+=`<line x1="${cx}" y1="${cy}" x2="${rx}" y2="${ry}" stroke="#FF4C00" stroke-width="5" stroke-linecap="round"/>`;
+  s+=`<path d="M${cx-9} ${cy}A9 9 0 0 1 ${cx+9} ${cy}Z" fill="#FF4C00"/>`;return s}
+function bookSVG(side){const A=side==='a',col=A?'#17706B':'#E2551B';
+  return `<svg viewBox="0 0 46 34"><path d="M23 30 L5 12" stroke="${A?col:'#C9C2DA'}" stroke-width="${A?4:3}" stroke-linecap="round"/><path d="M23 30 L41 12" stroke="${A?'#C9C2DA':col}" stroke-width="${A?3:4}" stroke-linecap="round"/>
+   <rect x="${A?6:27}" y="9" width="13" height="7" rx="2" fill="${col}" transform="rotate(${A?45:-45} ${A?12.5:33.5} 12.5)"/><circle cx="23" cy="30" r="2.5" fill="#22163F"/></svg>`}
+
+/* render */
+function hingeTiles(){ // Hinge sides at the bottom: the one to do now is outlined, a done side turns green with a ✓
+  const A=hinge.step>0,B=hinge.step>1;
+  const tile=(k,done,now,label,sub)=>`<div class="hs ${k} ${done?'done':now?'now':'wait'}"><span class="hb">${done?I('check'):k.toUpperCase()}</span><span><b>${label}</b>${sub}</span></div>`;
+  return tile('a',A,!A,'Side A',A?(young?'Done!':'Done · '+Math.round(hinge.a)+'°'):'Lay me here first')+tile('b',B,A&&!B,'Side B',B?'Done!':A?'Now lay me here':'Then here')}
+/* Dec 8: only touch the page when something changed. Redrawing every frame made the character blink and kept replacing
+   the Hinge side tiles, so a walkthrough tip on them could never be put away. */
+function setH(el,h){if(!el)return;if(el._h===h)return;el._h=h;el.innerHTML=h}
+function say2(ch,t){const c=$('#cmp');if(!c)return;if(c._ch!==ch||!c.querySelector('.bub span')){c._ch=ch;c.innerHTML=`${img(ch)}<div class="bub"><span></span></div>`;c._t=null}if(c._t!==t){c._t=t;c.querySelector('.bub span').textContent=t}}
+function render(full){
+  const m=M();
+  if(full){$('#mrow').innerHTML=MTS.pill({icon:m.icon,name:m.name,sub:mode==='camera'?'':m.sub});document.querySelector('.mt-pill').onclick=modeSheet;
+    document.querySelectorAll('.st2').forEach(b=>b.remove())}
+  const sf=$('#surf');
+  if(mode==='level'){if(!sf.querySelector('.st2')){sf.innerHTML=`<button class="st2" data-s="flat"><span class="mt-i">${FLATI}</span>Flat</button><button class="st2" data-s="edge"><span class="mt-i">${EDGEI}</span>On edge</button>`;
+      sf.querySelectorAll('.st2').forEach(b=>b.onclick=()=>{surface=b.dataset.s;render(true)})}
+    sf.querySelectorAll('.st2').forEach(b=>b.classList.toggle('on',b.dataset.s===surface))}
+  else if(mode==='hinge')setH(sf,hingeTiles());else setH(sf,'');
+  sf.classList.toggle('hide',!(mode==='level'||mode==='hinge'));
+  if(mode==='camera'){say2('camila',photo?'Drag the dots onto the two sides of the angle. Then tap Capture.':'Take a photo of a roof, a ramp or a kite string. Then measure its angle.');return renderCam()}
+  let val=v;
+  if(mode==='hinge')val=hinge.step===0?0:hinge.step===1?hAng(hinge.a,v):hinge.res;
+  const ch=AVS[caps.length%AVS.length];
+  say2(ch,mode==='hinge'&&hinge.step===0?(young?'Open a book a little and lay me on one side.':'Open a book, a laptop or a door and lay me on one side.'):cmpText(val));
+  let h=`<svg class="dial" viewBox="0 0 320 172">${dialSVG(mode==='hinge'&&hinge.step===0?v:val)}</svg>`;
+  if(mode==='hinge'&&hinge.step===0)h+=`<div class="read word">${young?'Lay me on side A':'Side A: '+fmt(v)}</div>`;
+  else if(young)h+=`<div class="read word">${word(val)}</div>`;
+  else{h+=`<div class="read">${fmt(val)}</div>`;const p=pillText(val);if(p)h+=`<div class="apill">${p}</div>`}
+  if(mode==='hinge'&&hinge.step===1)h+=`<button class="mt-link again" id="again">Start over</button>`;
+  setH($('#card'),h);const ag=$('#again');if(ag)ag.onclick=()=>{hinge={step:0,a:null};render()};
+  badge();capState();
+}
+const hAng=(a,b)=>Math.max(0,Math.min(180,180-Math.abs(a-b)));
+function badge(){const b=$('#badge'),s=String(caps.length);if(b.textContent!==s)b.textContent=s;if(b.classList.contains('hide')!==!caps.length)b.classList.toggle('hide',!caps.length)}
+function capState(){
+  const btn=$('#capBtn'),t=$('#capT'),c=$('#coach'),ct=$('#coachT');
+  const isReady=mode==='camera'?!!(photo&&shapes.length):ready;
+  $('#capFill').style.width=(mode==='camera'?(isReady?100:0):Math.min(100,steadyT/7.2))+'%';
+  btn.classList.toggle('hold',!isReady);
+  const what=mode==='hinge'?(hinge.step===0?' side A':' side B'):young?'':' '+(mode==='camera'?Math.round(camAngle())+'°':fmt(v));
+  {const nt=isReady?`Capture${what}`:(mode==='camera'?(photo?'Add an angle first':'Take a photo first'):'Hold still…');if(t.textContent!==nt)t.textContent=nt}
+  if(mode==='camera'){c.classList.toggle('ok',isReady);setCoachIcon(isReady?'good':photo?'setsquare':'snap');ct.textContent=isReady?'Nice angle! Tap Capture to keep it.':photo?'Add an angle to measure.':'Take a photo of an angle.';return}
+  c.classList.toggle('tap',!live&&!MT.framed);
+  if(!live){c.classList.remove('ok');setCoachIcon(MT.framed?'tilt':'phone');ct.textContent=MT.framed?'Tilt with the slider beside the phone.':'Tap here to turn on the tilt sensor.';return}
+  c.classList.toggle('ok',ready);setCoachIcon(ready?'good':mode==='hinge'?'book':mode==='turn'?'loop':mode==='sight'?'eyes':surface==='flat'?'@flat':'@edge');
+  {const nt=ready?'Got it! Tap Capture.':mode==='hinge'?(hinge.step===0?'Lay me on side A and hold still.':'Now lay me on side B and hold still.'):mode==='turn'?'Turn your body, then hold still.':mode==='sight'?'Hold me at your eyes and look at the top.':(surface==='flat'?'Lay me flat on it.':'Stand me on my long edge against it.');if(ct.textContent!==nt)ct.textContent=nt}
+}
+
+/* Dec 7 (Omo): when Capture is ready, the coach line carries a sticker */
+/* Dec 8: every coach line has its own sticker; Flat and On edge use the phone-on-a-surface pictures */
+const FLATI=`<svg viewBox="0 0 48 48"><path d="M4 36 H44" stroke="#8F86A8" stroke-width="3" stroke-linecap="round"/><path d="M8 33 L30 33 L40 25 L18 25 Z" fill="#2F2A44" stroke="#2F2A44" stroke-width="2" stroke-linejoin="round"/><path d="M11 31.5 L29 31.5 L36 26.5 L19 26.5 Z" fill="#4FC3F7"/></svg>`;
+const EDGEI=`<svg viewBox="0 0 48 48"><path d="M4 40 H44" stroke="#8F86A8" stroke-width="3" stroke-linecap="round"/><rect x="9" y="17" width="30" height="21" rx="4" fill="#2F2A44"/><rect x="12" y="20" width="24" height="15" rx="2" fill="#4FC3F7"/><circle cx="37.5" cy="27.5" r="1" fill="#fff"/></svg>`;
+const ICO=k=>k==='@flat'?`<span class="mt-i">${FLATI}</span>`:k==='@edge'?`<span class="mt-i">${EDGEI}</span>`:I(k);
+function setCoachIcon(k){const e=$('#coachI');if(!e)return;k=k||'';if(e.dataset.k===k)return;e.dataset.k=k;e.innerHTML=k?ICO(k):'';
+  const c=$('#coach');if(c&&k==='good'){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}
+/* camera protractor (Dec 7, Omowunmi): first a screen that asks for a photo (Take a photo or Choose a photo). Then the photo with
+   angles and lines you can drag, add and delete; the tools sit under the photo, not on it. New photo and Remove photo; Capture and
+   the clipboard stay at the bottom, and the character still speaks above. */
+let shapes=[],sel=0,camAR=.75,photoFor=-1,camDrag=null,camMenu=false;
+function camAngle(){const s=shapes[sel]||shapes[0];if(!s)return 0;return shapeAngle(s)}
+const ang2=(v,p,q)=>{const R=camAR,a1=Math.atan2((p[1]-v[1])*R,p[0]-v[0]),a2=Math.atan2((q[1]-v[1])*R,q[0]-v[0]);let d=Math.abs(a1-a2)*180/Math.PI;if(d>180)d=360-d;return d};
+function shapeAngle(s){return ang2(s.v,s.a,s.b)}
+function shapeType(s){return atype(shapeAngle(s)).replace(' angle','')}
+function newAngle(){const k=shapes.length,o=(k%3)*.08;return {t:'a',v:[.3+o,.74-o],a:[.78,.74-o],b:[.55+o,.3]}}
+/* the middle line splits the picked angle in two, like the middle of a protractor; drag it and both parts show */
+function midOf(s){const R=camAR,a1=Math.atan2((s.a[1]-s.v[1])*R,s.a[0]-s.v[0]),a2=Math.atan2((s.b[1]-s.v[1])*R,s.b[0]-s.v[0]);let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const m=a1+d/2,L=.28;return [s.v[0]+L*Math.cos(m),s.v[1]+L*Math.sin(m)/R]}
+const MIDI=`<svg viewBox="0 0 48 48"><path d="M8 38 L40 38" stroke="#7B5EA7" stroke-width="5" stroke-linecap="round"/><path d="M8 38 L26 8" stroke="#F26A4B" stroke-width="5" stroke-linecap="round"/><path d="M8 38 L38 20" stroke="#F5B83D" stroke-width="5" stroke-linecap="round"/><circle cx="31" cy="24" r="5" fill="#FFD84D" stroke="#B07A00" stroke-width="2"/></svg>`;
+const ADDI=()=>`<span class="ctplus">${I('setsquare')}<b>+</b></span>`;
+function renderCam(){
+  $('#card')._h=null;
+  if(!photo){camMenu=false;$('#card').innerHTML=`<div class="camempty"><span class="cei">${I('snap')}</span><h4>Take a photo of an angle</h4><p>${young?'A roof, a slide or an open door.':'A roof, a ramp, a kite string or an open door.'}</p>
+      <button class="mt-btn pur wide" id="snap">${I('snap')}Take a photo</button><button class="mt-btn out wide" id="pick">${I('picture')}Choose a photo</button></div>`;
+    $('#snap').onclick=()=>{photoFor=-1;$('#photo').click()};$('#pick').onclick=()=>{photoFor=-1;$('#photo2').click()};badge();capState();return}
+  const s=shapes[sel];
+  let h=`<div class="cam2" id="cam2"><img src="${photo}" alt="Your photo"><svg class="ov" id="ov" viewBox="0 0 1000 ${Math.round(1000*camAR)}" preserveAspectRatio="none"></svg>
+    <button class="cdel" id="cdel" aria-label="Delete this angle" hidden>${I('eraser')}</button></div>
+    <div class="camfab"><button class="cfab" id="addA" aria-label="Add an angle" title="Add an angle">${ADDI()}</button><button class="cfab${s&&s.m?' on':''}" id="midB" aria-label="Middle line" title="Middle line" ${s?'':'disabled'}>${MIDI}</button><button class="cfab${camMenu?' on':''}" id="camB" aria-label="Photo" title="Photo">${I('snap')}</button></div>
+    ${camMenu?`<div class="cmenu"><button data-c="new">${I('snap')}Take a new photo</button><button data-c="pick">${I('picture')}Choose a photo</button><button data-c="rm">${I('eraser')}Remove photo</button></div>`:''}`;
+  h+=s?`<div class="camread"><span class="read">${Math.round(shapeAngle(s))}°</span><span class="apill">${shapeType(s)}</span>${s.m?`<span class="csum" id="csum"></span>`:''}</div>`:`<p class="mt-p camhint">Tap ${ADDI()} to add an angle.</p>`;
+  $('#card').innerHTML=h;fitCam();
+  $('#addA').onclick=()=>{camMenu=false;shapes.push(newAngle());sel=shapes.length-1;renderCam()};
+  $('#midB').onclick=()=>{const t=shapes[sel];if(!t)return;camMenu=false;t.m=t.m?null:midOf(t);renderCam()};
+  $('#camB').onclick=()=>{camMenu=!camMenu;renderCam()};
+  document.querySelectorAll('.cmenu [data-c]').forEach(b=>b.onclick=()=>{const c=b.dataset.c;camMenu=false;
+    if(c==='new'){photoFor=-1;$('#photo').click();renderCam()}else if(c==='pick'){photoFor=-1;$('#photo2').click();renderCam()}else{photo=null;shapes=[];sel=0;render()}});
+  $('#cdel').onclick=()=>{if(!shapes[sel])return;shapes.splice(sel,1);sel=Math.max(0,shapes.length-1);renderCam()};
+  drawOv();badge();capState();
+}
+/* Dec 8 (Omowunmi): one photo frame: the full card width and a fixed most height, so the space below is always enough for the number,
+   the coach line and Capture. A taken photo is cropped to fill the frame; a chosen photo keeps its shape inside it. */
+function camFrame(){const card=$('#card'),cw=Math.max(240,(card?card.clientWidth:340)-28);return {w:cw,h:Math.round(Math.min(cw*.9,Math.max(innerHeight<620?140:170,Math.min(innerHeight*(innerHeight<620?.27:.32),300))))}}
+function fitCam(){const c=$('#cam2');if(!c)return;const F=camFrame();let w=F.w,h=w*camAR;if(h>F.h){h=F.h;w=h/camAR}c.style.width=Math.round(w)+'px';c.style.height=Math.round(h)+'px';const card=$('#card');if(card)card.style.minHeight=''}
+function drawOv(){const o=$('#ov');if(!o)return;const H=1000*camAR,P=q=>[q[0]*1000,q[1]*H];
+  const hdl=(i,k,q,col,fill)=>{const [x,y]=P(q);return `<circle data-s="${i}" data-h="${k}" cx="${x}" cy="${y}" r="50" fill="${fill||'#fff'}" stroke="${col}" stroke-width="14" style="cursor:grab"/>`};
+  const tag=(x,y,t)=>`<g transform="translate(${x-78} ${y-40})" pointer-events="none"><rect width="156" height="80" rx="40" fill="#fff"/><text x="78" y="55" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="46" fill="#22163F">${t}</text></g>`;
+  const arc=(vx,vy,a1,d,r,fill)=>{const p1=[vx+r*Math.cos(a1),vy+r*Math.sin(a1)],p2=[vx+r*Math.cos(a1+d),vy+r*Math.sin(a1+d)];return `<path d="M${vx} ${vy}L${p1[0]} ${p1[1]}A${r} ${r} 0 0 ${d>0?1:0} ${p2[0]} ${p2[1]}Z" fill="${fill}" opacity=".8" pointer-events="none"/>`};
+  const dir=(v,p)=>Math.atan2(p[1]-v[1],p[0]-v[0]);const sweep=(a,b)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
+  let out='';shapes.forEach((s,i)=>{const on=i===sel;const [vx,vy]=P(s.v),[ax,ay]=P(s.a),[bx,by]=P(s.b);const a1=dir([vx,vy],[ax,ay]),a2=dir([vx,vy],[bx,by]),d=sweep(a1,a2);
+    let g=`<g opacity="${on?1:.6}">`;
+    if(s.m){const [mx,my]=P(s.m),am=dir([vx,vy],[mx,my]);g+=arc(vx,vy,a1,sweep(a1,am),110,'#FFB25B')+arc(vx,vy,am,sweep(am,a2),110,'#FFE07A')}else g+=arc(vx,vy,a1,d,110,'#FFB25B');
+    g+=`<line data-s="${i}" data-h="sel" x1="${vx}" y1="${vy}" x2="${ax}" y2="${ay}" stroke="#fff" stroke-width="26" stroke-linecap="round"/><line data-s="${i}" data-h="sel" x1="${vx}" y1="${vy}" x2="${bx}" y2="${by}" stroke="#fff" stroke-width="26" stroke-linecap="round"/>
+      <line data-s="${i}" data-h="sel" x1="${vx}" y1="${vy}" x2="${ax}" y2="${ay}" stroke="#7B5EA7" stroke-width="13" stroke-linecap="round"/><line data-s="${i}" data-h="sel" x1="${vx}" y1="${vy}" x2="${bx}" y2="${by}" stroke="#F26A4B" stroke-width="13" stroke-linecap="round"/>`;
+    if(s.m){const [mx,my]=P(s.m);g+=`<line x1="${vx}" y1="${vy}" x2="${mx}" y2="${my}" stroke="#fff" stroke-width="22" stroke-linecap="round" pointer-events="none"/><line x1="${vx}" y1="${vy}" x2="${mx}" y2="${my}" stroke="#E0A31C" stroke-width="11" stroke-linecap="round" pointer-events="none"/>`;
+      const am=dir([vx,vy],[mx,my]),m1=a1+sweep(a1,am)/2,m2=am+sweep(am,a2)/2;const pp=midParts(s);g+=tag(vx+215*Math.cos(m1),vy+215*Math.sin(m1),pp[0]+'°')+tag(vx+215*Math.cos(m2),vy+215*Math.sin(m2),pp[1]+'°')+hdl(i,'m',s.m,'#B07A00','#FFD84D')}
+    else{const mid=a1+d/2;g+=tag(vx+215*Math.cos(mid),vy+215*Math.sin(mid),Math.round(shapeAngle(s))+'°')}
+    g+=hdl(i,'a',s.a,'#7B5EA7')+hdl(i,'b',s.b,'#F26A4B')+hdl(i,'v',s.v,'#22163F','#22163F')+'</g>';out+=on?'':g;if(on)out+='§'+g});
+  const parts=out.split('§');o.innerHTML=parts.join('');/* the picked angle is drawn last, on top */
+  placeDel();
+  o.onpointerdown=e=>{const d=e.target.dataset;if(!d||!d.h)return;const i=+d.s,was=sel;sel=i;camMenu=false;
+    if(d.h==='sel'){if(was!==i)renderCam();return}
+    const r=o.getBoundingClientRect();camDrag={i,h:d.h,x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};try{o.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();if(was!==i)renderCam()};
+}
+/* dragging lives on the page, so it keeps going while the picture redraws */
+document.addEventListener('pointermove',e=>{if(!camDrag)return;const o=$('#ov');if(!o)return;const r=o.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height)),s=shapes[camDrag.i];if(!s)return;
+  if(camDrag.h==='v'){const dx=x-s.v[0],dy=y-s.v[1];s.v=[x,y];if(s.m)s.m=[s.m[0]+dx,s.m[1]+dy]}else s[camDrag.h]=[x,y];
+  keepMid(s);drawOv();const rd=document.querySelector('#card .camread .read'),t=shapes[sel];if(rd&&t){rd.textContent=Math.round(shapeAngle(t))+'°';document.querySelector('#card .camread .apill').textContent=shapeType(t)}sumLine();capState()},{passive:true});
+document.addEventListener('pointerup',()=>{camDrag=null});
+/* Dec 8: a tap anywhere outside the camera menu closes it */
+document.addEventListener('click',e=>{if(!camMenu||mode!=='camera')return;const t=e.target;if(t.closest&&(t.closest('.cmenu')||t.closest('#camB')))return;camMenu=false;setTimeout(renderCam,0)},true);document.addEventListener('pointercancel',()=>{camDrag=null});
+/* Dec 8: the two parts always add up to the whole: the middle line stays inside the angle, and the second part is
+   the whole minus the first, so rounding can never make 50° + 51° = 102° */
+function midParts(s){const T=Math.round(shapeAngle(s)),p1=Math.max(0,Math.min(T,Math.round(ang2(s.v,s.a,s.m))));return [p1,T-p1,T]}
+function keepMid(s){if(!s||!s.m)return;const R=camAR,A=q=>Math.atan2((q[1]-s.v[1])*R,q[0]-s.v[0]),w=x=>{while(x>Math.PI)x-=2*Math.PI;while(x<-Math.PI)x+=2*Math.PI;return x};
+  const a1=A(s.a),d=w(A(s.b)-a1);if(Math.abs(d)<1e-3)return;let t=w(A(s.m)-a1);const sg=Math.sign(d),D=Math.abs(d);t*=sg;
+  const e=Math.min(D/2,Math.PI/180);if(t>=e&&t<=D-e)return;const tt=Math.abs(w(t))<=Math.abs(w(t-D))?e:D-e;
+  const dx=s.m[0]-s.v[0],dy=(s.m[1]-s.v[1])*R,L=Math.max(.06,Math.hypot(dx,dy)),m=a1+sg*tt;
+  const c=Math.cos(m),n=Math.sin(m)/R;let k=L;/* shorten the line, never bend it, so it stays on the photo */
+  if(c>1e-9)k=Math.min(k,(1-s.v[0])/c);if(c<-1e-9)k=Math.min(k,-s.v[0]/c);if(n>1e-9)k=Math.min(k,(1-s.v[1])/n);if(n<-1e-9)k=Math.min(k,-s.v[1]/n);
+  s.m=[s.v[0]+k*c,s.v[1]+k*n]}
+function sumLine(){const c=$('#csum'),s=shapes[sel];if(c&&s&&s.m){const [p1,p2,T]=midParts(s);c.textContent=`${p1}° + ${p2}° =`}}
+function placeDel(){const b=$('#cdel'),s=shapes[sel],o=$('#ov');if(!b)return;if(!s){b.hidden=true;return}b.hidden=false;
+  /* the delete button sits just outside the angle, opposite its opening, so it never covers the arms or the numbers */
+  const r=o.getBoundingClientRect(),R=camAR,a1=Math.atan2((s.a[1]-s.v[1])*R,s.a[0]-s.v[0]),a2=Math.atan2((s.b[1]-s.v[1])*R,s.b[0]-s.v[0]);let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
+  const m=a1+d/2+Math.PI,px=s.v[0]*r.width+58*Math.cos(m),py=s.v[1]*r.height+58*Math.sin(m);
+  let L=Math.max(4,Math.min(r.width-48,px-22)),T=Math.max(4,Math.min(r.height-48,py-22));
+  if(T<66&&L+44>r.width-176){const left=s.v[0]*r.width>110;L=left?s.v[0]*r.width-96:s.v[0]*r.width+52;L=Math.max(4,Math.min(r.width-48,L));T=Math.max(66,Math.min(r.height-48,s.v[1]*r.height-22))}/* keep clear of the tools in the corner */
+  b.style.left=L+'px';b.style.top=T+'px';sumLine()}
+function sampleImg(){const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#BFE3F5"/><rect y="230" width="400" height="70" fill="#9ACD7A"/><rect x="110" y="170" width="190" height="80" fill="#F2E6CF"/><path d="M90 175 L205 95 L320 175 Z" fill="#C8553D"/><rect x="185" y="200" width="30" height="50" fill="#7A4A2A"/><circle cx="340" cy="55" r="24" fill="#FFD15C"/></svg>`;
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent(s)}
+function setPhoto(url,ar,sample){photo=url;camAR=ar||.75;camMenu=false;shapes=[sample?{t:'a',v:[.5125,.32],a:[.225,.583],b:[.8,.583]}:newAngle()];sel=0;render()}
+/* photos are shrunk before they are kept (so My readings stays light) */
+function shrink(file,cb,crop){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{let sx=0,sy=0,sw=im.width,sh=im.height;
+  if(crop){if(sh/sw>crop){const nh=sw*crop;sy=(sh-nh)/2;sh=nh}else{const nw=sh/crop;sx=(sw-nw)/2;sw=nw}}/* a taken photo is cut to the frame's shape, from the middle */
+  const k=Math.min(1,900/Math.max(sw,sh)),c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);
+  c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);let u;try{u=c.toDataURL('image/jpeg',.72)}catch(e){u=r.result}cb(u,c.height/c.width)};im.onerror=()=>cb(r.result,.75);im.src=r.result};r.readAsDataURL(file)}
+{const p2=document.createElement('input');p2.type='file';p2.accept='image/*';p2.id='photo2';p2.hidden=true;document.body.appendChild(p2)}
+const onPhoto=e=>{const f=e.target.files[0],taken=e.target.id==='photo';e.target.value='';if(!f)return;const F=camFrame();shrink(f,(u,ar)=>{
+  if(photoFor>=0){const c=caps[photoFor];if(c){c.photo=u;store('tilt_caps2',caps);toast('Photo added to your reading')}photoFor=-1;rpick=null;readings(true);return}
+  setPhoto(u,ar)},taken&&photoFor<0?F.h/F.w:0)};
+$('#photo').onchange=onPhoto;$('#photo2').onchange=onPhoto;
+
+/* capture -> a sheet of what you captured, then Save to MathJournal */
+$('#capBtn').onclick=()=>{
+  const isReady=mode==='camera'?!!(photo&&shapes.length):ready;if(!isReady)return;buzz(40);
+  if(mode==='hinge'&&hinge.step===0){hinge={step:1,a:v};ready=false;steadyT=0;moved=false;base=v;if(N<=1)say('Now lay me on side B');render();return}
+  let val=mode==='camera'?camAngle():v;if(mode==='hinge'){val=hAng(hinge.a,v);hinge={step:2,a:hinge.a,res:val};render()}
+  if(mode==='turn')turnRef=null;
+  ready=false;steadyT=0;moved=false;base=v;
+  const ch=AVS[caps.length%AVS.length];
+  const c={m:mode,v:Math.round(val),w:word(val),t:Date.now(),name:'',saved:false,ch};if(mode==='camera'&&photo)c.photo=photo;if(mode==='camera'&&shapes[sel]&&shapes[sel].t==='l')c.w='A line '+c.v+'° from level';caps.push(c);store('tilt_caps2',caps.slice(-30));badge();
+  const csh=mode==='camera'?shapes[sel]:null,head=young?word(val):(mode==='camera'?Math.round(val)+'°':fmt(val)),pill=young?'':(csh?shapeType(csh):pillText(val));
+  const w=MTS.sheet(app,{title:'Captured!',html:`<div class="cwhat">${mode==='camera'?`<img class="cphoto" src="${photo}" alt="">`:`<svg viewBox="0 0 320 172">${dialSVG(val)}</svg>`}<div class="big" ${young?'style="font-size:26px"':''}>${head}</div>${pill?`<div class="apill">${pill}</div>`:''}<div class="cm">${csh?(csh.t==='l'?'How tilted the line is':word(val)):cmpText(val)}</div></div>
+    <div class="cask">${img(ch)}<span><b>${AVN[ch]} asks:</b> ${question(val)}</span></div>
+    <button class="mt-btn amb wide" data-x="save">${I('journal')}Save to MathJournal</button><button class="mt-btn out wide" style="margin-top:8px" data-x="again">Measure again</button>`,
+    onClose:()=>{if(mode==='hinge')hinge={step:0,a:null};render()}});
+  w.dataset.key='cap';w.querySelector('[data-x=save]').onclick=()=>{c.saved=true;store('tilt_caps2',caps);const card=w.querySelector('.cwhat');flyToClip(card);w._done();toast('Saved to your MathJournal')};
+  w.querySelector('[data-x=again]').onclick=()=>w._done();
+};
+function thumb(c){if(c.photo)return `<span class="rthumb rph"><img src="${c.photo}" alt=""></span>`;const a=(c.m==='hinge'||c.m==='camera')?90-c.v/2:c.v;const r=a*Math.PI/180,x=30+20*Math.sin(r),y=30-20*Math.cos(r);
+  return `<svg class="rthumb" viewBox="0 0 60 60"><rect width="60" height="60" rx="14" fill="#F3F1F8"/><line x1="8" y1="30" x2="52" y2="30" stroke="#6E6684" stroke-width="2" stroke-dasharray="4 4"/><line x1="${60-x}" y1="${60-y}" x2="${x}" y2="${y}" stroke="#FF4C00" stroke-width="4" stroke-linecap="round"/></svg>`}
+const MIC='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#4B2BA8"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="#4B2BA8" stroke-width="2" stroke-linecap="round"/></svg>';
+let editing=-1,arm=-1;
+function flyToClip(el){try{const r0=el.getBoundingClientRect(),c=$('#clipBtn'),r1=c.getBoundingClientRect();const f=el.cloneNode(true);f.classList.add('mt-fly');
+  Object.assign(f.style,{left:r0.left+'px',top:r0.top+'px',width:r0.width+'px',height:r0.height+'px',margin:0});document.body.appendChild(f);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const dx=r1.left+r1.width/2-(r0.left+r0.width/2),dy=r1.top+r1.height/2-(r0.top+r0.height/2);f.style.transform=`translate(${dx}px,${dy}px) scale(.12)`;f.style.opacity='.4'}));
+  setTimeout(()=>{f.remove();c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')},680)}catch(e){}}
+let rpick=null; // Dec 8 (Omowunmi): Add a photo → pick the reading → Take a photo → the picture replaces that reading's thumbnail
+function readings(still){
+  if(rpick)return pickSheet(still);
+  const L=caps.slice().reverse().map((c,j)=>{const i=caps.length-1-j;const mn=MODES.find(o=>o.k===c.m).name;
+    const top=`${thumb(c)}<div class="rinfo"><div class="w">${c.name||c.w}</div><div class="d">${young?mn:c.v+'° · '+mn}${c.name?' · '+c.w:''}</div></div>`;
+    if(arm===i)return `<div class="rcard arm" data-i="${i}">${thumb(c)}<div class="rinfo"><div class="w">${c.name||c.w}</div><div class="d">${young?mn:c.v+'° · '+mn}</div></div><div class="ask"><span>Delete this reading?</span><button class="keep" data-x="keep">Keep</button><button class="delc" data-x="delok">Delete</button></div></div>`;
+    if(editing===i)return `<div class="rcard" data-i="${i}">${top}<div class="nmed"><div class="tvb"><input id="nmIn" placeholder="${c.m==='level'?'The ramp at school':'My book'}" value="${c.name}"><button class="tmic" data-x="mic" aria-label="Say it">${I('voice')}</button></div><button class="mt-btn pur" data-x="done">Done</button></div></div>`;
+    return `<div class="rcard" data-i="${i}">${top}<div class="racts"><button class="namebtn" data-x="name">${I('edit')}${c.name?'Rename':'Name it'}</button><span class="sp"></span><button class="rsd" data-x="save" aria-label="${c.saved?'Saved to MathJournal':'Save to MathJournal'}">${I('journal')}${c.saved?'<i>✓</i>':''}</button><button class="del" data-x="del" aria-label="Delete">${I('eraser')}</button></div></div>`}).join('');
+  const empty=`<div class="mt-empty"><span class="mt-emi">${I('clipboard')}</span><b>No readings yet</b><p>Measure something and tap Capture. Your readings land here.</p></div>`;
+  const w=MTS.sheet(app,{title:'My readings',html:caps.length?`<div class="rbtns"><button class="mt-btn out" data-x="photo">${I('snap')}Add a photo</button><button class="mt-btn out" data-x="ds">${I('data')}Data Stories</button></div>${L}${caps.some(c=>c.saved)?`<button class="mt-btn teal wide" style="margin-top:4px" data-x="open">${I('journal')}Open in MathJournal</button>`:''}`:empty,onClose:()=>{editing=-1;arm=-1;rpick=null}});
+  w.dataset.key='readings';if(still)w.classList.add('still');
+  const inp=w.querySelector('#nmIn');if(inp){inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')w.querySelector('[data-x=done]').click()}}
+  w.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const x=b.dataset.x,card=b.closest('.rcard'),i=card?+card.dataset.i:-1;
+    if(x==='del'){arm=i;editing=-1;readings(true)}
+    else if(x==='keep'){arm=-1;readings(true)}
+    else if(x==='delok'){caps.splice(i,1);arm=-1;store('tilt_caps2',caps);badge();readings(true)}
+    else if(x==='save'){if(!caps[i].saved){caps[i].saved=true;store('tilt_caps2',caps);flyToClip(card.querySelector('.rthumb'));toast('Saved to your MathJournal')}readings(true)}
+    else if(x==='name'){editing=i;readings(true)}
+    else if(x==='done'){caps[i].name=w.querySelector('#nmIn').value.trim();store('tilt_caps2',caps);editing=-1;readings(true)}
+    else if(x==='mic'){const n=w.querySelector('#nmIn');n.value=caps[i].m==='level'?'The ramp at school':'My book';n.focus()}
+    else if(x==='photo'){editing=-1;arm=-1;rpick={i:-1};readings(true)}
+    else if(x==='ds')toast('Opens Data Stories');else if(x==='open')toast('Opens MathJournal')});
+}
+function pickSheet(still){
+  const L=caps.slice().reverse().map((c,j)=>{const i=caps.length-1-j,mn=MODES.find(o=>o.k===c.m).name,on=rpick.i===i;
+    return `<button class="rcard rpick${on?' on':''}" data-i="${i}" aria-pressed="${on}">${thumb(c)}<div class="rinfo"><div class="w">${c.name||c.w}</div><div class="d">${young?mn:c.v+'° · '+mn}</div></div><span class="rradio">${on?I('check'):''}</span></button>`}).join('');
+  const w=MTS.sheet(app,{title:'Add a photo',html:`<button class="mt-back2" data-x="back"><svg viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>My readings</button>
+    <p class="mt-p">Which reading is this photo for? Pick one, then take a photo of the thing you measured.</p>${L}
+    <div class="pkfoot"><button class="mt-btn pur wide" data-x="take" ${rpick.i<0?'disabled':''}>${I('snap')}Take a photo</button><button class="mt-link" data-x="choose" ${rpick.i<0?'disabled':''}>Choose a photo instead</button></div>`,onClose:()=>{rpick=null}});
+  w.dataset.key='readings';if(still)w.classList.add('still');
+  w.querySelectorAll('.rpick').forEach(b=>b.onclick=()=>{rpick.i=+b.dataset.i;pickSheet(true)});
+  w.querySelector('[data-x=back]').onclick=()=>{rpick=null;readings(true)};
+  w.querySelector('[data-x=take]').onclick=()=>{if(rpick.i<0)return;photoFor=rpick.i;$('#photo').click()};
+  w.querySelector('[data-x=choose]').onclick=()=>{if(rpick.i<0)return;photoFor=rpick.i;$('#photo2').click()};
+}
+$('#clipBtn').onclick=()=>readings();
+
+/* sensors (no start screen: they turn on with the page, or on the first tap where a phone asks) */
+function setMode(k){mode=k;document.body.classList.toggle('cammode',k==='camera');moved=false;base=null;hinge={step:0,a:null};turnRef=null;justCap=null;ready=false;steadyT=0;samples=[];render(true)}
+function feed(x){v=v*0.7+x*0.3;samples.push(x);if(samples.length>10)samples.shift();if(base==null)base=x;if(Math.abs(x-base)>3)moved=true;
+  const range=Math.max(...samples)-Math.min(...samples);
+  if(range<1.6)steadyT+=60;else{steadyT=0;ready=false;if(justCap&&range>6&&mode!=='hinge')justCap=null}
+  if(steadyT>=720&&!ready&&moved){ready=true;buzz(15)}
+  if(mode!=='camera')render()}
+let lastT=0;const thr=x=>{const t=performance.now();if(t-lastT<60)return;lastT=t;feed(x)};
+function value(e){
+  if(mode==='turn'){if(e.alpha==null)return null;if(turnRef==null)turnRef=e.alpha;let d=turnRef-e.alpha;return ((d+540)%360)-180}
+  if(mode==='sight')return e.beta==null?null:Math.max(-90,Math.min(90,e.beta-90));
+  return e.beta==null?null:Math.max(-90,Math.min(90,e.beta))}
+addEventListener('deviceorientation',e=>{if(simOn||mode==='camera'||(mode==='level'&&surface==='edge'))return;const x=value(e);if(x==null)return;live=true;thr(x)});
+addEventListener('devicemotion',e=>{const g=e.accelerationIncludingGravity;if(simOn||!g||g.x==null||mode!=='level'||surface!=='edge')return;live=true;thr(Math.atan2(g.y,Math.abs(g.x))*180/Math.PI)});
+/* Dec 8: when the phone won't share its motion sensor (the page is inside another page, or access is off), say how to fix it */
+const inFrame=(()=>{try{return window.top!==window}catch(e){return true}})();
+let helpShown=false;function sensorHelp(force){if(MT.framed||mode==='camera'||(helpShown&&!force))return;helpShown=true;const w=MTS.sheet(app,{title:'Turn on the tilt sensor',html:inFrame?
+  `<p class="mt-p">Inside Claude, your phone keeps its tilt sensor to itself, so I can't measure here. Open the prototype from its own web link in Safari or Chrome, then tap Allow when your phone asks.</p><p class="mt-p">On a computer, use the slider beside the phone.</p>`
+  :`<p class="mt-p">Your phone asks before a web page can use its tilt sensor. Tap the button and choose <b>Allow</b>.</p><p class="mt-p">Said Don't Allow before? On an iPhone, open Settings › Safari › Motion &amp; Orientation Access, turn it on, then reload this page.</p><button class="mt-btn pur wide" data-x="try">${I('phone')}Turn on the tilt sensor</button>`});
+  w.dataset.key='sensor';const o=w.querySelector('[data-x=open]');if(o)o.onclick=()=>{window.open(location.href,'_blank')};const t=w.querySelector('[data-x=try]');if(t)t.onclick=()=>{w._done();asked=false;askMotion()}}
+let asked=false;function askMotion(){if(asked)return;asked=true;
+  try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().then(s=>{if(s!=='granted')sensorHelp()}).catch(()=>{sensorHelp()})}catch(e){}
+  try{if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission)DeviceMotionEvent.requestPermission().catch(()=>{})}catch(e){}}
+addEventListener('click',askMotion);addEventListener('touchend',askMotion);
+$('#coach').addEventListener('click',()=>{if(!live){asked=false;askMotion();setTimeout(()=>{if(!live)sensorHelp(true)},1500)}});
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='tilt'){simOn=true;live=true;simX=d.v;simJ=4}});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){simOn=true;live=true;simX+=e.key==='ArrowRight'?2:-2;simJ=4}});
+setInterval(()=>{if(!simOn||mode==='camera')return;feed(simX+(simJ>0?(Math.random()-.5)*6:0)+(Math.random()-.5)*.4);simJ=Math.max(0,simJ-1)},60);
+render(true);
+/* walkthrough: first-open marks + Tool tips skill path with Show me (same engine as Motion Math) */
+if(window.MTG){
+  const sheetKey=()=>{const s=app.querySelector('.mt-shw');return s?s.dataset.key||'x':''};
+  const who=()=>img('liwei');
+  const R=()=>{const L=[
+    {id:'t_measure',who:'liwei',title:young?'Measure a tilt':'Measure a tilt',ask:young?'Is it a little tilted or very tilted?':'Is your tilt acute, right or obtuse? How do you know?',start:()=>{MTS.close(app);setMode('level')},steps:[
+      {t:'Lay me flat on something tilted and hold still.',target:()=>$('#card'),done:()=>ready},
+      {t:'Tap Capture.',target:()=>$('#capBtn'),done:()=>sheetKey()==='cap'},
+      {t:'Save it to your MathJournal.',target:()=>app.querySelector('.mt-shw [data-x=save]'),done:()=>caps.some(c=>c.saved)}]},
+    {id:'t_modes',who:'camila',title:'Switch modes',ask:'What could you measure with each mode?',start:()=>MTS.close(app),steps:[
+      {t:'Tap Level to see all the modes.',target:()=>$('.mt-pill'),done:()=>sheetKey()==='modes'},
+      {t:N>=1?'Pick Hinge.':'Pick Level.',target:()=>app.querySelector(N>=1?'[data-k=hinge]':'[data-k=level]'),done:()=>!sheetKey()}]},
+    {id:'t_readings',who:'leeko',title:'Name a reading',ask:'Why does a good name help you find it later?',start:()=>{MTS.close(app);if(!caps.length){caps.push({m:'level',v:14,w:word(14),t:Date.now(),name:'',saved:false,ch:'leeko'});badge()}},steps:[
+      {t:'Tap the clipboard: My readings.',target:()=>$('#clipBtn'),done:()=>sheetKey()==='readings'},
+      {t:'Tap Name it.',target:()=>app.querySelector('.namebtn'),done:()=>editing>=0},
+      {t:'Give it a name, then tap Done.',target:()=>app.querySelector('[data-x=done]'),done:()=>caps.some(c=>c.name)}]}];
+    if(N>=1)L.splice(2,0,{id:'t_hinge',who:'kamara',title:'Measure an opening',ask:'Is your angle acute, right or obtuse?',start:()=>{MTS.close(app);setMode('hinge')},steps:[
+      {t:'Open a book. Lay me on side A, hold still and tap Capture.',target:()=>$('#capBtn'),done:()=>hinge.step>=1},
+      {t:'Now lay me on side B and tap Capture.',target:()=>$('#capBtn'),done:()=>sheetKey()==='cap'}]});
+    return L};
+  MTG.init({dev:app,key:()=>'tilt',read:()=>N<=1,speak:t=>say(t),ignore:'#card,#cmp,#coach,#capBtn,#surf,.toast,#badge',
+    off:()=>!MTG.touring()&&!!sheetKey(),
+    path:{rungs:R,who:r=>img(r.who),badge:{name:'Angle Ace',icon:'tilt',i:0,tool:'Tilt Meter'},close:()=>MTS.close(app)},
+    steps:[
+      /* Dec 7 (Omo): the first time a child opens a mode, two or three short tips show how to measure with it */
+      {id:'t_hinge1',any:true,who,text:()=>young?'Open a book a little. Lay me on this side and hold still.':'Open a book, a laptop or a door. Lay me on side A and hold still, then tap Capture.',target:()=>$('#surf .hs.a'),when:()=>mode==='hinge'&&hinge.step===0&&!sheetKey()},
+      {id:'t_hinge2',any:true,who,text:()=>young?'Now lay me on the other side and hold still.':'Now lay me on side B and hold still. I show the angle between the two sides.',target:()=>$('#surf .hs.b'),when:()=>mode==='hinge'&&hinge.step===1&&!sheetKey()},
+      {id:'t_turn1',any:true,who,text:()=>young?'Hold me flat in front of you. Turn your body, then hold still.':'Hold me flat in front of you, turn your body, then hold still and tap Capture.',target:()=>$('#coach'),when:()=>mode==='turn'&&!sheetKey()},
+      {id:'t_sight1',any:true,who,text:()=>'Hold me at your eyes and look along my top edge at the top of the thing. Hold still, then tap Capture.',target:()=>$('#coach'),when:()=>mode==='sight'&&!sheetKey()},
+      {id:'t_cam1',any:true,who,text:()=>'Take a photo of something with an angle, like a roof or a ramp.',target:()=>$('#snap'),when:()=>mode==='camera'&&!photo&&!sheetKey()},
+      {id:'t_cam2',any:true,who,text:()=>'Drag the dots onto the two sides of the angle. The number shows the angle.',target:()=>$('.cam2'),when:()=>mode==='camera'&&!!photo&&!sheetKey()},
+      {id:'t_cam3',any:true,who,text:()=>'Add angle: put another angle on the photo to measure.',target:()=>$('#addA'),when:()=>mode==='camera'&&!!photo&&!sheetKey()},
+      {id:'t_cam4',any:true,who,text:()=>'Middle line: split the angle in two, like the middle of a protractor. Drag the yellow dot.',target:()=>$('#midB'),when:()=>mode==='camera'&&!!photo&&!sheetKey()},
+      {id:'t_cam5',any:true,who,text:()=>'Camera: take a new photo, choose one, or remove this one.',target:()=>$('#camB'),when:()=>mode==='camera'&&!!photo&&!sheetKey()},
+      {id:'mode',who,text:()=>young?'Tap here to pick a mode!':'Tap Level to switch between modes.',target:()=>$('.mt-pill'),when:()=>!sheetKey()},
+      {id:'surf',who,text:()=>young?'<b>Flat</b> means I lie down on it, like on a table. <b>On edge</b> means I stand on my side against it, like on a wall. Tap the one you are doing!':'<b>Flat</b>: lay me face up on the thing you measure, like a table or a ramp. <b>On edge</b>: stand me on my long side against it, like a wall or a door frame. Tap the one you are doing.',target:()=>$('#surf'),when:()=>!sheetKey()&&mode==='level'&&!!document.querySelector('#surf .st2')},
+      {id:'tips',who,text:()=>MTG.lines.tips(young),target:()=>$('.mt-menu'),when:()=>!sheetKey()},
+      {id:'start',who,text:()=>young?'You’re all set! Lay me on something, then tap Capture. Have fun!':'You’re all set! Lay me on something tilted. When I hold still, tap Capture. Have fun measuring!',target:()=>$('#capBtn'),when:()=>!sheetKey()},
+      {id:'clip',who,text:()=>young?'Tap the clipboard.':'Your readings live in the clipboard.',target:()=>$('#clipBtn'),when:()=>!sheetKey()&&caps.length>0,ready:()=>caps.length>0,wait:15000}]});
+}
+</script>
+</body></html>

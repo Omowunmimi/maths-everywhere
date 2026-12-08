@@ -1,0 +1,337 @@
+/* Motion Math with the ideas-doc changes. Same screens, features and button colours as the current Motion Math;
+   header, mode row, menu, activities and sheets are the same parts as Tilt Meter (mt_shared.css). */
+body.mmskin .dev{background:var(--mt-bg);color:var(--mt-ink)}
+body.mmskin .dev>.top{display:none!important}
+.mmhost{position:fixed;inset:0;z-index:2000;pointer-events:none}
+.mmhost .mt-shw{pointer-events:auto}
+.mmhost .mt-shw.still .mt-sheet{animation:none}
+
+/* Steps / Path / Graph */
+body.mmskin .dev .tabs{align-self:stretch;margin:10px 16px 0;background:#E9E4F4;border-radius:14px;padding:4px;gap:4px}
+body.mmskin .dev .tabs button{flex:1;min-width:0;min-height:36px;border-radius:11px;font:600 16px var(--mt-head);color:var(--mt-mut)}
+body.mmskin .dev .tabs button.on{background:var(--mt-teal);color:#fff;box-shadow:none}
+
+/* the character speaks above the canvas, not inside it */
+.mm-say{display:flex;gap:10px;align-items:center;margin:10px 16px 0;flex:none}
+.mm-say img,.mm-say .av{width:44px;height:44px;border-radius:50%;flex:none;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 1px var(--mt-line)}
+.mm-say .bub{position:relative;flex:1;display:flex;gap:8px;align-items:center;background:var(--mt-yel);border-radius:16px;padding:9px 12px;font:600 15px/1.3 var(--mt-body);box-shadow:none}
+.mm-say .bub::before{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right-color:var(--mt-yel);border-left:0}
+.mm-say .bub .rd{width:30px;height:30px;flex:none}
+body.mmskin .dev .canvas>.inv{display:none}
+
+/* canvas: warm paper, grid boxes on Path and Graph */
+body.mmskin .dev .canvas{margin:10px 16px 0;border-radius:22px;border:1px solid #EFE3C8;background-color:#FFF8EA;background-image:linear-gradient(#F3E6CB 1px,transparent 1px),linear-gradient(90deg,#F3E6CB 1px,transparent 1px);background-size:18px 18px;box-shadow:none}
+body.mmskin .dev .canvas.plain{background-image:radial-gradient(circle at 50% 35%,#FFFDF6 0,#FFF6E2 70%)}
+body.mmskin .dev .bigc .n{font-family:var(--mt-head);font-weight:700;color:var(--mt-or)}
+body.mmskin .dev .bigc .n.h{color:var(--mt-or)}
+body.mmskin .dev .bigc .ft{font-family:var(--mt-head);font-weight:600;color:var(--mt-pur)}
+.mm-pre{margin-top:6px;font:600 14px var(--mt-body);color:var(--mt-mut)}
+.mm-pre button{border:0;background:none;color:var(--mt-pur);font:700 14px var(--mt-body);cursor:pointer;padding:0}
+
+/* graph buttons say what they do */
+body.mmskin .dev .gib{width:auto;height:36px;padding:0 10px;gap:6px;border-radius:12px;box-shadow:none;border:1px solid var(--mt-line);font:700 13px var(--mt-body)}
+body.mmskin .dev .gib::after{content:attr(aria-label)}
+body.mmskin .dev .gib .a5i,body.mmskin .dev .gib svg{width:20px;height:20px}
+
+/* stat tiles: a soft colour each, number in the matching colour */
+body.mmskin .dev .stats{margin:10px 16px 0;gap:8px}
+body.mmskin .dev .st{border-radius:16px;padding:7px 4px;border:0}
+body.mmskin .dev .st b{font-family:var(--mt-head);font-weight:600;font-size:22px}
+body.mmskin .dev .st small{font-weight:700;font-size:12px;color:var(--mt-mut)}
+body.mmskin .dev .st.s1{background:var(--mt-or-s)}body.mmskin .dev .st.s1 b{color:#E2551B}
+body.mmskin .dev .st.s5{background:var(--mt-pur-s)}body.mmskin .dev .st.s5 b{color:var(--mt-pur)}
+body.mmskin .dev .st.s4{background:var(--mt-teal-s)}body.mmskin .dev .st.s4 b{color:var(--mt-teal)}
+body.mmskin .dev .st.s3{background:#FFF3C4}body.mmskin .dev .st.s3 b{color:#8A6200}
+body.mmskin .dev .st.s2{background:var(--mt-blue-s)}body.mmskin .dev .st.s2 b{color:var(--mt-blue)}
+
+/* buttons: the app's own colours, one radius, light shadow */
+body.mmskin .dev .foot{padding:10px 16px 12px;gap:10px}
+body.mmskin .dev .mjb{width:56px;height:52px;box-shadow:var(--mt-sh)}
+body.mmskin .dev .mjb .a5i{width:34px;height:34px}
+body.mmskin .dev .go{min-height:50px;font-family:var(--mt-head);font-weight:600;font-size:18px;box-shadow:none}
+body.mmskin .dev .go.gh,body.mmskin .dev .go.gh2{min-height:46px;font-size:16px}
+
+/* the app's sheets (Get ready, Your walk, My walks, Settings): same frame as Tilt Meter */
+body.mmskin .dev .dim{background:rgba(34,22,63,.32)}
+body.mmskin .dev .sheet{left:0;right:0;bottom:0;border-radius:28px 28px 0 0;background:var(--mt-sheet);padding:20px 18px 24px;box-shadow:none}
+body.mmskin .dev .shh h4{font:700 24px var(--mt-head)}
+body.mmskin .dev .sheet .x{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--mt-line);box-shadow:var(--mt-sh)}
+body.mmskin .dev .si{background:#fff;border:1px solid var(--mt-line);border-radius:18px;box-shadow:none}
+/* the app's own menu and activity list are drawn by the shared sheet instead */
+body.mmskin .dev .menu,body.mmskin .dev .catch{display:none!important}
+body.mmskin .dev.ovacts .dim,body.mmskin .dev.ovacts .sheet{display:none!important}
+.mmhost .mt-act .em{background:var(--mt-bg)}
+body.mmskin .dev .sw{display:none!important}
+
+.mm-say .bub .mt-i{width:24px;height:24px}
+.mm-say .bub b{font-weight:700}
+/* doc #6: optional guess; Skip is a small link */
+.mm-guess{display:flex;justify-content:space-between;align-items:center;margin:6px 16px 0;min-height:30px;font:600 14px var(--mt-body);color:var(--mt-mut);flex:none}
+.mm-gl{border:0;background:none;color:var(--mt-pur);font:700 14px var(--mt-body);cursor:pointer;padding:4px}
+.mm-chip{display:inline-flex;align-items:center;gap:6px;background:var(--mt-pur-s);color:var(--mt-pur);border-radius:12px;padding:3px 10px;font-weight:700}
+.mm-chip button{border:0;background:none;color:var(--mt-pur);font-weight:700;cursor:pointer}
+.mm-step{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+.mm-step button{width:36px;height:36px;border-radius:12px;border:0;background:var(--mt-pur-s);color:var(--mt-pur);font:700 20px var(--mt-body);cursor:pointer}
+.mm-step output{min-width:48px;text-align:center;font:600 22px var(--mt-head)}
+.mm-step span{color:var(--mt-mut);font-weight:600}
+.mm-note{display:flex;align-items:center;gap:6px;font-size:13px!important}.mm-note .mt-i{width:20px;height:20px}
+body.mmskin .dev .gskip{background:none!important;border:0!important;min-height:0!important;color:var(--mt-pur)!important;font:700 14px var(--mt-body)!important;align-self:center;padding:6px!important;box-shadow:none!important}
+/* Your walk: what happened, the numbers, the guess, the question, then Save */
+.mm-what{display:flex;flex-direction:column;align-items:center;gap:4px;background:#FFF8EA;border:1px solid #EFE3C8;border-radius:18px;padding:10px 12px 12px}
+.mm-pic{width:100%;display:flex;justify-content:center}
+.mm-pic svg.c{position:static!important;width:100%!important;height:150px!important}
+.mm-pic .trail{position:static!important;display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:100%;margin:6px 0}
+.mm-big{font:700 26px/1.1 var(--mt-head);color:var(--mt-or);text-align:center}
+.mm-sub{font:600 14px var(--mt-body);color:var(--mt-pur);background:#fff;border-radius:12px;padding:2px 10px}
+body.mmskin .dev .sheet.res .mm-tiles{margin:0!important}
+body.mmskin .dev .sheet.res .cmp.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+body.mmskin .dev .sheet.res .cmp em{font-style:normal;font-size:13px;color:var(--mt-mut)}
+.mm-savebtn{width:100%}
+.mm-two{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+.mm-discard{border:0;background:none;color:var(--mt-mut);font:700 14px var(--mt-body);padding:6px;cursor:pointer;align-self:center}
+/* the app's sheets, cleaner: white rows, outline buttons from the design system */
+body.mmskin .dev .sheet{max-height:calc(100% - 70px)!important;gap:10px}
+body.mmskin .dev .go.gh,body.mmskin .dev .go.gh2,body.mmskin .dev .cklink{background:#fff!important;color:var(--mt-pur)!important;border:1.5px solid #CFC3EE!important;min-height:46px;font:600 16px var(--mt-head)!important;box-shadow:none}
+body.mmskin .dev .go .a5i{width:24px;height:24px}
+body.mmskin .dev .si{padding:10px 12px;gap:12px}
+body.mmskin .dev .si .ic{background:var(--mt-pur-s);border-radius:12px}
+body.mmskin .dev .si b{font:600 16px var(--mt-head)}
+body.mmskin .dev .stx{display:flex;gap:8px;align-items:stretch}
+body.mmskin .dev .tvb{border-radius:16px;border:1.5px solid #E6DFFB}
+body.mmskin .dev .dbg{background:#F8F7FB;border:1px dashed #D9D2EA;border-radius:16px}
+body.mmskin .dev .chip{border-radius:12px}
+body.mmskin .dev .q{background:var(--mt-yel);border-radius:16px;box-shadow:none}
+body.mmskin .dev .q img,body.mmskin .dev .q .av{width:40px;height:40px}
+body.mmskin .dev .cmp{background:none;border:0;box-shadow:none;padding:0}
+body.mmskin .dev .cmp>div{background:#fff;border:0;border-radius:14px}
+body.mmskin .dev .jd{border-radius:12px}
+body.mmskin .dev .ckwalk,body.mmskin .dev .yw{border-radius:16px}
+/* Meet your step */
+.mm-meet{padding-top:22px!important}
+.mm-hero{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.mm-hero img{width:56px;height:56px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--mt-line);flex:none}
+.mm-hero h3{margin:0;font:600 21px var(--mt-head);color:var(--mt-ink)}
+.mm-hero p{margin:2px 0 0;color:var(--mt-mut);font-size:14px;line-height:1.35}
+.mm-ten{width:100%;display:block;margin:6px 0 4px;background:#FFF8EA;border-radius:16px;padding:6px 4px}
+.mm-why{list-style:none;padding:0;margin:8px 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mm-why li{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--mt-line);border-radius:14px;padding:8px 10px;font:600 13px/1.25 var(--mt-body);color:var(--mt-ink)}
+.mm-why .mt-i{width:26px;height:26px}
+.mm-meet .mt-btn{margin-top:8px}
+.mm-fine{text-align:center;margin:8px 0 0!important;font-size:13px!important}
+/* live numbers while walking: one tidy row */
+body.mmskin .dev .slim{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:10px 16px 0;padding:0;background:none}
+body.mmskin .dev .slim span{background:#fff;border:1px solid var(--mt-line);border-radius:12px;text-align:center;padding:4px 2px;font:600 11px var(--mt-body);color:var(--mt-mut);white-space:nowrap}
+body.mmskin .dev .slim b{display:block;font:600 17px var(--mt-head);color:var(--mt-ink)}
+
+/* Find my step */
+.fs-steps{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.fs-steps span{display:flex;align-items:center;gap:6px;font:600 13px var(--mt-body);color:var(--mt-mut)}
+.fs-steps i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--mt-body);font-style:normal;background:#E9E4F4;color:var(--mt-mut)}
+.fs-steps .now{color:var(--mt-pur)}.fs-steps .now i{background:var(--mt-pur);color:#fff}
+.fs-steps .done{color:var(--mt-teal)}.fs-steps .done i{background:#1D9E75;color:#fff}
+.fs-steps b{flex:1;height:2px;background:#E4DEF0;border-radius:2px}
+.fs-card{background:#fff;border:1px solid var(--mt-line);border-radius:18px;padding:14px;margin-bottom:12px;text-align:center}
+.fs-card h4{margin:0 0 4px;font:600 18px var(--mt-head);color:var(--mt-ink)}
+.fs-card p{margin:0 0 10px;color:var(--mt-mut);font-size:14px;line-height:1.4}
+.fs-count{display:flex;align-items:baseline;justify-content:center;gap:6px}
+.fs-count b{font:700 48px/1 var(--mt-head);color:var(--mt-or)}
+.fs-count span{color:var(--mt-mut);font-weight:600}
+.fs-feet{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.fs-feet i{width:14px;height:20px;border-radius:50%;background:#E4DEF0}
+.fs-feet i:nth-child(even){transform:translateY(6px)}
+.fs-feet i.on{background:#3F8F5B}.fs-feet i.on:nth-child(even){background:#9CC9A9}
+.fs-in{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.fs-in label{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #E6DFFB;border-radius:14px;padding:4px 10px}
+.fs-in input{width:70px;border:0;outline:0;font:600 22px var(--mt-head);color:var(--mt-ink);text-align:right;background:none}
+.fs-in span{color:var(--mt-mut);font-weight:600}
+.fs-or{margin:10px 0 0!important;font-size:13px!important}
+.fs-note{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mt-teal)!important;font-weight:600;margin:10px 0 0!important}.fs-note .mt-i{width:18px;height:18px}
+.fs-math{font:600 20px var(--mt-head);color:var(--mt-ink);margin:6px 0 8px}.fs-math b{color:var(--mt-or)}
+.fs-res{background:#FFF8EA;border-color:#EFE3C8}
+.fs-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.fs-link{display:block;margin:8px auto 0;border:0;background:none;color:var(--mt-pur);font:700 14px var(--mt-body);cursor:pointer}
+.mmhost .go{min-height:50px;border:0;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 17px var(--mt-head);cursor:pointer;padding:0 14px}
+.mmhost .go .mt-i{width:24px;height:24px}
+.mmhost .go.pur{background:#7B5EA7;color:#fff}.mmhost .go.red{background:#E07A5F;color:#fff}.mmhost .go.amb{background:#F0A22E;color:#23211C}
+.mmhost .go.gh{background:#fff;color:var(--mt-pur);border:1.5px solid #CFC3EE;min-height:46px;font-size:15px}
+.mmhost .go.wide{width:100%}
+.fs-toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:var(--mt-ink);color:#fff;border-radius:12px;padding:9px 14px;font:600 14px var(--mt-body);z-index:1001;white-space:nowrap;pointer-events:none}
+
+/* bigger, easier taps on a phone */
+body.mmskin .dev .go{min-height:54px;font-size:19px}
+body.mmskin .dev .go.gh,body.mmskin .dev .go.gh2,body.mmskin .dev .cklink{min-height:50px!important;font-size:17px!important}
+body.mmskin .dev .tabs button{min-height:42px;font-size:17px}
+.mm-gl{font-size:15px;padding:8px}.mm-discard{font-size:15px;padding:10px}
+body.mmskin .dev .keep,body.mmskin .dev .delc{min-height:46px;font-size:16px}
+.fs-steps .done i{background:#fff!important}.fs-steps i .mt-i{width:18px;height:18px}
+
+/* Dec 4: an activity's guess is a bottom sheet; the old card on the canvas and its chip are hidden */
+body.mmskin .dev .guess:has([data-act="lock"]){display:none!important}
+body.mmskin .dev .canvas .topchips:has(.chip.g){display:none!important}
+.mm-aghero{display:flex;gap:12px;align-items:flex-start;margin:2px 0 12px}
+.mm-aghero img,.mm-aghero .av{width:48px;height:48px;border-radius:50%;flex:none;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 1px var(--mt-line)}
+.mm-aghero h3{margin:2px 0 4px;font:600 20px/1.25 var(--mt-head);color:var(--mt-ink)}
+.mm-aghero p{margin:0;color:var(--mt-mut);font-size:14px;line-height:1.4}
+.mm-how{list-style:none;margin:0 0 12px;padding:10px 12px;background:#FFF8EA;border:1px solid #EFE3C8;border-radius:16px;display:flex;flex-direction:column;gap:8px}
+.mm-how li{display:flex;align-items:center;gap:10px;font:600 14px var(--mt-body);color:var(--mt-ink)}
+.mm-how li i{width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid #EFE3C8;display:grid;place-items:center;font:700 12px var(--mt-body);font-style:normal;color:var(--mt-mut);flex:none}
+.mm-how .mt-i{width:26px;height:26px;flex:none}
+.mm-opts{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;margin-bottom:14px}
+.mm-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;padding:12px 8px;background:#fff;border:1.5px solid var(--mt-line);border-radius:18px;font:600 16px/1.2 var(--mt-head);color:var(--mt-ink);cursor:pointer;text-align:center}
+.mm-opt .mt-i{width:40px;height:40px}
+.mm-opt.on{border-color:var(--mt-pur);background:var(--mt-pur-s);color:var(--mt-pur);box-shadow:0 0 0 2px var(--mt-pur) inset}
+.mm-opt.g svg{width:100%;height:48px}
+.mm-agnum{justify-content:center;margin:4px 0 16px!important;flex-wrap:wrap}
+.mm-agnum button{min-width:44px;height:44px;padding:0 8px;font-size:18px!important}
+.mm-agnum output{font-size:30px!important;min-width:60px}
+.mm-ag .mt-btn[disabled]{opacity:.45}
+
+/* Dec 4: Mirror Walk (and Walk 1 / Walk 2) results: the two walks side by side */
+.mm-vs{display:flex;align-items:stretch;gap:6px}
+.mm-vc{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:1.5px solid var(--mt-line);border-radius:18px;padding:12px 8px 12px}
+.mm-vc .a5i{width:38px;height:38px}
+.mm-vc small{font:700 13px var(--mt-body);color:var(--mt-mut)}
+.mm-vc b{font:700 30px/1.1 var(--mt-head);color:#E2551B}
+.mm-vc b i{font:600 14px var(--mt-body);font-style:normal;color:var(--mt-mut)}
+.mm-vc span{font:600 13px var(--mt-body);color:var(--mt-pur)}
+.mm-vc.hi{border-color:#F5A623;background:#FFF8EA}
+.mm-vc em{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#F5A623;color:#3A2600;font:700 11px var(--mt-body);font-style:normal;border-radius:10px;padding:2px 8px;white-space:nowrap}
+.mm-vsx{align-self:center;font:700 13px var(--mt-body);color:var(--mt-mut)}
+.mm-vline{margin:0;text-align:center;font:600 16px/1.35 var(--mt-head);color:var(--mt-ink)}
+/* tertiary buttons: text only, no box */
+.mm-tlink{display:inline-flex;align-items:center;justify-content:center;gap:6px;align-self:center;border:0;background:none;padding:6px 8px;color:var(--mt-pur);font:700 15px var(--mt-body);cursor:pointer}
+.mm-tlink .a5i{width:22px;height:22px}
+
+/* Dec 4: number tiles: white tiles, the number in its colour, a colour strip on top, a soft paper shadow. No stickers */
+body.mmskin .dev .stats .st{position:relative;overflow:hidden;background:#fff!important;border:0!important;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:11px 4px 8px;box-shadow:0 0 0 1px var(--mt-line),1.5px 2.5px 3px rgba(34,22,63,.12)!important}
+body.mmskin .dev .stats .st::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--stc,#E4DEF0)}
+body.mmskin .dev .stats .st b{font:700 24px/1.1 var(--mt-head)}
+body.mmskin .dev .stats .st small{font:700 12px var(--mt-body);color:var(--mt-mut);margin-top:2px}
+body.mmskin .dev .stats .st.s1{--stc:#F26A4B}body.mmskin .dev .stats .st.s1 b{color:#E2551B}
+body.mmskin .dev .stats .st.s5{--stc:#9B82D1}
+body.mmskin .dev .stats .st.s4{--stc:#3FB59A}
+body.mmskin .dev .stats .st.s3{--stc:#F5C13D}
+body.mmskin .dev .stats .st.s2{--stc:#6FA8D6}
+body.mmskin .dev .stats:has(.st:nth-child(5)) .st b{font-size:19px}
+
+/* Dec 4: Settings in grouped cards with list rows (same rows as the menu) */
+.mm-scard{background:#fff;border:1px solid var(--mt-line);border-radius:18px;overflow:hidden;flex:none}
+.mm-shd{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.mm-shd>span{flex:1;min-width:0;display:flex;flex-direction:column}
+.mm-shd b,.mm-srow b{font:600 16px var(--mt-head);color:var(--mt-ink)}
+.mm-shd small,.mm-srow small{font:500 13px var(--mt-body);color:var(--mt-mut)}
+.mm-shd>.a5i,.mm-srow>.a5i{width:36px;height:36px;flex:none;background:var(--mt-pur-s);border-radius:12px;padding:5px;box-sizing:border-box}
+.mm-srow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:none;border:0;border-top:1px solid var(--mt-line);text-align:left;cursor:pointer;font-family:var(--mt-body)}
+.mm-scard>.mm-srow:first-child{border-top:0}
+.mm-srow>span{flex:1;min-width:0;display:flex;flex-direction:column}
+.mm-srow b{color:var(--mt-pur)}
+.mm-car{width:14px;height:14px;color:var(--mt-mut);flex:none}
+.mm-stype{border-top:1px solid var(--mt-line);padding:10px 14px 14px}
+.mm-stype small{display:block;font:600 13px var(--mt-body);color:var(--mt-mut);margin-bottom:6px}
+.mm-sdiv{border-top:1px solid var(--mt-line)}
+.mm-scard .ckc{display:block;margin:0 14px 12px}
+.mm-scard .pad.fsp{margin:0 14px 12px}
+
+.mm-sbtn{padding:0 14px 14px;display:flex}.mm-sbtn .go{flex:1}
+.mm-vc strong{display:inline-flex;align-items:center;gap:4px;margin-top:6px;background:var(--mt-pur-s);color:var(--mt-pur);font:700 12px var(--mt-body);border-radius:10px;padding:2px 8px 2px 4px}
+.mm-vc strong .a5i{width:16px;height:16px}
+.mm-vline b{color:var(--mt-pur);font-weight:700}
+
+/* Dec 4: the character card in result sheets (the question): yellow card, character, one type */
+body.mmskin .dev .q{background:var(--mt-yel)!important;border-radius:16px!important;box-shadow:none!important;font:600 17px/1.3 var(--mt-head)!important;color:var(--mt-ink)!important;display:flex;align-items:center;gap:10px;padding:10px 12px!important}
+body.mmskin .dev .q img,body.mmskin .dev .q .av{width:44px!important;height:44px!important;border-radius:50%;flex:none;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 1px #EFDFA0}
+body.mmskin .dev .q .rd{width:34px;height:34px;flex:none}
+.mm-ctx{margin:-2px 2px 12px!important;font-size:14px!important}
+
+/* Dec 4: Graph (match the line): walk or in place is chosen at the top, so the switch is not inside the graph; turtle and rabbit are pictures only */
+body.mmskin .dev .grow .pill{display:none!important}
+body.mmskin .dev .gib[data-act="mslope"]{width:40px;padding:0;justify-content:center}
+body.mmskin .dev .gib[data-act="mslope"]::after{content:none}
+
+/* Dec 4: Walk with a partner demo */
+body.mmskin .dev.demo .top{display:none!important}
+body.mmskin .dev.demo .mm-say{margin-top:8px}
+body.mmskin .dev.demo .canvas.dcv{margin-top:10px}
+body.mmskin .dev .dcd{width:132px;height:132px;background:#fff;color:var(--mt-pur);box-shadow:0 0 0 1px var(--mt-line),1.5px 2.5px 3px rgba(34,22,63,.15);flex-direction:column;gap:0}
+body.mmskin .dev .dcd svg{position:absolute;inset:8px;width:calc(100% - 16px)!important;height:calc(100% - 16px)!important}
+body.mmskin .dev .dcd b{position:relative;font:700 48px/1 var(--mt-head);color:var(--mt-pur)}
+body.mmskin .dev .dcd small{position:relative;font:700 12px var(--mt-body);color:var(--mt-mut)}
+body.mmskin .dev .chip.dtm{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--mt-line);color:var(--mt-ink);font:700 14px var(--mt-body)}
+body.mmskin .dev .chip.dtm .a5i{width:20px;height:20px}
+body.mmskin .dev .chip.dtm b{font:700 16px var(--mt-head);color:var(--mt-teal);min-width:12px;text-align:right}
+body.mmskin .dev .chip.dtm i{display:block;width:54px;height:6px;border-radius:3px;background:#E9E4F4;overflow:hidden}
+body.mmskin .dev .chip.dtm u{display:block;height:100%;background:#3FB59A;text-decoration:none}
+body.mmskin .dev.demo .foot .slim span{font-size:13px}
+.mmhost .mt-row .mt-i{width:28px;height:28px}
+
+/* Dec 4: One-Minute Walk plan sheet */
+.mm-plh{display:flex;align-items:center;gap:8px;margin:4px 0 8px;font:600 16px var(--mt-head);color:var(--mt-ink)}
+.mm-pln{width:24px;height:24px;border-radius:50%;background:var(--mt-pur);color:#fff;display:grid;place-items:center;font:700 13px var(--mt-body)}
+.mm-plw input{width:100%;box-sizing:border-box;border:1.5px solid #E6DFFB;border-radius:14px;padding:11px 12px;font:600 16px var(--mt-body);color:var(--mt-ink);background:#fff;outline:0}
+.mm-plw input:focus{border-color:var(--mt-pur)}
+.mm-plsug{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+.mm-plc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;background:#fff;border:1.5px solid var(--mt-line);border-radius:16px;font:600 13px/1.2 var(--mt-body);color:var(--mt-ink);cursor:pointer;text-align:center}
+.mm-plc .mt-i{width:32px;height:32px}
+.mm-plc.on{border-color:var(--mt-pur);background:var(--mt-pur-s);color:var(--mt-pur);box-shadow:0 0 0 2px var(--mt-pur) inset}
+.mm-seg{display:flex;gap:4px;background:#E9E4F4;border-radius:14px;padding:4px;margin:0 auto 6px;width:max-content}
+.mm-seg button{display:flex;align-items:center;gap:6px;border:0;background:none;border-radius:11px;padding:7px 14px;font:600 15px var(--mt-head);color:var(--mt-mut);cursor:pointer}
+.mm-seg button.on{background:#fff;color:var(--mt-pur);box-shadow:0 1px 2px rgba(34,22,63,.12)}
+.mm-seg .mt-i{width:22px;height:22px}
+.mm-pl .mm-agnum{margin-bottom:14px!important}
+.mm-pl0{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;text-align:center}
+.mm-pl0>.mt-i{width:72px;height:72px}
+.mm-pl0 b{font:700 44px/1 var(--mt-head);color:var(--mt-or)}
+.mm-pl0 p{margin:0 0 8px;font:600 16px var(--mt-body);color:var(--mt-mut)}
+.mm-pl0 .mt-btn{min-width:200px}
+.mm-guess .mm-chip button .mt-i{width:16px;height:16px;display:block}
+body.mmskin .dev .canvas .topchips:has([data-act="pledit"]){display:none!important}
+
+/* Dec 4: while an activity is on, its name sits where the mode pill was, with a way out */
+.mm-actbar{justify-content:space-between}
+.mm-ab{display:flex;align-items:center;gap:8px;min-width:0}
+.mm-ab img,.mm-ab .av{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--mt-line)}
+.mm-ab .em{width:32px;height:32px;display:grid;place-items:center;background:var(--mt-pur-s);border-radius:50%}.mm-ab .em .a5i,.mm-ab .em svg{width:22px;height:22px}
+.mm-ab>span:last-child{display:flex;flex-direction:column;min-width:0;line-height:1.1}
+.mm-ab small{font:700 11px var(--mt-body);color:var(--mt-mut);text-transform:uppercase;letter-spacing:.04em}
+.mm-ab b{font:600 16px var(--mt-head);color:var(--mt-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-end{flex:none;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px 0 10px;border:1.5px solid #CFC3EE;background:#fff;color:var(--mt-pur);border-radius:var(--cp,10px 16px 9px 15px);font:600 14px var(--mt-head);cursor:pointer}
+.mm-end svg{width:12px;height:12px}
+
+/* Dec 7: no grid on Steps (Path and Graph keep it) */
+body.mmskin .dev .canvas.mm-nogrid{background-image:none!important}
+/* Dec 7 (Omo): Guess first, option B: one row right above the bottom buttons */
+.mm-grow{display:flex;align-items:center;gap:10px;margin:10px 16px 0;padding:9px 12px;border-radius:16px;border:1.5px dashed #B9A8E6;background:#FBF9FF;cursor:pointer;flex:none;font-family:var(--mt-body)}
+.mm-grow .mt-i{width:30px;height:30px;flex:none}
+.mm-grow>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.mm-grow b{font:600 16px var(--mt-head);color:var(--mt-ink)}
+.mm-grow small{font:700 12px var(--mt-body);color:var(--mt-mut)}
+.mm-gb{flex:none;font:700 15px var(--mt-body);color:var(--mt-pur)}
+.mm-grow.set{border-style:solid;border-color:#D9CCF5;background:var(--mt-pur-s);cursor:default}
+.mm-grow.set b{color:var(--mt-pur)}
+.mm-gx{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:#fff;color:var(--mt-ink);font:700 14px var(--mt-body);cursor:pointer;box-shadow:0 1px 3px rgba(34,22,63,.18)}
+
+/* Dec 8: My walks: Data Stories under the title, and an empty state */
+body.mmskin .dev .mw-acts{display:flex;gap:8px;margin:-2px 0 2px}
+body.mmskin .dev .mw-acts .cbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid #CFC3EE;background:#fff;color:var(--mt-pur);border-radius:var(--cp);font:600 16px var(--mt-head);cursor:pointer}
+body.mmskin .dev .mw-acts .cbtn .a5i{width:24px;height:24px}
+body.mmskin .dev .mt-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 12px 26px}
+body.mmskin .dev .mt-empty .mt-emi{width:96px;height:96px;border-radius:50%;background:var(--mt-pur-s);display:grid;place-items:center;margin-bottom:6px}
+body.mmskin .dev .mt-empty .mt-emi .a5i{width:58px;height:58px}
+body.mmskin .dev .mt-empty b{font:600 19px var(--mt-head);color:var(--mt-ink)}
+body.mmskin .dev .mt-empty p{margin:0;max-width:260px;color:var(--mt-mut);font-size:15px;line-height:1.4}
+/* Dec 8: remove the guess with a small text button, not a big ✕ */
+.mm-gx{width:auto!important;height:auto!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:6px 2px!important;color:var(--mt-pur)!important;font:700 14px var(--mt-body)!important}
+/* Dec 8: deleting a walk looks like deleting a reading in Tilt Meter: the walk stays in view, the question sits under it */
+body.mmskin .dev .lr.arm2{flex-wrap:wrap;background:#FFE4D6;border-color:#F6C9B3}
+body.mmskin .dev .lr.arm2 .lrc{flex:1;min-width:0}
+body.mmskin .dev .lr.arm2 .ask2{flex:1 1 100%;display:flex;align-items:center;gap:8px;font:600 15px var(--mt-body);color:#7A2E0E;padding-top:4px}
+body.mmskin .dev .lr.arm2 .ask2 span{flex:1}
+body.mmskin .dev .lr.arm2 .ask2 .keep,body.mmskin .dev .lr.arm2 .ask2 .delc{min-height:40px;padding:0 14px;font-size:15px}
+.mm-sav{display:flex;flex:none}.mm-sav:empty{display:none}
+/* Dec 8: the Graph dropdowns (Target line, steps / feet, seconds) use the same list rows as the menu sheets */
+body.mmskin .dev .pop{background:#fff;border:1px solid var(--mt-line);border-radius:16px;box-shadow:0 8px 22px rgba(34,22,63,.18);padding:6px;gap:2px;min-width:170px}
+body.mmskin .dev .pop .ph{font:700 12px var(--mt-body);color:var(--mt-mut);text-transform:uppercase;letter-spacing:.04em;padding:6px 10px 4px}
+body.mmskin .dev .pop button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding:0 12px;border-radius:12px!important;background:none!important;box-shadow:none!important;font:600 15px var(--mt-head)!important;color:var(--mt-ink)!important}
+body.mmskin .dev .pop button:hover{background:#F6F3FC!important}
+body.mmskin .dev .pop button.on{background:var(--mt-pur-s)!important;color:var(--mt-pur)!important}
+body.mmskin .dev .pop .mm-ck{display:flex;width:24px;height:24px;flex:none}body.mmskin .dev .pop .mm-ck svg{width:100%;height:100%}
