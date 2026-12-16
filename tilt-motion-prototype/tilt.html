@@ -147,6 +147,24 @@
 .pkfoot{position:sticky;bottom:-24px;background:var(--mt-sheet,#F7F5FC);padding:10px 0 4px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .pkfoot .mt-btn{display:flex;align-items:center;justify-content:center;gap:8px}.pkfoot .mt-btn .mt-i{width:24px;height:24px}
 .pkfoot [disabled]{opacity:.45}
+/* Dec 14 (Omowunmi): a reading keeps its own picture (the protractor, or the Camera Protractor photo) and can hold up to 3 photos of
+   the thing that was measured. They sit in one row under the reading, the same size, with a "+" tile until there are 3. */
+.rphotos{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+.rph2{width:64px;height:64px;flex:none;border:0;padding:0;border-radius:10px 16px 9px 15px;overflow:hidden;cursor:pointer;background:#F3F1F8;box-shadow:1.5px 2.5px 3px rgba(34,22,63,.14)}
+.rph2 img{width:100%;height:100%;object-fit:cover;display:block}
+.rphadd{width:64px;height:64px;flex:none;border-radius:10px 16px 9px 15px;border:2px dashed #CFC3EE;background:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.rphadd .mt-i{width:30px;height:30px}
+.rphn{margin-left:auto;align-self:flex-end;color:var(--mt-mut);font:600 13px var(--mt-body)}
+.rcard.rpick.full{opacity:.5;cursor:default}
+.pview img{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:16px;background:#F3F1F8}
+.pview .pvnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.pview .pvdots{display:flex;gap:6px}.pview .pvdots i{width:8px;height:8px;border-radius:50%;background:#D8D2E6}.pview .pvdots i.on{background:var(--mt-pur)}
+.pvarr{width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 4px rgba(34,22,63,.2);display:grid;place-items:center;cursor:pointer}
+.pvarr[disabled]{opacity:.35;cursor:default}.pvarr svg{width:18px;height:18px}
+.pvrm{display:flex;align-items:center;justify-content:center;gap:6px;margin:14px auto 0;border:0;background:none;color:#B42318;font:700 15px var(--mt-body);cursor:pointer}
+.pvrm .mt-i{width:20px;height:20px}
+.pvask{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 12px;border-radius:16px;background:#FFE4D6;border:1px solid #F6C9B3;font:600 15px var(--mt-body);color:#7A2E0E}
+.pvask span{flex:1}
 
 /* Dec 8: Camera Protractor: small round tools on the photo (add angle, middle line, photo), delete sits by the picked angle */
 .cam2{position:relative}
@@ -253,6 +271,7 @@ const TRASH='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-1
 let mode='level', surface='flat', v=0, samples=[], steadyT=0, ready=false, live=false, simOn=false, simX=0, simJ=0;
 let moved=false,base=null;
 let hinge={step:0,a:null}, turnRef=null, caps=store('tilt_caps2')||[], justCap=null, photo=null;
+const PHMAX=3;caps.forEach(c=>{if(!c.photos)c.photos=[];if(c.photo&&c.m!=='camera'){c.photos.unshift(c.photo);delete c.photo}});
 let cam={v:[0.5,0.72],a:[0.88,0.72],b:[0.72,0.3]};
 
 /* header + mode row: same parts as Motion Math */
@@ -508,7 +527,7 @@ function shrink(file,cb,crop){const r=new FileReader();r.onload=()=>{const im=ne
   c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);let u;try{u=c.toDataURL('image/jpeg',.72)}catch(e){u=r.result}cb(u,c.height/c.width)};im.onerror=()=>cb(r.result,.75);im.src=r.result};r.readAsDataURL(file)}
 {const p2=document.createElement('input');p2.type='file';p2.accept='image/*';p2.id='photo2';p2.hidden=true;document.body.appendChild(p2)}
 const onPhoto=e=>{const f=e.target.files[0],taken=e.target.id==='photo';e.target.value='';if(!f)return;const F=camFrame();shrink(f,(u,ar)=>{
-  if(photoFor>=0){const c=caps[photoFor];if(c){c.photo=u;store('tilt_caps2',caps);toast('Photo added to your reading')}photoFor=-1;rpick=null;readings(true);return}
+  if(photoFor>=0){const c=caps[photoFor];if(c){c.photos=c.photos||[];if(c.photos.length<PHMAX){c.photos.push(u);store('tilt_caps2',caps);toast('Photo added to your reading')}}photoFor=-1;rpick=null;readings(true);return}
   setPhoto(u,ar)},taken&&photoFor<0?F.h/F.w:0)};
 $('#photo').onchange=onPhoto;$('#photo2').onchange=onPhoto;
 
@@ -520,7 +539,7 @@ $('#capBtn').onclick=()=>{
   if(mode==='turn')turnRef=null;
   ready=false;steadyT=0;moved=false;base=v;
   const ch=AVS[caps.length%AVS.length];
-  const c={m:mode,v:Math.round(val),w:word(val),t:Date.now(),name:'',saved:false,ch};if(mode==='camera'&&photo)c.photo=photo;if(mode==='camera'&&shapes[sel]&&shapes[sel].t==='l')c.w='A line '+c.v+'° from level';caps.push(c);store('tilt_caps2',caps.slice(-30));badge();
+  const c={m:mode,v:Math.round(val),w:word(val),t:Date.now(),name:'',saved:false,ch,photos:[]};if(mode==='camera'&&photo)c.photo=photo;if(mode==='camera'&&shapes[sel]&&shapes[sel].t==='l')c.w='A line '+c.v+'° from level';caps.push(c);store('tilt_caps2',caps.slice(-30));badge();
   const csh=mode==='camera'?shapes[sel]:null,head=young?word(val):(mode==='camera'?Math.round(val)+'°':fmt(val)),pill=young?'':(csh?shapeType(csh):pillText(val));
   const w=MTS.sheet(app,{title:'Captured!',html:`<div class="cwhat">${mode==='camera'?`<img class="cphoto" src="${photo}" alt="">`:`<svg viewBox="0 0 320 172">${dialSVG(val)}</svg>`}<div class="big" ${young?'style="font-size:26px"':''}>${head}</div>${pill?`<div class="apill">${pill}</div>`:''}<div class="cm">${csh?(csh.t==='l'?'How tilted the line is':word(val)):cmpText(val)}</div></div>
     <div class="cask">${img(ch)}<span><b>${AVN[ch]} asks:</b> ${question(val)}</span></div>
@@ -529,7 +548,7 @@ $('#capBtn').onclick=()=>{
   w.dataset.key='cap';w.querySelector('[data-x=save]').onclick=()=>{c.saved=true;store('tilt_caps2',caps);const card=w.querySelector('.cwhat');flyToClip(card);w._done();toast('Saved to your MathJournal')};
   w.querySelector('[data-x=again]').onclick=()=>w._done();
 };
-function thumb(c){if(c.photo)return `<span class="rthumb rph"><img src="${c.photo}" alt=""></span>`;const a=(c.m==='hinge'||c.m==='camera')?90-c.v/2:c.v;const r=a*Math.PI/180,x=30+20*Math.sin(r),y=30-20*Math.cos(r);
+function thumb(c){if(c.m==='camera'&&c.photo)return `<span class="rthumb rph"><img src="${c.photo}" alt=""></span>`;const a=(c.m==='hinge'||c.m==='camera')?90-c.v/2:c.v;const r=a*Math.PI/180,x=30+20*Math.sin(r),y=30-20*Math.cos(r);
   return `<svg class="rthumb" viewBox="0 0 60 60"><rect width="60" height="60" rx="14" fill="#F3F1F8"/><line x1="8" y1="30" x2="52" y2="30" stroke="#6E6684" stroke-width="2" stroke-dasharray="4 4"/><line x1="${60-x}" y1="${60-y}" x2="${x}" y2="${y}" stroke="#FF4C00" stroke-width="4" stroke-linecap="round"/></svg>`}
 const MIC='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#4B2BA8"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="#4B2BA8" stroke-width="2" stroke-linecap="round"/></svg>';
 let editing=-1,arm=-1;
@@ -537,14 +556,28 @@ function flyToClip(el){try{const r0=el.getBoundingClientRect(),c=$('#clipBtn'),r
   Object.assign(f.style,{left:r0.left+'px',top:r0.top+'px',width:r0.width+'px',height:r0.height+'px',margin:0});document.body.appendChild(f);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const dx=r1.left+r1.width/2-(r0.left+r0.width/2),dy=r1.top+r1.height/2-(r0.top+r0.height/2);f.style.transform=`translate(${dx}px,${dy}px) scale(.12)`;f.style.opacity='.4'}));
   setTimeout(()=>{f.remove();c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')},680)}catch(e){}}
-let rpick=null; // Dec 8 (Omowunmi): Add a photo → pick the reading → Take a photo → the picture replaces that reading's thumbnail
+function strip(c){const P=c.photos||[];if(!P.length)return '';
+  return `<div class="rphotos">${P.map((u,k)=>`<button class="rph2" data-x="view" data-k="${k}" aria-label="Photo ${k+1} of ${P.length}"><img src="${u}" alt=""></button>`).join('')}${P.length<PHMAX?`<button class="rphadd" data-x="addp" aria-label="Add another photo">${I('snap')}</button>`:''}<span class="rphn">${P.length} of ${PHMAX}</span></div>`}
+let pv=null; // the photo viewer: {i:reading, k:photo}
+function viewer(still){const c=caps[pv.i],P=c.photos||[];if(!P.length){pv=null;return readings(true)}if(pv.k>=P.length)pv.k=P.length-1;
+  const AR=d=>`<svg viewBox="0 0 24 24"><path d="${d}" fill="none" stroke="#22163F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const w=MTS.sheet(app,{title:c.name||c.w,html:`<button class="mt-back2" data-x="back"><svg viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>My readings</button>
+    <div class="pview"><img src="${P[pv.k]}" alt="Photo ${pv.k+1} of ${P.length}">${P.length>1?`<div class="pvnav"><button class="pvarr" data-x="prev" aria-label="Previous photo" ${pv.k?'':'disabled'}>${AR('M15 6l-6 6 6 6')}</button><span class="pvdots">${P.map((_,k)=>`<i class="${k===pv.k?'on':''}"></i>`).join('')}</span><button class="pvarr" data-x="next" aria-label="Next photo" ${pv.k<P.length-1?'':'disabled'}>${AR('M9 6l6 6-6 6')}</button></div>`:''}
+    ${pv.ask?`<div class="pvask"><span>Remove this photo?</span><button class="keep" data-x="keep">Keep</button><button class="delc" data-x="rmok">Remove</button></div>`:`<button class="pvrm" data-x="rm">${I('eraser')}Remove this photo</button>`}</div>`,onClose:()=>{pv=null}});
+  w.dataset.key='readings';if(still)w.classList.add('still');
+  w.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const x=b.dataset.x;
+    if(x==='back'){pv=null;readings(true)}else if(x==='prev'){pv.k--;pv.ask=false;viewer(true)}else if(x==='next'){pv.k++;pv.ask=false;viewer(true)}
+    else if(x==='rm'){pv.ask=true;viewer(true)}else if(x==='keep'){pv.ask=false;viewer(true)}
+    else if(x==='rmok'){pv.ask=false;P.splice(pv.k,1);store('tilt_caps2',caps);toast('Photo removed');if(!P.length){pv=null;readings(true)}else viewer(true)}})}
+let rpick=null; // Dec 8 (Omowunmi): Add a photo → pick the reading → Take a photo. Dec 14: the photo is added to the reading (up to 3); the reading keeps its own picture
 function readings(still){
+  if(pv)return viewer(still);
   if(rpick)return pickSheet(still);
   const L=caps.slice().reverse().map((c,j)=>{const i=caps.length-1-j;const mn=MODES.find(o=>o.k===c.m).name;
     const top=`${thumb(c)}<div class="rinfo"><div class="w">${c.name||c.w}</div><div class="d">${young?mn:c.v+'° · '+mn}${c.name?' · '+c.w:''}</div></div>`;
     if(arm===i)return `<div class="rcard arm" data-i="${i}">${thumb(c)}<div class="rinfo"><div class="w">${c.name||c.w}</div><div class="d">${young?mn:c.v+'° · '+mn}</div></div><div class="ask"><span>Delete this reading?</span><button class="keep" data-x="keep">Keep</button><button class="delc" data-x="delok">Delete</button></div></div>`;
     if(editing===i)return `<div class="rcard" data-i="${i}">${top}<div class="nmed"><div class="tvb"><input id="nmIn" placeholder="${c.m==='level'?'The ramp at school':'My book'}" value="${c.name}"><button class="tmic" data-x="mic" aria-label="Say it">${I('voice')}</button></div><button class="mt-btn pur" data-x="done">Done</button></div></div>`;
-    return `<div class="rcard" data-i="${i}">${top}<div class="racts"><button class="namebtn" data-x="name">${I('edit')}${c.name?'Rename':'Name it'}</button><span class="sp"></span><button class="rsd" data-x="save" aria-label="${c.saved?'Saved to MathJournal':'Save to MathJournal'}">${I('journal')}${c.saved?'<i>✓</i>':''}</button><button class="del" data-x="del" aria-label="Delete">${I('eraser')}</button></div></div>`}).join('');
+    return `<div class="rcard" data-i="${i}">${top}${strip(c)}<div class="racts"><button class="namebtn" data-x="name">${I('edit')}${c.name?'Rename':'Name it'}</button><span class="sp"></span><button class="rsd" data-x="save" aria-label="${c.saved?'Saved to MathJournal':'Save to MathJournal'}">${I('journal')}${c.saved?'<i>✓</i>':''}</button><button class="del" data-x="del" aria-label="Delete">${I('eraser')}</button></div></div>`}).join('');
   const empty=`<div class="mt-empty"><span class="mt-emi">${I('clipboard')}</span><b>No readings yet</b><p>Measure something and tap Capture. Your readings land here.</p></div>`;
   const w=MTS.sheet(app,{title:'My readings',html:caps.length?`<div class="rbtns"><button class="mt-btn out" data-x="photo">${I('snap')}Add a photo</button><button class="mt-btn out" data-x="ds">${I('data')}Data Stories</button></div>${L}${caps.some(c=>c.saved)?`<button class="mt-btn teal wide" style="margin-top:4px" data-x="open">${I('journal')}Open in MathJournal</button>`:''}`:empty,onClose:()=>{editing=-1;arm=-1;rpick=null}});
   w.dataset.key='readings';if(still)w.classList.add('still');
@@ -558,16 +591,18 @@ function readings(still){
     else if(x==='done'){caps[i].name=w.querySelector('#nmIn').value.trim();store('tilt_caps2',caps);editing=-1;readings(true)}
     else if(x==='mic'){const n=w.querySelector('#nmIn');n.value=caps[i].m==='level'?'The ramp at school':'My book';n.focus()}
     else if(x==='photo'){editing=-1;arm=-1;rpick={i:-1};readings(true)}
+    else if(x==='view'){pv={i,k:+b.dataset.k};readings(true)}
+    else if(x==='addp'){photoFor=i;$('#photo').click()}
     else if(x==='ds')toast('Opens Data Stories');else if(x==='open')toast('Opens MathJournal')});
 }
 function pickSheet(still){
-  const L=caps.slice().reverse().map((c,j)=>{const i=caps.length-1-j,mn=MODES.find(o=>o.k===c.m).name,on=rpick.i===i;
-    return `<button class="rcard rpick${on?' on':''}" data-i="${i}" aria-pressed="${on}">${thumb(c)}<div class="rinfo"><div class="w">${c.name||c.w}</div><div class="d">${young?mn:c.v+'° · '+mn}</div></div><span class="rradio">${on?I('check'):''}</span></button>`}).join('');
+  const L=caps.slice().reverse().map((c,j)=>{const i=caps.length-1-j,mn=MODES.find(o=>o.k===c.m).name,on=rpick.i===i,full=(c.photos||[]).length>=PHMAX;
+    return `<button class="rcard rpick${on?' on':''}${full?' full':''}" data-i="${i}" aria-pressed="${on}" ${full?'disabled':''}>${thumb(c)}<div class="rinfo"><div class="w">${c.name||c.w}</div><div class="d">${full?'Has 3 photos, the most':(young?mn:c.v+'° · '+mn)}</div></div><span class="rradio">${on?I('check'):''}</span></button>`}).join('');
   const w=MTS.sheet(app,{title:'Add a photo',html:`<button class="mt-back2" data-x="back"><svg viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>My readings</button>
     <p class="mt-p">Which reading is this photo for? Pick one, then take a photo of the thing you measured.</p>${L}
     <div class="pkfoot"><button class="mt-btn pur wide" data-x="take" ${rpick.i<0?'disabled':''}>${I('snap')}Take a photo</button><button class="mt-link" data-x="choose" ${rpick.i<0?'disabled':''}>Choose a photo instead</button></div>`,onClose:()=>{rpick=null}});
   w.dataset.key='readings';if(still)w.classList.add('still');
-  w.querySelectorAll('.rpick').forEach(b=>b.onclick=()=>{rpick.i=+b.dataset.i;pickSheet(true)});
+  w.querySelectorAll('.rpick:not(.full)').forEach(b=>b.onclick=()=>{rpick.i=+b.dataset.i;pickSheet(true)});
   w.querySelector('[data-x=back]').onclick=()=>{rpick=null;readings(true)};
   w.querySelector('[data-x=take]').onclick=()=>{if(rpick.i<0)return;photoFor=rpick.i;$('#photo').click()};
   w.querySelector('[data-x=choose]').onclick=()=>{if(rpick.i<0)return;photoFor=rpick.i;$('#photo2').click()};
